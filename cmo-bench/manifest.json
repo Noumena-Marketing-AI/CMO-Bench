@@ -1,0 +1,324 @@
+{
+  "dataset": "CMO-Bench",
+  "release": "official-v1.0-open-15",
+  "harbor_schema_version": "1.4",
+  "huggingface_repo": "Noumena-AI/CMO-Bench",
+  "task_count": 15,
+  "tasks": [
+    {
+      "task_id": "cmo-01-browser-launch",
+      "path": "tasks/cmo-01-browser-launch",
+      "domain": "Insight & Strategies",
+      "stage": "Pre-Campaign",
+      "channel": "X",
+      "workspace_files": 6,
+      "reference_deliverables": [
+        "helios-launch-web-print.pdf"
+      ],
+      "rubric": {
+        "dimensions": 5,
+        "criteria_count": 11,
+        "total_weight": 21,
+        "scoring_mode": "llm_vlm"
+      },
+      "selfcheck": {
+        "oracle": 1.0,
+        "nop": 0.0
+      }
+    },
+    {
+      "task_id": "cmo-02-camping-operations",
+      "path": "tasks/cmo-02-camping-operations",
+      "domain": "Insight & Strategies",
+      "stage": "Pre-Campaign",
+      "channel": "Douyin",
+      "workspace_files": 7,
+      "reference_deliverables": [
+        "outdoor-camping-operation.pdf"
+      ],
+      "rubric": {
+        "dimensions": 4,
+        "criteria_count": 10,
+        "total_weight": 17,
+        "scoring_mode": "llm_vlm"
+      },
+      "selfcheck": {
+        "oracle": 1.0,
+        "nop": 0.0
+      }
+    },
+    {
+      "task_id": "cmo-04-apparel-media",
+      "path": "tasks/cmo-04-apparel-media",
+      "domain": "Media Planning",
+      "stage": "Pre-Campaign",
+      "channel": "Cross-Platform",
+      "workspace_files": 9,
+      "reference_deliverables": [
+        "project-apparel-media.pdf"
+      ],
+      "rubric": {
+        "dimensions": 4,
+        "criteria_count": 12,
+        "total_weight": 12,
+        "scoring_mode": "llm_vlm"
+      },
+      "selfcheck": {
+        "oracle": 1.0,
+        "nop": 0.0
+      }
+    },
+    {
+      "task_id": "cmo-05-skincare-local",
+      "path": "tasks/cmo-05-skincare-local",
+      "domain": "Media Planning",
+      "stage": "Pre-Campaign",
+      "channel": "Douyin",
+      "workspace_files": 7,
+      "reference_deliverables": [
+        "project-skincare-local.pdf"
+      ],
+      "rubric": {
+        "dimensions": 4,
+        "criteria_count": 12,
+        "total_weight": 12,
+        "scoring_mode": "llm_vlm"
+      },
+      "selfcheck": {
+        "oracle": 1.0,
+        "nop": 0.0
+      }
+    },
+    {
+      "task_id": "cmo-06-beauty-seeding",
+      "path": "tasks/cmo-06-beauty-seeding",
+      "domain": "Media Planning",
+      "stage": "Pre-Campaign",
+      "channel": "Xiaohongshu",
+      "workspace_files": 9,
+      "reference_deliverables": [
+        "project-beauty-seeding.pdf"
+      ],
+      "rubric": {
+        "dimensions": 4,
+        "criteria_count": 12,
+        "total_weight": 27,
+        "scoring_mode": "llm_vlm"
+      },
+      "selfcheck": {
+        "oracle": 1.0,
+        "nop": 0.0
+      }
+    },
+    {
+      "task_id": "cmo-07-streaming-recap",
+      "path": "tasks/cmo-07-streaming-recap",
+      "domain": "Influencer Marketing",
+      "stage": "Post-Campaign",
+      "channel": "Twitch",
+      "workspace_files": 6,
+      "reference_deliverables": [
+        "project-streaming-recap.pdf"
+      ],
+      "rubric": {
+        "dimensions": 4,
+        "criteria_count": 11,
+        "total_weight": 25,
+        "scoring_mode": "llm_vlm"
+      },
+      "selfcheck": {
+        "oracle": 1.0,
+        "nop": 0.0
+      }
+    },
+    {
+      "task_id": "cmo-08-chocolate-partners",
+      "path": "tasks/cmo-08-chocolate-partners",
+      "domain": "Influencer Marketing",
+      "stage": "Pre-Campaign",
+      "channel": "Douyin",
+      "workspace_files": 17,
+      "reference_deliverables": [
+        "project-chocolate-partners.pdf"
+      ],
+      "rubric": {
+        "dimensions": 4,
+        "criteria_count": 10,
+        "total_weight": 22,
+        "scoring_mode": "llm_vlm"
+      },
+      "selfcheck": {
+        "oracle": 1.0,
+        "nop": 0.0
+      }
+    },
+    {
+      "task_id": "cmo-09-snack-creators",
+      "path": "tasks/cmo-09-snack-creators",
+      "domain": "Influencer Marketing",
+      "stage": "Post-Campaign",
+      "channel": "TikTok",
+      "workspace_files": 4,
+      "reference_deliverables": [
+        "cravebites-tiktok-case-study.pdf"
+      ],
+      "rubric": {
+        "dimensions": 4,
+        "criteria_count": 10,
+        "total_weight": 21,
+        "scoring_mode": "llm_vlm"
+      },
+      "selfcheck": {
+        "oracle": 1.0,
+        "nop": 0.0
+      }
+    },
+    {
+      "task_id": "cmo-10-otc-content",
+      "path": "tasks/cmo-10-otc-content",
+      "domain": "Content Creation",
+      "stage": "Pre-Campaign",
+      "channel": "Douyin",
+      "workspace_files": 7,
+      "reference_deliverables": [
+        "project-otc-content.pdf"
+      ],
+      "rubric": {
+        "dimensions": 4,
+        "criteria_count": 10,
+        "total_weight": 22,
+        "scoring_mode": "llm_vlm"
+      },
+      "selfcheck": {
+        "oracle": 1.0,
+        "nop": 0.0
+      }
+    },
+    {
+      "task_id": "cmo-13-chocolate-operations",
+      "path": "tasks/cmo-13-chocolate-operations",
+      "domain": "Media Operations",
+      "stage": "In-Campaign",
+      "channel": "Douyin",
+      "workspace_files": 8,
+      "reference_deliverables": [
+        "project-chocolate-operations.pdf"
+      ],
+      "rubric": {
+        "dimensions": 4,
+        "criteria_count": 11,
+        "total_weight": 25,
+        "scoring_mode": "llm_vlm"
+      },
+      "selfcheck": {
+        "oracle": 1.0,
+        "nop": 0.0
+      }
+    },
+    {
+      "task_id": "cmo-14-hotel-operations",
+      "path": "tasks/cmo-14-hotel-operations",
+      "domain": "Media Operations",
+      "stage": "In-Campaign",
+      "channel": "Douyin",
+      "workspace_files": 8,
+      "reference_deliverables": [
+        "project-hotel-operations.pptx"
+      ],
+      "rubric": {
+        "dimensions": 4,
+        "criteria_count": 12,
+        "total_weight": 27,
+        "scoring_mode": "llm_vlm"
+      },
+      "selfcheck": {
+        "oracle": 1.0,
+        "nop": 0.0
+      }
+    },
+    {
+      "task_id": "cmo-15-film-relaunch",
+      "path": "tasks/cmo-15-film-relaunch",
+      "domain": "Media Operations",
+      "stage": "In-Campaign",
+      "channel": "Meta",
+      "workspace_files": 9,
+      "reference_deliverables": [
+        "project-film-relaunch.pdf"
+      ],
+      "rubric": {
+        "dimensions": 5,
+        "criteria_count": 11,
+        "total_weight": 11,
+        "scoring_mode": "llm_vlm"
+      },
+      "selfcheck": {
+        "oracle": 1.0,
+        "nop": 0.0
+      }
+    },
+    {
+      "task_id": "cmo-16-meta-incrementality",
+      "path": "tasks/cmo-16-meta-incrementality",
+      "domain": "Measurement & Review",
+      "stage": "Post-Campaign",
+      "channel": "Meta",
+      "workspace_files": 13,
+      "reference_deliverables": [
+        "project-meta-incrementality.pdf"
+      ],
+      "rubric": {
+        "dimensions": 4,
+        "criteria_count": 12,
+        "total_weight": 28,
+        "scoring_mode": "llm_vlm"
+      },
+      "selfcheck": {
+        "oracle": 1.0,
+        "nop": 0.0
+      }
+    },
+    {
+      "task_id": "cmo-17-film-reach",
+      "path": "tasks/cmo-17-film-reach",
+      "domain": "Measurement & Review",
+      "stage": "Post-Campaign",
+      "channel": "X",
+      "workspace_files": 7,
+      "reference_deliverables": [
+        "project-film-reach.pdf"
+      ],
+      "rubric": {
+        "dimensions": 4,
+        "criteria_count": 10,
+        "total_weight": 22,
+        "scoring_mode": "llm_vlm"
+      },
+      "selfcheck": {
+        "oracle": 1.0,
+        "nop": 0.0
+      }
+    },
+    {
+      "task_id": "cmo-18-telecom-b2b",
+      "path": "tasks/cmo-18-telecom-b2b",
+      "domain": "Measurement & Review",
+      "stage": "Post-Campaign",
+      "channel": "LinkedIn",
+      "workspace_files": 7,
+      "reference_deliverables": [
+        "project-telecom-b2b.pdf"
+      ],
+      "rubric": {
+        "dimensions": 4,
+        "criteria_count": 10,
+        "total_weight": 22,
+        "scoring_mode": "llm_vlm"
+      },
+      "selfcheck": {
+        "oracle": 1.0,
+        "nop": 0.0
+      }
+    }
+  ]
+}
