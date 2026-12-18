@@ -2,7 +2,11 @@
 
 Open-source evaluation suite from Noumena for real-world marketing AI agents.
 
-**Current Release:** **CMO-Bench** — 15 de-identified **Harbor v1.4** task packages spanning all 6 marketing domains, hosted on HuggingFace at [Noumena-AI/CMO-Bench](https://huggingface.co/datasets/Noumena-AI/CMO-Bench).
+**Current Release:** **CMO-Bench** — 15 de-identified **Harbor v1.4** task packages spanning all 6 marketing domains.
+
+- **Paper:** [arXiv:2612.22656](https://arxiv.org/abs/2612.22656)
+- **Website:** [marketinglastexam.ai](https://marketinglastexam.ai)
+- **Dataset:** [Noumena-AI/CMO-Bench](https://huggingface.co/datasets/Noumena-AI/CMO-Bench)
 
 Each task is self-contained with an offline rollout container (`environment/`), multi-file workspace (`environment/task_folder/`), real practitioner reference deliverable (`solution/artifacts/`, 14 PDFs + 1 PPTX), and standalone rubric-driven LLM/VLM verifier (`tests/`).
 
@@ -72,6 +76,22 @@ Agents execute offline in `/workspace`, read workspace files from `/workspace/ta
 └── scripts/
     ├── download_dataset.py    # Download Noumena-AI/CMO-Bench from HuggingFace
     └── verify_contracts.py    # Run offline verifier contract tests across all tasks
+```
+
+## Citation
+
+If you use CMO-Bench in your research, please cite:
+
+```bibtex
+@misc{zou2026cmobenchmeasuringmarketingjudgment,
+      title={CMO-Bench: Measuring Marketing Judgment of AI Agents Across the Digital Campaign Lifecycle},
+      author={Guanyun Zou and Fei Ye and Tianyi Zhang and Zeming Liu and Jianghao Lin and Quanming Yao and Yangqiu Song and Jiajun Li and Huan Zhao},
+      year={2026},
+      eprint={2612.22656},
+      archivePrefix={arXiv},
+      primaryClass={cs.AI},
+      url={https://arxiv.org/abs/2612.22656},
+}
 ```
 
 ## Contact
