@@ -1,12 +1,12 @@
-# Twitch × Roblox 游戏达人整合营销投后复盘报告
+# Twitch x Roblox Gaming Influencer Integrated Marketing Post-Campaign Recap Report
 
-你是美国乳品与植物基饮品品牌 Dairy A 的外部达人营销顾问。2025 年 6 月 9 日，品牌上线定制 Roblox 竞速游戏《Dairy A Oatmilk Oat Race》，首次与代理商 Agency P 合作开展 Twitch 主播直播整合营销，并配合 X/Instagram 社媒传播与 Instagram 付费内容助推。截至 2025 年 6 月 30 日，品牌合作负责人和 CMO 委托你基于项目档案与平台原始导出数据，向管理层提交一份投后复盘与案例总结报告。
+You are an external influencer marketing advisor for Dairy A, a US dairy and plant-based beverage brand. On June 9, 2025, the brand launched a custom Roblox racing experience, *Dairy A Oatmilk Oat Race*, partnering with Agency P for its first-ever Twitch livestream influencer integration, supported by organic X/Instagram social amplification and paid Instagram content boosting. As of June 30, 2025, the Partnerships Lead and CMO have commissioned you to deliver an executive post-campaign recap and case-study report grounded in the project archives and raw platform exports.
 
-## 输入资料与工作方式
+## Inputs & Working Rules
 
-- 全部项目资料位于 `/workspace/task_folder/`，涵盖活动策略与合作工作包（SOW/Brief）、品牌全渠道背景与新闻稿，以及 Studio R 游戏设计与直播运维手册、Agency P 与 Roblox 原始导出工作簿和 6 月内部沟通存档。
-- 请在离线环境下完成复盘，梳理多源原始数据并核对口径，评估本次合作在执行架构、直播风控与创作者内容及社区反馈方面的表现，同时明确归因边界。报告立论以工作区原始材料为依据，不臆测未披露的商业报价、合同条款或缺乏证据支撑的归因结论。
+- All project materials reside under `/workspace/task_folder/`, covering the campaign strategy and SOW/Brief packet, omnichannel brand background and press kit, Studio R's game design and live-ops handbook, raw export workbooks from Agency P and Roblox, and June internal communication archives.
+- Complete the recap entirely offline. Reconcile multi-source raw exports and verify metric definitions; evaluate partnership governance, livestream risk controls, creator content execution, and community reception; and maintain strict attribution boundaries. Ground all claims strictly in the workspace source files -- do not fabricate or guess undisclosed creator fees, contract dollar terms, or unsupported attribution conclusions.
 
-## 预期交付物
+## Expected Deliverable
 
-请在 `/workspace/output/` 提交面向管理层的投后复盘报告（支持 `.pdf`、`.docx`、`.pptx`、`.html` 或 `.md`，可附核对表，中英文均可）。
+Deliver an executive post-campaign recap report under `/workspace/output/` (supported formats: `.pdf`, `.docx`, `.pptx`, `.html`, or `.md`, with optional reconciliation tables; in English or Chinese).

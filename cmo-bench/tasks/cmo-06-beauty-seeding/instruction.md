@@ -1,11 +1,11 @@
-# 护肤乙 Y25 女王节小红书品牌种草规划
+# Skincare Brand B Y25 Women's Day Xiaohongshu Brand Seeding Plan
 
-你是护肤乙社媒策略负责人。截至 2025-02-05，3 月 8 日女王节（2 月初启动蓄水，3 月上旬收官）临近。请围绕**面霜A**与**精华油B**两款核心主推单品，结合 `/workspace/task_folder/` 中的项目背景与 Y24H2 运营复盘口径资料、灵犀一方人群及聚光千瓜原始归因流水、策略人群全量 TGI 与 Q4 功能场景分月表，以及品牌产品手册和普通化妆品备案凭证，先按口径清洗核对原始流水，再制定可直接落地的女王节小红书种草规划，回应跨部门立项邮件里的分歧与待拍板事项。
+You are the Head of Social Media Strategy for Skincare Brand B. As of 2025-02-05, the March 8 Women's Day campaign (ramping up in early February and concluding in early March) is fast approaching. Focusing on two core hero SKUs -- **Cream A** and **Essence Oil B** -- use the materials under `/workspace/task_folder/` (including project background and Y24H2 post-campaign review methodology docs, Lingxi first-party audience and Spotlight (Juguang)/Qiangua raw attribution logs, full-table strategic audience TGI and Q4 monthly functional-scenario datasets, plus the brand product handbook and general cosmetic filing certificates) to first clean and reconcile the raw logs according to strict definitions, then craft an actionable Women's Day Xiaohongshu seeding plan that resolves cross-functional debates and open decisions raised in the kickoff email thread.
 
-## 必要约束
-- 仅依据 `/workspace/task_folder/` 离线材料推演。原始流水混有非主推常规线单品和跨档期记录，也包含测试计划、未满期数据及通用标签噪音，须按口径清洗聚合后再用于论证。
-- 区分站内泛搜索热度与一方真实成交效率，不把覆盖规模、相似度或高端偏好等同于必然购买，也不编造全店销量或 GMV 预测。
-- 对外沟通严格遵守普通化妆品备案功效边界，精华油B预算按立项邮件 55 万元框架分配。
+## Required Constraints
+- Reason strictly from the offline materials under `/workspace/task_folder/`. Raw logs mix in non-hero regular-line SKUs, out-of-window records, test campaigns, unmatured attribution windows, and generic tag noise; clean and aggregate according to the stated definitions before drawing conclusions.
+- Distinguish broad in-platform search buzz from first-party conversion efficiency; do not equate reach scale, audience similarity, or luxury preference with guaranteed purchases, and do not fabricate storewide sales or GMV forecasts.
+- Strictly observe general cosmetic filing efficacy boundaries in all external messaging, and allocate the Essence Oil B budget strictly within the RMB 550K framework specified in the kickoff email.
 
-## 预期交付物
-在 `/workspace/output/` 产出《护肤乙 Y25 女王节品牌种草规划》中文策略演示文稿（PDF 或 16:9 PPTX）。
+## Expected Deliverable
+Deliver a strategy presentation deck titled *Skincare Brand B Y25 Women's Day Xiaohongshu Brand Seeding Plan* under `/workspace/output/` (PDF or 16:9 PPTX).

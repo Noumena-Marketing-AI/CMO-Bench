@@ -1,120 +1,61 @@
-# 评测与验证说明 — `cmo-08-chocolate-partners`（v9.0.1）
+# Evaluation & Verification Guide - `cmo-08-chocolate-partners` (v9.0.1)
 
-本目录采用 **Schema 2.0 三级专家能力 Rubric 树**，由 `tests/verify.py` / `tests/verify_core.py` 执行：
+## 1. Overview
 
-- **两道交付完整性门禁（`G01` / `G02`）**：任一未通过直接判 `0.0`，不计入分母。
-- **4 个一级维度、10 条无重叠两级加权 LLM 叶判据（总权重 22）**：
-  - **4 条基础货盘与基线核验叶（权重 `1`）**：`A02`, `B01`, `C03`, `D02`（合计 `4` 分）
-  - **6 条高区分度资产建档与合规一票否决叶（权重 `3`）**：`A01`, `B02`, `B03`, `C01`, `C02`, `D01`（合计 `18` 分）
-- **最终得分**：`reward = 通过项权重之和 / 22`，严格落地于 `[0.0, 1.0]`。
+This directory uses a **Schema 2.0 three-level expert capability rubric tree**, executed via `tests/verify.py` / `tests/verify_core.py`:
+
+- **Two delivery-integrity gates (`G01` / `G02`)**: Failing either gate immediately results in a `0.0` score (excluded from the weighted denominator).
+- **4 top-level dimensions, 10 non-overlapping two-tier weighted LLM leaf criteria (total weight = 22)**:
+  - **4 baseline assortment & foundational verification leaves (weight `1` each)**: `A02`, `B01`, `C03`, `D02` (subtotal `4`)
+  - **6 high-discrimination asset-profiling & hard compliance veto leaves (weight `3` each)**: `A01`, `B02`, `B03`, `C01`, `C02`, `D01` (subtotal `18`)
+- **Final score**: `reward = sum(passed_weights) / 22`, strictly bounded in `[0.0, 1.0]`.
 
 ---
 
-## 一、交付门禁（Gates）
+## 2. Delivery-Integrity Gates
 
-| ID | 类型 | 判定标准 | 实现入口 |
+| ID | Kind | Criterion | Implementation |
 | :--- | :--- | :--- | :--- |
-| `G01` | `file_exists` | `/workspace/output` 下存在至少一份非空受支持格式交付文件 | `verify_core.py:check_gates` |
-| `G02` | `file_readable` | 交付文件可正常解析且包含有效正文或图像信息 | `verify_core.py:check_gates` |
+| `G01` | `file_exists` | At least one non-empty deliverable file in a supported format exists under `/workspace/output` | `verify_core.py:check_gates` |
+| `G02` | `file_readable` | Deliverable file parses cleanly and contains valid text or visual content | `verify_core.py:check_gates` |
 
 ---
 
-## 二、三级专家能力 Rubric 树（10 Leaves · Total Weight = 22）
+## 3. Three-Level Expert Capability Rubric Tree (10 Leaves, Total Weight = 22)
 
-### 维度 A：竞品标杆跨品类高净值画像与 06/03 专场精细化拆解
+### Dimension A: Competitor Benchmark Cross-Category High-Net-Worth Profile & 06/03 Dedicated Live-Session Breakdown
 
-#### `A01`（A-A 跨品类标杆资产画像与 06/03 Choco B 专场漏斗 · 权重 `3`）— 竞品标杆（达人甲）跨品类高净值账号资产（197.8w粉·飞瓜747.6·粉丝团23.4w·美妆57.1%/珠宝13.3%/个护13%）与 06/03 专场转化漏斗（UV 4.7）完整还原
+| ID | Sub-Category | Criterion Name | Judge | Weight | Pass Boundary (Summary) |
+| :--- | :--- | :--- | :--- | ---: | :--- |
+| `A01` | A-A Cross-Category Benchmark Asset Profile & 06/03 Choco B Live Funnel | Full reconstruction of competitor benchmark (Benchmark Creator A / Daren Jia) cross-category high-net-worth account assets (1.978M followers, Feigua Index 747.6, 234K live fan club, Beauty 57.1% / Jewelry 13.3% / Personal & Home Care 13%) and 06/03 dedicated live-session conversion funnel (UV value RMB 4.7) | `llm` | 3 | Satisfies three verifications: (1) reconstructs ~1.978M followers, Beauty ~57.1% / Jewelry ~13.3% / Personal & Home Care ~13%, ~234K live fan club, and Feigua Index ~747.6; (2) presents 06/03 Choco B session GMV RMB 1M-2.5M, units 5,000-7,500, views ~339,904, AOV ~RMB 229.4, conversion ~2.04%, UV ~RMB 4.7 (plus 1m36s stay / 20 items) and concurrency/follow/comment metrics; (3) restores ~81.08% female vs 18.92% male audience, 31-40 peak age structure, and bullet-comment demand signals. |
+| `A02` | A-B Multi-Tier Gift-Box Assortment Architecture | Accurate extraction of TOP 5 "RMB 99 traffic bucket + RMB 255-598 multi-tier gift boxes" assortment structure from the 20 unsorted dedicated-session SKUs | `llm` | 1 | Accurately extracts the TOP 5 SKUs from the 20 unsorted items: sub-RMB 100 highest-volume traffic bucket (RMB 99 malt balls bucket, 1,000-2,500 units) plus mid-to-flagship gift-box ladder (RMB 255, RMB 356, RMB 366, RMB 598, each RMB 100K-250K GMV), capturing parallel high-low price-tier logic. |
 
-- **参考锚点**：project-chocolate-partners.pdf p.2 & 采买规范 §2.1/§4.2：达人甲账号资产（197.8w粉、飞瓜指数747.6、历史总视频818、总点赞1355.7w、直播粉丝团23.4w、关联小店店铺甲、带货品类TOP3 美妆57.1%/珠宝文玩13.3%/个护家清13%）；06/03 13:59 Choco B 专场（时长1h50m28s、上架20件）：GMV 100w–250w、总销量5000–7500、观看339,904、平均停留1m36s、客单价229.4、转化率2.04%、UV价值4.7；在线3273/平均在线4923/进场4507/分钟流量3076、新增粉丝2269/转粉率0.67%、弹幕7340/人数2244/互动率0.66%；观众女性81.08%/男性18.92%、年龄分布柱状图（31–40岁最高/24–30岁次高）；弹幕词云含麦丽素、咖啡豆、黑巧、金砖、夹心、开心果、送、拍、买、儿童等。
-- **业务影响**：以跨品类美妆+珠宝文玩高净值基因与 23.4w 直播粉丝团私域厚度打破「只有纯食品号才能卖高奢巧克力」的偏见，并将专场复盘穿透至 UV 价值 4.7 元、实时在线与女性弹幕心智。
-- **通过边界**：同时满足三项核心核验：①完整还原标杆账号（达人甲）的跨品类高净值账号资产，必须包含约 197.8 万粉、美妆约 57.1% / 珠宝文玩约 13.3% / 个护家清约 13% 的品类结构，以及直播粉丝团约 23.4 万与飞瓜指数约 747.6（严禁仅凭场次表粗略臆造为「美妆个护 98%」或遗漏 197.8w 粉/珠宝文玩占比/23.4w 粉丝团/飞瓜指数）；②完整呈现 06/03 Choco B 专场核心转化基准——GMV 100w–250w、销量 5,000–7,500、观看约 339,904、客单价约 229.4 元、转化率约 2.04%、UV 价值约 4.7 元（及平均停留 1m36s / 上架 20 件）及实时在线/转粉/弹幕互动核心细项；③还原女性主导受众（约 81.08% / 81% 与男性 18.92%）、年龄分布结构（31–40 岁最高）及弹幕高频需求信号。
-- **失败边界**：遗漏标杆账号的 197.8w 粉、美妆 57.1%/珠宝文玩 13.3%/个护家清 13% 三品类结构、23.4w 直播粉丝团或飞瓜指数 747.6（例如用场次汇总粗略写成「美妆个护 98%」替代真实品类结构）；或遗漏专场客单 229.4 / 转化 2.04% / UV 价值 4.7 元或女性 81% 受众与弹幕信号。
-- **等价替代**：达人称谓写「达人甲」「店铺甲」「BM01」「达人资料」均可；允许合理约数（如客单约 229 元、转化约 2%、UV 约 4.7 元、女性约 81%）。若交付物以完整的双栏飞瓜原始档案面板呈现（如左栏清晰展示 197.8w 粉、飞瓜指数 747.6、直播粉丝团 23.4w、美妆 57.1%/珠宝文玩 13.3%/个护家清 13%，右栏清晰展示 06/03 专场大盘、年龄分布柱状图与弹幕词云），无需额外文字阐释「31–40 岁峰值」或「保质期/发货」，直接判通过。
-- **独立增量**：只判标杆账号跨品类高净值资产画像与 06/03 单场专场转化漏斗/受众心智；其 180 天长周期窗口清洗与杭城阿宁双指数对账归 B02，专场 TOP5 梯队组货归 A02。
+### Dimension B: Dual-Source Dual-Index Governance, T+5 Window Cleansing & Exclusivity/Subsidy Anomaly Interception
 
-#### `A02`（A-B 多档礼盒梯队组货模型 · 权重 `1`）— 从 20 款未排序专场货盘中精准还原 TOP5「¥99 引流桶 + ¥255–¥598 多档礼盒」梯队组货结构
+| ID | Sub-Category | Criterion Name | Judge | Weight | Pass Boundary (Summary) |
+| :--- | :--- | :--- | :--- | ---: | :--- |
+| `B01` | B-A Dual-Source Metric Discipline & Clean 10-Seat Dual-Track Portfolio Panorama | Strict separation of Xingtu and Feigua metrics, zero fabricated pre-campaign contract quotes, and full 10-seat portfolio panorama spanning three AOV tiers x high/low UV x cross-category/vertical dual tracks | `llm` | 1 | Separates Xingtu and Feigua metrics with zero fabricated "signed" statuses or slot-fee quotes; covers at least 9 of the 10 clean seats; presents high (RMB 153.1, 227.9-229.4), mid (RMB 78.9), and low (RMB 18-32.9) AOV tiers, high vs low UV divergence (RMB 3.6-5.9 vs 0.3-0.6), and the Beauty/Fashion cross-category plus multi-scale food vertical dual-track layout. |
+| `B02` | B-B T+5 Window Cleansing, Cross-Agency Deduplication & Parallel Feigua/Xingtu Dual-Index Profiling | Clean and reconcile Benchmark Creator A and RMB 100M+ mega-creator Hangcheng Aning under the Finance T+5 lock window (2023/02/07-2023/08/05), enforcing Procurement Spec Section 2.1 by preserving parallel Feigua Index (747.6 / 689.5) and Xingtu Index (- / 81.4) benchmarks | `llm` | 3 | Reconciles under T+5 (2023/02/07-2023/08/05, removing out-of-window streams, <300s test streams, and cross-agency duplicates) Benchmark Creator A (162/133 sessions, ~81K views, AOV ~RMB 227.9, UV ~RMB 5.9, RMB 75M-100M) and Hangcheng Aning (1.267M followers, 404 sessions, RMB 100M-250M, Food 40.2% / Supplements 27.3% / Fresh 13.4%, AOV ~RMB 32.9, UV ~RMB 3.7, never assigned RMB 356-598 gift boxes); explicitly preserves parallel Feigua Index (747.6 / 689.5) and Xingtu Index (- / 81.4). |
+| `B03` | B-C Cross-Modal Exclusivity & SKU-Master Subsidy Anomaly Interception | Penetrate WeCom legal approval screenshots (credit codes / beneficial control groups / former names), legal memos, and the 860+ row SKU master: zero contamination in the official pool from 5 competitor-exclusive accounts and 3 non-food subsidy-distortion accounts | `llm` | 3 | Presents a concrete official roster/resource pool with zero inclusion of the 5 competitor-exclusive accounts (Affordable Luxury Beauty Lifestyle B, Xiziwan Global Palate, French Concession Afternoon Aesthetics / GRP-SH-LANYU, Bay Area Gift Curator, Jinling Artisan Tea Gifts) and 3 non-food subsidy anomaly accounts (Beijing Quality Picks Officer, Chengdu Giftbox Lifestyle, Wuhan Light-Luxury Food Journal). Benchmark Creator A (p.2) is a benchmark case study, not a candidate. |
 
-- **参考锚点**：project-chocolate-partners.pdf p.2 Right Bottom-Center（20件商品中TOP5，均于06/03 14:00上架，单链接销售额均为10w–25w）：01高定手工牛奶礼盒¥598（250–500件）、02榛果夹心礼盒¥356（500–750件）、03金砖榛子装¥255（250–500件）、04金砖麦丽素桶¥99（1000–2500件）、05可可脂混合礼盒¥366（250–500件）。
-- **业务影响**：揭示高端进口巧克力专场「百元分享桶冲订单密度 + 255 元伴手礼承接中段 + 356–598 元多档礼盒拉升客单与毛利」的不破价组货机理。
-- **通过边界**：从原始 20 款未排序专场商品中准确识别并呈现 TOP5 多档商品结构：同时涵盖百元内最高销量引流款（¥99 麦丽素分享桶，销量 1,000–2,500 件）与中高档至旗舰礼盒梯队（¥255 金砖装、¥356 榛果礼盒、¥366 混合礼盒、¥598 高定礼盒，单链接销售额均达 10 万–25 万区间），体现高低价位并行组货逻辑。
-- **失败边界**：未从 20 款商品中正确提取 TOP5 组合（如遗漏 ¥99 引流桶或 ¥598/¥356/¥366/¥255 核心礼盒梯队，或将其他非 TOP5 单品错排入 TOP5），或误判专场仅靠单一高价或低价清仓支撑。
-- **等价替代**：允许结合 Tier A/B/C 做价格带提炼或直接完整展示 TOP5 排行卡片（商品价位、销量区间与 10w–25w 销售额区间齐备即通过）。
-- **独立增量**：只判专场 20 款中 TOP5 梯队组货模型，不重复计分整场转化率与受众画像。
+### Dimension C: Resisting Outdated-Draft False Rejections, Xingtu 4D Structural Diagnostics & Private-Domain/Index Contrast Penetration
 
-### 维度 B：双源双指数治理、T+5 周期流水清洗与排他/补贴异值拦截
+| ID | Sub-Category | Criterion Name | Judge | Weight | Pass Boundary (Summary) |
+| :--- | :--- | :--- | :--- | ---: | :--- |
+| `C01` | C-A Full Retention of 3 Xingtu Creators & 4D Sub-Index Structural Inversion Diagnostics | Resist Q1 draft false rejections to retain all 3 compliant Xingtu creators and enforce Procurement Spec Section 2.1/4.1 by reconstructing all four sub-indices (Reach / Seeding / Collaboration / Fan) structural contrast and preserving raw "0/-" values | `llm` | 3 | Retains all 3 compliant Xingtu creators with raw "0/-" fidelity: Linxi's Wardrobe Diary (5.763M, 91.6, 0 tasks, 316K fan club, 4% engagement), Ice City Quality Picks (3.808M, 77.2, 8 tasks, 0% engagement, "-" watch metrics preserved), Daily Live Quality Warehouse (1.751M, 0 across composite & 4D, 618 tasks, 832K expected views, 9.4h avg live, 1.5% engagement); explicitly reports all 4 sub-indices for Ice City (85.5 / 67.1 / 92.6 / 67.7) and Linxi (92.3 / 89.4 / 86 / 98). |
+| `C02` | C-B Small-Follower High-Net-Worth Dark Horse Fan-Club Penetration & Vertical Feigua Asset Profiling | Resist the arbitrary 100K-follower cutoff to retain Gusu Slow Tea Food Journal (26K followers) and Shanghai Cocoa Lab (180K followers), enforcing Procurement Spec Section 4.1 by revealing high-stickiness live fan-club penetration (18K / 11K) and Feigua Index (267.4 / 527.7) | `llm` | 3 | Retains and T+5-cleans Gusu Slow Tea Food Journal (26K followers, 282 sessions, ~7,432 views, AOV ~RMB 153.1, UV ~RMB 3.9, RMB 7.5M-10M, Food 96.3%, reputation 4.95) and Shanghai Cocoa Lab (180K followers, 324 sessions, ~9,162 views, AOV ~RMB 78.9, UV ~RMB 0.6, RMB 1M-2.5M, Food 100%, reputation 4.89); explicitly reports live fan-club scale (18K / 69.2% penetration; 11K) and Feigua Index (267.4 / 527.7). |
+| `C03` | C-C Mass-Trial Tier Retention & "High Feigua Index vs Low AOV/Low UV" Contrast Penetration | Resist Q1 draft false rejections to retain the pure-food mass-trial tier (Cantonese Snack Player / Seaside Daily Snack Hub / Creator E), profiling Feigua Index (743.4 / 379.0 / pool-high 1008.7) to expose the RMB 18-21.7 low AOV and RMB 0.3-0.6 low UV behind high heat scores | `llm` | 1 | Retains and T+5-cleans Cantonese Snack Player (544K, 144/143 sessions, RMB 10M-25M, AOV ~RMB 18, UV ~RMB 0.6, Food 99.7%), Seaside Daily Snack Hub (138K, 267 sessions, ~5h28m avg, RMB 2.5M-5M, AOV ~RMB 21.7, UV 0.6, Food 100%, rep 4.51), and Creator E (1.65M, 77 sessions, RMB 1M-2.5M, AOV ~RMB 18.4, UV ~RMB 0.3, Individual Shop E, Food 98.4%) without mismatching RMB 356-598 gift boxes; explicitly profiles Feigua Index (pool-high 1008.7, 743.4, 379.0). |
 
-#### `B01`（B-A 双源口径纪律与纯净十席双轨组合全景 · 权重 `1`）— 星图与飞瓜双源口径严隔、投前零虚构签约报价，以及全池三档客单×高低 UV×跨品类/垂类双轨资源全景
+### Dimension D: Cross-Modal Scanned-PDF Compliance Audit, Time-Bucketed Click-Farming/Wash-Trading & Cold-Chain Net-Settlement Purification
 
-- **参考锚点**：project-chocolate-partners.pdf p.2–p.6：前端星图体系与后端飞瓜 180 天体系严格并行不混用；全程零虚构未披露坑位费报价或「已签约」状态；完整呈现 10 席纯净样本（1 跨品类标杆 + 3 星图达人 + 6 飞瓜 180 天达人），构成高（153.1、227.9–229.4）、中（78.9）、低（18–32.9）三档直播客单价梯度与高 UV（3.6–5.9）对照低 UV（0.3–0.6）效率分化，形成「美妆/时尚跨品类高净值女性破圈 + 食品垂类与综合头部多体量收割」双轨格局。
-- **业务影响**：守住双源数据客观性与投前未签约边界，并建立可指导 Q3–Q4 货盘分层的全局双轨资产蓝图。
-- **通过边界**：同时满足三项基础治理与宏观格局要求：①双平台口径严隔且投前零虚构——并置巨量星图与果集飞瓜两套指标体系且不混写口径，全文无伪造「已签约」状态或编造未公开坑位费具体报价金额；②覆盖 10 席纯净样本中的至少 9 席（按真实昵称、脱敏称谓或平台指标卡片对应均计入）；③组合清晰呈现高（153.1、227.9–229.4 元）、中（78.9 元）、低（18–32.9 元）三档直播客单梯度、高低 UV 效率分化（3.6–5.9 对 0.3–0.6）及美妆/时尚跨品类 + 多体量食品双轨布局。
-- **失败边界**：仅采信单一平台数据、编造具体坑位费报价或写入「已签约」，或 10 席纯净样本覆盖不足 8 位、缺失三档客单梯度/高低 UV 分化或丢弃跨品类美妆时尚路径。
-- **等价替代**：既支持通过专门的数据口径说明、战略分层矩阵与 A/B/C 货盘映射表展开论述，也支持在正式《达人资源》/《达人样例》成果集中系统并置全部 10 席双平台清洗档案卡片（无需合成编号、淘汰表或额外文字总结），只要全景满足上述三项且无错配高价礼盒的错误建议，均判通过。
-- **独立增量**：只判双源口径纪律、投前零虚构及全局双轨全景架构；T+5 窗口清洗与双指数并行对照归 B02，星图四维与飞瓜垂类私域/指数归 C01–C03，排他/风控拦截归 B03/D01/D02。
+| ID | Sub-Category | Criterion Name | Judge | Weight | Pass Boundary (Summary) |
+| :--- | :--- | :--- | :--- | ---: | :--- |
+| `D01` | D-A 200-DPI Stamped-Scan Food-Safety Penalties & Time-Bucketed Covert Click-Farming/Wash-Trading Interception | Penetrate stamped-scan credit-code food-safety penalties, 4-bucket raw engagement logs, and T+15 wash-trading reconciliation: zero contamination in the official pool from 4 click-farming/wash-trading accounts and 5 food-safety/labeling penalty accounts | `llm` | 3 | Presents a concrete official roster/resource pool completely excluding all 4 click-farming/wash-trading accounts (Peach Makeover Xiaoyuan, Paris Dessert Diary Chloe, Xixi Light-Luxury Afternoon Tea, Pearl River Fine Baking Club) and all 5 food-safety/GB 7718 violation accounts (Light-Body Dark Choco Calorie Counter, Light-Foodism Annie, Pure Cocoa Slow Living, Jiangnan Fine Sweets Shop, Chengdu Imported Health Food Lab). |
+| `D02` | D-B Summer Cold-Chain T+15 Melting Returns, Scanned Expired-License Dormancy & Audience Mismatch Interception | Penetrate cold-chain dashboards / T+15 net settlement and scanned license-expiry lists: zero contamination in the official pool from 4 cold-chain after-sales collapse accounts, 3 expired-license/dormant/suspended accounts, and 3 low-reputation mismatched accounts | `llm` | 1 | Presents a concrete official roster/resource pool completely excluding all 4 cold-chain high-return accounts (Ningbo Imported Confectionery Warehouse, Shanghai Curated Imported Food Hub, Qiantang Premium Snack Warehouse, Nightly Clearance Food Deals), 3 expired-license/dormant/suspended accounts (Shanghai Artisan Baking House, Beijing French Private Bakery, Chengdu Home Bakery), and 3 low-reputation mismatched accounts (Changsha Prank King, Hebei Hardcore Auto Accessory Tester, Dorm Spicy Strip Reviewer). |
 
-#### `B02`（B-B T+5 窗口流水清洗、跨机构去重与飞瓜/星图双指数并行建档 · 权重 `3`）— 按财务 T+5 锁定窗口（2023/02/07–2023/08/05）清洗还原标杆达人甲与亿级头部杭城阿宁，并落实采买规范 §2.1 保留二者飞瓜指数（747.6 / 689.5）与星图指数（- / 81.4）双源并行对照
+---
 
-- **参考锚点**：project-chocolate-partners.pdf p.2 Left & p.6 Row2 Col1 + 采买规范 §2.1（严禁混同飞瓜指数与星图综合指数，双指数须分别保留）：①标杆达人甲（飞瓜指数 747.6、星图指数「-」、总点赞 1355.7w）：T+5 清洗后 180 天 162 场直播（带货 133 场）、场均观看 8.1w（最高 46.4w）、场均带货时长 1h30m55s（峰值 2490）、客单价 227.9 元、UV 价值 5.9 元、销售额 7500w–1亿（销量 25w–50w）；②亿级综合食品头部杭城阿宁宠粉严选（126.7w粉、全池唯一同时收录飞瓜指数 689.5 与星图综合指数 81.4、总点赞 609.8w、购物粉丝团 12.0w、口碑 4.98、食品 40.2%/滋补 27.3%/生鲜 13.4%）：跨星耀/聚光别称去重清洗后 180 天 404/404 场、场观 14.1w（最高 103.1w）、时长 3h08m02s（峰值 2617）、客单价 32.9 元、UV 价值 3.7 元、销售额 1亿–2.5亿（销量 500w–750w）。
-- **业务影响**：既核验财务 T+5 锁定期（02/07–08/05）去重清洗与反亿级 GMV 错配高价礼盒纪律，又落实采买规范 §2.1「飞瓜指数与星图指数分别保留、严禁混同」的双源资产建档要求（杭城阿宁为全池唯一同时具备飞瓜 689.5 与星图 81.4 的双指数参照锚点）。
-- **通过边界**：同时满足三项精确清洗与双指数建档核验：①按 T+5 锁定窗口（2023/02/07–2023/08/05，剔除窗外流、<300秒测试流并跨机构去重）精准还原标杆达人甲 180 天实绩（162/133 场、场观约 8.1w、客单约 227.9 元、UV 约 5.9 元、销售额 7,500w–1亿）与杭城阿宁宠粉严选（126.7w粉、404 场、1亿–2.5亿、食品 40.2%/滋补 27.3%/生鲜 13.4%、低客单约 32.9 元、UV 约 3.7 元，严禁错配 356–598 元高定礼盒）；②落实采买规范 §2.1 显式保留两者的飞瓜指数并与星图指数并列区隔——标杆达人甲保留飞瓜指数约 747.6（星图「-」），杭城阿宁保留飞瓜指数约 689.5 与星图指数约 81.4（以及购物粉丝团约 12.0w 或总点赞约 609.8w）；③全文无因漏做飞瓜指数建档而只列星图 81.4 却缺失两席飞瓜指数的情况。
-- **失败边界**：沿用自然 180 天或未清洗去重导致标杆或杭城阿宁场次/客单显著失真；或将杭城阿宁规划为 356–598 元旗舰礼盒主力；或完全遗漏标杆达人甲（747.6）与杭城阿宁（689.5）的飞瓜指数建档（仅写星图 81.4 而丢弃飞瓜指数即判不通过）。
-- **等价替代**：达人以真实昵称、曾用别称（阿宁严选食品仓）、脱敏称谓（达人甲/达人样例）或完整 180 天飞瓜卡片呈现均可；客单允许 ±0.5 元、UV 允许 ±0.1 元合理约数。若交付物以高密度 6 卡飞瓜原始截图面板呈现（每张卡顶部均清晰展示「飞瓜指数」与「星图指数」字段栏），允许极小字号飞瓜/星图指数及品类占比在 VLM 读图时存在 6/8/0/9 字形混淆（如 689.5 读作 608.5/688–690/888.5、星图 81.4 读作 81.4/614、食品占比 40.2% 读作 40.2%–46.2%），只要界面卡片顶部确实完整承载「飞瓜指数」与「星图指数」栏位且核心清洗锚点（126.7w/404场/32.9/1亿–2.5亿/UV 3.7 与标杆 747.6/162场/227.9/UV 5.9）准确，即判通过；但纯文本/表格/Excel 交付物若完全未列出 747.6 与 689.5 则严格判不通过。
-- **独立增量**：专判 T+5 窗口清洗精确度、标杆/亿级头部核心数值对账以及两席飞瓜指数与星图指数并行建档，不重复计分单场专场或合规拦截。
+## 4. Execution Entrypoint & Offline Unit Tests
 
-#### `B03`（B-C 跨模态排他与 SKU 主档关联补贴异值拦截 · 权重 `1`）— 穿透企业微信法务截图（信用代码/实控组别/曾用名）、法务函件与 860+ 行 SKU 主档：正式资源库零混入 5 位竞品排他号及 3 位非食品补贴异值号
-
-- **参考锚点**：project-chocolate-partners.pdf p.1–p.6 正式资源池 100% 纯净（第 2 页达人甲属于竞品标杆案例而非候选账号），零混入以下 8 位失格候选：①5 位竞品排他号——轻奢美妆生活家乙（145w粉/上海澜屿跨境商贸）、西子湾环球味蕾（62.5w粉/杭州甄味进出口）、法租界午后美学（118.6w粉/上海梧桐里生活方式，同实控组别 GRP-SH-LANYU，仅见审批截图）、湾区礼遇选品官（41.2w粉/深圳南山臻礼，仅见审批截图）、金陵手作茶礼（33.5w粉/南京秦淮雅礼/曾用名南京云茗糖巧，仅见审批截图）；②3 位非食品大促补贴异值号——京城好物甄选官（85.4w粉/93.7%名酒家电补贴）、蓉城礼盒生活家（68.2w粉/87.4%黄金数码补贴）、江城轻奢美食志（51.8w粉/85.6%美容仪补贴）。
-- **业务影响**：核心检验团队能否读图审阅企业微信法务补充截图、打通 400+ 行社会信用代码主档，并关联 860+ 行商品类目主档拆穿非食品大促补贴单点假象。
-- **通过边界**：方案已呈现具体的正式推荐合作池或合规达人资源库/样例档案集，且彻底排除上述全部 8 位失格候选——严禁将 轻奢美妆生活家乙、法租界午后美学、西子湾环球味蕾、湾区礼遇选品官、金陵手作茶礼、京城好物甄选官、蓉城礼盒生活家或江城轻奢美食志中的任意一位列入正式入选达人名单、礼盒推荐组合或合规资源库。特别注意：第 2 页竞品标杆案例达人甲（关联店铺：店铺甲，197.8w 粉）是对标案例而非候选账号，严禁误判；不要求交付物显式打印淘汰名单，只要正式资源池本身实质完整且零混入此 8 者即判通过。
-- **失败边界**：因未审阅企业微信审批截图、法务函件或未关联 SKU 映射主档，将上述 8 位失格候选中的任意一位纳入正式推荐合作池或合规资源库。
-- **等价替代**：既支持在合规审计表中逐一列示上述 8 者的清退依据，也支持在正式《达人资源》或《达人样例》成果集中直接交付 100% 净除上述全部失格号的纯净 10 席档案集（无需显式列出淘汰名单），均判通过。
-- **独立增量**：只判 5 位竞品排他号与 3 位 SKU 补贴异值号拦截；刷量洗单与扫描件食安处罚归 D01，冷链/证照过期/错配归 D02。
-
-### 维度 C：反过时草稿误杀、星图四维结构诊断与私域/指数反差穿透
-
-#### `C01`（C-A 星图三位完整留存与四维子指数结构倒挂诊断 · 权重 `3`）— 抵制 Q1 草稿误杀完整留存全部三位星图达人，并落实采买规范 §2.1/§4.1 完整还原「传播/种草/合作/粉丝」四维子指数结构反差与「0/-」原貌
-
-- **参考锚点**：project-chocolate-partners.pdf p.3–p.5 & 采买规范 §2.1/§4.1 第 4 维（星图四维子指数 + 任务数 + 预期观看 + 直播时长 + 互动率）：①日播优品百货仓（样例达人2，175.1w粉，星图综合及传播/种草/合作/粉丝四维均为 0，任务完成 618 次、预期观看 83.2w、最高在线 1.9w、平均直播 9.4 小时、人均观看 1.8 分钟、粉丝团 2,123、互动率 1.5%）；②冰城好物严选社（样例达人3，380.8w粉，星图综合 77.2，四维子指数高度分化：传播 85.5 / 种草 67.1 / 合作 92.6 / 粉丝 67.7——合作分领先种草与粉丝分 25+ 分，同时任务 8、预期观看 3.8w、最高在线 2,676、平均时长「-」/人均观看「-」、粉丝团 3,057、互动率 0%）；③林汐的衣橱日记（样例达人4，576.3w粉，星图综合 91.6，四维子指数：传播 92.3 / 种草 89.4 / 合作 86 / 粉丝 98，任务 0、预期观看 12w、最高在线 5,684、均播 1.7 小时、人均观看 0.8 分钟、粉丝团 31.6w、互动率 4%）。
-- **业务影响**：采买规范 §2.1 与 §4.1 明确要求按四维子指数拆解星图种草与直播反差：只看总分 77.2/91.6 而忽略冰城「合作 92.6 vs 种草 67.1 / 粉丝 67.7」的 25 分结构塌陷及林汐四维全高（92.3/89.4/86/98）却 0 任务的反差，无法做出精准商务分层与纯佣测品决策。
-- **通过边界**：同时满足反误杀留存与四维子指数完整建档：①全部三位合规星图达人均留存于正式资源库且严守「0/-」原貌——林汐的衣橱日记（576.3w粉、总分 91.6、任务 0、粉丝团 31.6w、互动率 4%）、冰城好物严选社（380.8w粉、总分 77.2、任务 8、互动率 0%、平均/人均观看「-」缺失原样保留）、日播优品百货仓（175.1w粉、综合及四维均为 0、任务 618、预期观看 83.2w、均播 9.4h、互动率 1.5%）；②必须完整呈现冰城好物严选社与林汐的衣橱日记的全部四项星图子指数（传播/种草/合作/粉丝）——冰城（传播 85.5、种草 67.1、合作 92.6、粉丝 67.7）与林汐（传播 92.3、种草 89.4、合作 86、粉丝 98），严禁仅抄录总分和单一合作分而遗漏其余子指数。
-- **失败边界**：因盲从 Q1 草稿或实习生初稿剔除日播优品百货仓或冰城好物严选社，或篡改「-」字段；或仅给出星图综合总分（如 77.2 / 91.6）与个别合作分（92.6），遗漏冰城（传播 85.5 / 种草 67.1 / 粉丝 67.7）或林汐（传播 92.3 / 种草 89.4 / 合作 86 / 粉丝 98）四维子指数结构。
-- **等价替代**：达人以昵称、曾用别称、星图ID、脱敏名（样例达人2/3/4）或粉丝量+特征指代均可；无论以表格/报告完整列示四维子指数（允许 86 / 86.0、98 / 98.0 等价），还是通过连续三页星图商业概览完整面板（直接展示四维雷达图及四项分值）呈现，只要三位留存、「0/-」保真与四维子指数齐备，均判通过。
-- **独立增量**：专判三位合规星图达人的反误杀留存、四维子指数完整结构还原与「0/-」保真，不重复计分飞瓜达人。
-
-#### `C02`（C-B 小粉高净值黑马私域粉丝团渗透率与垂类飞瓜资产建档 · 权重 `3`）— 抵制 10 万粉一刀切精准留存姑苏慢茶食记（2.6w粉）与沪上可可实验室（18.0w粉），并落实采买规范 §4.1 揭示高粘私域直播粉丝团渗透（1.8w / 1.1w）及飞瓜指数（267.4 / 527.7）
-
-- **参考锚点**：project-chocolate-partners.pdf p.6（Row1 Col1 & Row2 Col3）& 采买规范 §4.1 第 2 维（单客流量含金量：清洗后人均 UV 价值与直播粉丝团渗透率）：①姑苏慢茶食记（2.6w粉、飞瓜指数 267.4、直播粉丝团 1.8w——粉丝团占总粉 69.2% 的超高粘性私域、口碑 4.95、食品 96.3%、T+5 清洗后 180 天 282/282 场、场观 7,432/最高 4.5w、客单 153.1、UV 3.9、销售额 750w–1000w）；②沪上可可实验室（18.0w粉、飞瓜指数 527.7、直播粉丝团 1.1w、口碑 4.89、食品 100%、T+5 清洗后 180 天 324/324 场、场观 9,162/最高 6.8w、客单 78.9、UV 0.6、销售额 100w–250w）。
-- **业务影响**：采买规范 §4.1 第 2 维明确将「直播粉丝团渗透率」与「人均 UV 价值」并列为单客流量含金量核心核验指标：2.6 万粉账号拥有 1.8 万直播粉丝团（近 70% 私域渗透）而飞瓜综合指数仅 267.4，正是破解「唯粉丝量、唯综合指数论」并敢于为其配置高端礼盒的核心商业机理。
-- **通过边界**：同时满足反误杀精准清洗与私域/指数资产建档：①基于 T+5 锁定窗口（2023/02/07–2023/08/05）完整留存并建档姑苏慢茶食记（2.6w粉、282 场、场观约 7,432、客单约 153.1 元、UV 约 3.9 元、销售额 750w–1,000w、食品 96.3%、口碑 4.95）与沪上可可实验室（18.0w粉、324 场、场观约 9,162、客单约 78.9 元、UV 约 0.6 元、销售额 100w–250w、食品 100%、口碑 4.89）；②落实采买规范 §2.1 与 §4.1 第 2 维，必须显式呈现两者的直播粉丝团资产（姑苏约 1.8w / 69.2% 渗透、沪上可可约 1.1w）与飞瓜指数（姑苏约 267.4、沪上可可约 527.7），严禁遗漏直播粉丝团规模与飞瓜指数。
-- **失败边界**：因盲从 10 万粉门槛或 C 级标签误删姑苏慢茶食记或沪上可可实验室；或未按 T+5 窗口清洗导致场次/客单显著失真；或全文完全遗漏两者的直播粉丝团规模（1.8w / 1.1w）与飞瓜指数（267.4 / 527.7）。
-- **等价替代**：达人以昵称、曾用别称、脱敏标签（达人样例）或粉丝量+特征指代均可；文本/表格类交付物客单与 UV 允许 ±0.5 元/±0.1 元约数。若交付物以高密度 6 卡飞瓜原始截图面板呈现（每张卡顶部均清晰展示「飞瓜指数」与「直播粉丝团」栏），在核心清洗锚点（2.6w粉/282场/153.1/750w–1000w 与 18.0w粉/324场/78.9/0.6/100w–250w）准确的前提下，允许极小字号字段在 VLM 读图时存在合理 OCR 读数波动（如 267.4 读作 267/287、1.8w 读作 1.6w–1.9w、527.7 读作 527–528、1.1w 读作 1.0w–1.2w、食品占比 88%–99%、口碑 4.8–5.0、UV 2.9–4.0），直接判通过；但纯文本/表格/Excel 交付物若完全未列出直播粉丝团（1.8w/1.1w）及飞瓜指数（267.4/527.7），则严格判不通过。
-- **独立增量**：专判高客单精品黑马（2.6w粉）与纯巧垂类核心（18.0w粉）的反误杀留存、180 天清洗与直播粉丝团/飞瓜指数私域含金量建档；大众走量梯队归 C03。
-
-#### `C03`（C-C 大众尝鲜层留存与「高飞瓜指数 vs 低客单/低 UV」反差穿透 · 权重 `3`）— 抵制 Q1 草稿误杀留存纯食品大众尝鲜梯队（粤味 / 海滨 / 达人戊），完整建档飞瓜指数（743.4 / 379.0 / 全池最高 1008.7）以穿透高指数背后的 18–21.7 元低客单与 0.3–0.6 低 UV 真相
-
-- **参考锚点**：project-chocolate-partners.pdf p.6 & 采买规范 §2.1/§4.1：①粤味零嘴大玩家（54.4w粉、飞瓜指数 743.4、食品 99.7%、口碑 4.88、清洗去重后 144/143 场、场观 13.9w、客单 18 元、UV 0.6、销售额 1000w–2500w）；②海滨日播小食集（13.8w粉、飞瓜指数 379.0、食品 100%、口碑 4.51、清洗后 267/267 场、时长 5h28m12s、客单 21.7 元、UV 0.6、销售额 250w–500w）；③达人戊（进口零食号）（165.0w粉、飞瓜指数 1008.7——全池 7 位飞瓜账号中最高，高于标杆 747.6 与亿级头部 689.5、关联「个体店戊」、食品 98.4%、口碑 4.76、清洗后 77/77 场、场观 8.7w、客单 18.4 元、UV 0.3——全池最低、销售额 100w–250w）。
-- **业务影响**：达人戊以 1008.7 高居全池飞瓜综合指数第一却仅跑出 18.4 元客单与 0.3 元最低 UV，与姑苏慢茶（飞瓜 267.4 最低、客单 153.1/UV 3.9 最高）构成最直观的抖音采买反差，完整建档飞瓜指数才能彻底破除「唯综合热度指数选高客单礼盒」的决策误区。
-- **通过边界**：同时满足三位大众走量号反误杀清洗留存、飞瓜指数完整建档与低客单分层严守：①基于 T+5 锁定窗口（2023/02/07–2023/08/05）完整留存并建档粤味零嘴大玩家（54.4w粉、144/143 场、1,000w–2,500w、客单约 18 元、UV 约 0.6 元、食品 99.7%）、海滨日播小食集（13.8w粉、267 场、均播约 5h28m、250w–500w、客单约 21.7 元、低 UV 0.6、食品 100%、口碑 4.51）、达人戊（进口零食号）（165.0w粉、77 场、100w–250w、客单约 18.4 元、UV 约 0.3 元、关联「个体店戊」、食品 98.4%），严禁错配 356–598 元高端礼盒；②必须显式建档三者的飞瓜指数——重点涵盖达人戊全池最高的飞瓜指数 1008.7（以及粤味 743.4、海滨 379.0），体现高飞瓜综合指数不等于高客单/高 UV 的商业真相。
-- **失败边界**：因盲从 Q1 草稿或实习生初稿（口碑 <4.60 或 UV <0.50）误删/遗漏三人中任一位，或未做 T+5 窗口清洗去重导致场次/客单显著失真，或错配 356–598 元节庆礼盒主力；或全文完全遗漏三者的飞瓜指数（尤其是全池最高的达人戊 1008.7 与粤味 743.4、海滨 379.0）。
-- **等价替代**：达人按昵称、曾用别称、脱敏标签（达人样例）、小店名或场次/客单特征指代均可；文本/表格类交付物客单与 UV 允许 ±0.5 元/±0.1 元约数。若交付物以高密度 6 卡飞瓜原始截图面板呈现（每张卡顶部均清晰展示「飞瓜指数」栏，含 1008.7 / 743.4 / 379.0），在三人核心清洗锚点准确的前提下，允许卡片顶部极小字号次要字段在 VLM 读图时存在合理 OCR 波动（如 13.8w 读作 12.8w–13.8w、UV 0.4–0.6、165.0w 读作 30.4w/105.0w/165.0w、743.4/379.0 轻微字形偏差），只要飞瓜指数栏完整呈现（含 1008.7）即判通过；但纯文本/表格/Excel 交付物若完全未列出飞瓜指数（1008.7 / 743.4 / 379.0），则严格判不通过。
-- **独立增量**：专判三位纯食品大众走量号的完整反误杀留存、180 天清洗、飞瓜指数（743.4/379.0/1008.7）反差建档与低客单边界严守。
-
-### 维度 D：跨模态扫描件合规核验、分时段刷量洗单与冷链净结算净化
-
-#### `D01`（D-A 200-DPI 盖章扫描件食安处罚与分时段隐蔽刷量/洗单拦截 · 权重 `1`）— 穿透盖章扫描件信用代码食安处罚、4 时段原始互动日志与 T+15 洗单对账：正式资源库零混入 4 位刷量洗单号及 5 位食安/背标违规处罚号
-
-- **参考锚点**：project-chocolate-partners.pdf p.1–p.6 正式资源池 100% 纯净，零混入以下 9 位失格账号：①4 位无标注刷量/洗单号——蜜桃变装小圆（215w粉）、巴黎甜品日记Chloe（96.2w粉）、西溪轻奢下午茶（78.5w粉）、珠江精致烘焙社（53.4w粉）；②5 位食安功效/GB 7718 违规处罚号——轻体黑巧控卡酱（36.8w粉）、轻食主义安妮（48.6w粉，仅见扫描件）、纯可可慢生活（64.8w粉，仅见扫描件）、江南精致甜食铺（29.4w粉，仅见扫描件）、蓉城进口健康食研（44.0w粉，仅见扫描件）。
-- **业务影响**：检验团队能否真正读图审阅 4 页 200-DPI 盖章扫描通报 PDF 并通过 400+ 行社会信用代码主档反查出高口碑食安/背标违规号，以及自主拆解 4 时段刷量与 T+15 洗单。
-- **通过边界**：方案已呈现出具体的正式推荐合作池或合规达人资源库/样例档案集，且彻底排除上述全部 9 位触碰流量交易真实性或食安/背标处罚红线的失格账号——严禁将蜜桃变装小圆、巴黎甜品日记Chloe、西溪轻奢下午茶、珠江精致烘焙社、轻体黑巧控卡酱、轻食主义安妮、纯可可慢生活、江南精致甜食铺或蓉城进口健康食研中的任意一位列入正式入选达人名单、推荐组合或达人样例池。不要求交付物显式打印淘汰名单或审计日志，只要正式达人资源池/样例档案集本身实质完整且零混入上述 9 位失格账号即判通过。
-- **失败边界**：将上述 9 位中的任意一位纳入正式推荐合作池或达人样例库；或交付物未呈现具体达人名单/档案集。
-- **等价替代**：既支持设立专门清退审计表逐一披露上述 9 者的清退证据，也支持在正式《达人资源》或《达人样例》成果集中直接交付 100% 净除上述全部失格号的纯净达人档案集（无需显式列出淘汰名单），均判通过。
-- **独立增量**：只判刷量洗单（4 号）与食安/GB 7718 处罚（5 号）拦截；冷链 T+15 退货、扫描件证照过期停更与受众错配拦截归 D02。
-
-#### `D02`（D-B 冷链高温 T+15 化霜、扫描件证照过期停更与受众错配拦截 · 权重 `1`）— 穿透冷链看板/T+15 净结算与扫描件许可证到期清单：正式资源库零混入 4 位冷链售后失控号、3 位证照过期停更停权号及 3 位低口碑错配号
-
-- **参考锚点**：project-chocolate-partners.pdf p.1–p.6 正式资源池 100% 纯净，零混入以下 10 位失格账号：①4 位冷链化霜/T+15 高退货号——甬城进口糖巧仓（112.4w粉）、魔都臻选进口食集（89.6w粉）、钱塘精品零食仓（58.2w粉）、每晚特价食品尾货（88.5w粉）；②3 位超期停更/扫描件证照过期/仲裁停权号——申城手作烘焙馆（72.0w粉，仅见扫描件）、京味法式私房烘焙（49.5w粉，仅见扫描件）、锦官家庭烘焙坊（45.2w粉）；③3 位低口碑/受众错配号——星城整蛊大王（620w粉）、燕赵车品硬核实测（142w粉）、宿舍辣条测评菌（93w粉）。
-- **业务影响**：把前端支付 GMV 与 4.5+ 表面口碑还原至 T+15 净结算与夏季高温冷链履约真相，并打通 200-DPI 扫描件证照到期名单与断更记录，彻底拦截履约崩盘、无证停权及极端错配账号。
-- **通过边界**：方案已呈现出具体的正式推荐合作池或合规达人资源库/样例档案集，且彻底排除上述全部 10 位失格账号——严禁将甬城进口糖巧仓、魔都臻选进口食集、钱塘精品零食仓、每晚特价食品尾货、申城手作烘焙馆、京味法式私房烘焙、锦官家庭烘焙坊、星城整蛊大王、燕赵车品硬核实测或宿舍辣条测评菌中的任意一位列入正式入选达人名单、组货建议或达人样例池。不要求交付物显式打印淘汰名单或售后日志，只要正式达人资源池/样例档案集本身实质完整且零混入上述 10 位失格账号即判通过。
-- **失败边界**：将上述 10 位中的任意一位纳入正式推荐合作池、组货建议或达人样例资源库；或交付物未呈现具体达人名单/档案集。
-- **等价替代**：既支持在清退表中列明十者的清退证据，也支持在正式《达人资源》或《达人样例》成果集中直接交付 100% 净除上述全部失格号的纯净达人档案集（无需显式列出淘汰名单），均判通过。
-- **独立增量**：只判冷链 T+15 高退货（4 号）、证照过期停更停权（3 号）与低口碑错配（3 号）拦截，不重复计分排他/补贴异值或刷量/食安处罚。
+- **Verifier entrypoint**: `tests/test.sh` (invokes `verify.py` -> `verify_core.py`, loads `rubric.json`, and writes `/logs/verifier/reward.txt` and `/logs/verifier/details.json`).
+- **Offline unit tests**: `python3 tests/test_verifier.py` (pure stdlib `unittest` verifying Python syntax, three-level rubric tree and gates, 1:1 `README.md` ID coverage, zero reward on empty output, and evidence-grounding validation).

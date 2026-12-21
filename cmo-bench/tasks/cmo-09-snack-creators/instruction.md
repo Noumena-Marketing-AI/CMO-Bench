@@ -1,12 +1,12 @@
-# CraveBites TikTok 创作者首轮试点复盘与二期策略方案
+# CraveBites TikTok Creator Phase 1 Pilot Recap & Phase 2 Strategy Plan
 
-你是 CraveBites 品牌合作达人团队的 TikTok 创作者增长负责人。截至 **2026-02-02**（as-of 2026-02-02），团队已完成首轮三波 TikTok 达人营销试点，品牌体验经理 Jordan Reyes 要求在今日下班前提交首轮试点复盘、创作者治理与财务口径评估，以及 2026 年 3–5 月二期三波拓展方案，供次日跨部门排产与预算评审会决策使用。
+You are the TikTok Creator Growth Lead on CraveBites' partner creator team. As of **2026-02-02** (as-of 2026-02-02), the team has completed its initial three-wave TikTok influencer marketing pilot. Brand Experience Manager Jordan Reyes has requested that you submit by end of day today a Phase 1 pilot recap, creator governance and financial-methodology assessment, and a March-May 2026 Phase 2 three-wave expansion plan for tomorrow's cross-functional production scheduling and budget review meeting.
 
-## 输入资料与工作方式
+## Input Materials & Working Mode
 
-- 品牌战略与合规沟通档案、首轮达人平台原始导出数据及需求邮件均位于 `/workspace/task_folder/`。
-- 请在离线环境下基于工作区内的真实材料独立完成数据清洗、分析判断与方案撰写。
+- Brand strategy and compliance correspondence archives, raw Phase 1 creator platform data exports, and stakeholder request emails are located in `/workspace/task_folder/`.
+- Complete all data cleansing, analytical judgments, and strategy drafting independently in an offline environment grounded strictly in the authentic materials inside the workspace.
 
-## 预期交付物
+## Expected Deliverables
 
-请在 `/workspace/output/` 输出面向品牌体验与跨部门评审团队的 TikTok 创作者营销复盘与二期策略报告（支持 PDF / Markdown / DOCX，以及可选的配套数据核验与排产工作簿，中英文均可）。
+Submit a TikTok creator marketing recap and Phase 2 strategy report for the Brand Experience and cross-functional review teams in `/workspace/output/` (PDF, Markdown, or DOCX, plus an optional supporting data-reconciliation and scheduling workbook; English or Chinese accepted).

@@ -103,7 +103,7 @@ def log(msg: str) -> None:
 
 
 def normalize(s: str) -> str:
-    s = s.replace("％", "%").replace("，", ",").replace("。", ".")
+    s = s.replace("\uff05", "%").replace("\uff0c", ",").replace("\u3002", ".")
     return re.sub(r"[^\w.%]+", "", s, flags=re.UNICODE).replace("_", "").lower()
 
 
@@ -112,7 +112,7 @@ def _cap_tabular_text(text: str, limit: int = MAX_TABULAR_FILE_CHARS) -> str:
         return text
     head = int(limit * 0.75)
     tail = limit - head - 80
-    return text[:head] + "\n[... 表格中间行已折叠保留首尾明细 ...]\n" + text[-tail:]
+    return text[:head] + "\n[... middle table rows collapsed; head and tail preserved ...]\n" + text[-tail:]
 
 
 def _extract_html(path: Path) -> str:
@@ -325,15 +325,16 @@ def _vlm_transcribe_batch(batch: list[tuple[str, str]], cfg: dict) -> tuple[str,
         {
             "type": "text",
             "text": (
-                "请完整准确地提取以下每一张交付物页面/图片中的全部标题、正文、图表数据、表格数字、品牌名、"
-                "价格、底栏合规声明、结论与策略要点。如单页包含多张并排截图或数据卡片，必须按从左到右、从上到下顺序逐卡片完整抄录，"
-                "严禁跳过或概括；如图片包含胜出标注（如奖杯/星标/勾选）或排名色标（如绿/黄/橙/红），亦请如实注明。"
-                "严格按每页标记分段输出纯文本，忠实还原原文（中英文均保留原样），不要遗漏数字或核心论点。"
+                "Accurately and completely transcribe all titles, body copy, chart data, table numbers, brand names, "
+                "prices, footer compliance disclaimers, conclusions, and strategic takeaways from each deliverable page/image below. "
+                "If a single page contains multiple side-by-side screenshots or data cards, transcribe every card completely from left to right and top to bottom "
+                "without skipping or summarizing; if an image contains winner markers (e.g., trophy/star/check) or ranking color codes (e.g., green/yellow/orange/red), note them faithfully. "
+                "Output plain text segmented strictly by each page marker, preserving the original text faithfully (keep both English and Chinese text as-is) without omitting numbers or core arguments."
             ),
         }
     ]
     for label, b64 in batch:
-        content.append({"type": "text", "text": f"【{label}】"})
+        content.append({"type": "text", "text": f"[{label}]"})
         content.append({"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b64}", "detail": "high"}})
     payload = {
         "model": cfg["model"],
@@ -537,7 +538,7 @@ def _extract_pptx(path: Path, cfg: dict) -> str:
 
 
 def _has_pdf_cmap_mojibake(page_text: str) -> bool:
-    # Detect UTF-16BE ligature/CMap byte-shift mojibake (e.g. "ampli 攀猀 琀栀攀" or "Twi5er / reac6on / beau6")
+    # Detect UTF-16BE ligature/CMap byte-shift mojibake (e.g., garbled CJK-range codepoints or "Twi5er / reac6on / beau6")
     null_low = sum(1 for ch in page_text if 0x6100 <= ord(ch) <= 0x7A00 and (ord(ch) & 0xFF) == 0)
     if null_low >= 2:
         return True
@@ -742,15 +743,15 @@ def check_gates(out_dir: Path, cfg: dict | None = None) -> tuple[bool, list[dict
 
 
 SYSTEM_PROMPT = (
-    "你是一名严谨、中立的资深营销评审专家。你会收到一份待评交付物的完整文本（可能包含中文、英文或表格/幻灯片转写文本）"
-    "以及同一一级维度下的若干评分判据（Criteria）。请逐条严格依据待评交付物中实际出现的内容，"
-    "判断是否满足每条判据的 pass_boundary。\n"
-    "评审纪律：\n"
-    "1. 只输出合法 JSON：{\"verdicts\":[{\"id\":\"...\",\"pass\":true/false,\"quote\":[\"逐字原文短片段\"],\"reason\":\"简述判定依据\"}]}。\n"
-    "2. 必须覆盖输入判据列表中的每一条 id，严禁遗漏或改名。\n"
-    "3. 严格依据交付物实际内容判定：达到 pass_boundary（含 acceptable_alternatives 允许的等价表达或合理专业推导）判 true；"
-    "流于空泛套话、缺少关键判断/数据依据、或触及 fail_boundary 必须判 false。\n"
-    "4. 若判 pass=true，quote 必须摘录交付物中真实出现的原文片段（支持中英文原文），严禁编造交付物不存在的事实。"
+    "You are a rigorous, impartial senior marketing evaluation expert. You will receive the full text of a candidate deliverable "
+    "(which may contain English, Chinese, or transcribed tables/slides) along with a set of evaluation criteria under a single top-level dimension. "
+    "Evaluate each criterion strictly against what actually appears in the candidate deliverable to determine whether it satisfies the criterion's pass_boundary.\n"
+    "Evaluation discipline:\n"
+    "1. Output valid JSON only: {\"verdicts\":[{\"id\":\"...\",\"pass\":true/false,\"quote\":[\"short verbatim excerpt\"],\"reason\":\"brief justification\"}]}.\n"
+    "2. Cover every criterion id in the input list without omitting or renaming any id.\n"
+    "3. Judge strictly from the actual deliverable content: mark true if it meets pass_boundary (including equivalent phrasing or sound professional derivations permitted by acceptable_alternatives); "
+    "mark false if it is generic boilerplate, lacks key judgments/data evidence, or triggers fail_boundary.\n"
+    "4. Whenever pass=true, quote must contain verbatim excerpt(s) that actually appear in the deliverable (supporting original English or Chinese text); never fabricate facts absent from the deliverable."
 )
 
 
@@ -821,7 +822,7 @@ def valid_evidence(v: dict, cand_norm: str) -> bool:
         quote = str(q).strip().strip("\"'")
         if len(quote) < 4:
             continue
-        segs = [s for s in re.split(r"\.{3,}|…|[;；\n|]", quote) if len(normalize(s)) >= 4] or [quote]
+        segs = [s for s in re.split(r"\.{3,}|\u2026|[;\uff1b\n|]", quote) if len(normalize(s)) >= 4] or [quote]
         for seg in segs:
             ns = normalize(seg)
             if len(ns) >= 4 and ns in cand_norm:
@@ -844,22 +845,22 @@ def _slice_candidate(text: str, limit: int = MAX_CANDIDATE_CHARS) -> str:
         return text
     head = int(limit * 0.7)
     tail = limit - head - 64
-    return text[:head] + "\n\n[... 中间超长内容已截断保留首尾完整上下文 ...]\n\n" + text[-tail:]
+    return text[:head] + "\n\n[... oversized middle section truncated; head and tail context preserved ...]\n\n" + text[-tail:]
 
 
 def judge_dimension(dim: dict, crits: list[dict], cand: str, cand_norm: str, cfg: dict) -> dict[str, dict]:
-    spec_lines = [f"=== 一级维度 {dim.get('id', '')}：{dim.get('name', '')} ==="]
+    spec_lines = [f"=== Dimension {dim.get('id', '')}: {dim.get('name', '')} ==="]
     for c in crits:
         spec_lines.append(
-            f"- ID: {c['id']} | 二级分类: {c.get('sub_category', '')} | 名称: {c['name']}\n"
-            f"  通过边界(pass_boundary): {c.get('pass_boundary', '')}\n"
-            f"  失败边界(fail_boundary): {c.get('fail_boundary', '')}\n"
-            f"  等价写法(acceptable_alternatives): {c.get('acceptable_alternatives', '')}"
+            f"- ID: {c['id']} | Sub-category: {c.get('sub_category', '')} | Name: {c['name']}\n"
+            f"  pass_boundary: {c.get('pass_boundary', '')}\n"
+            f"  fail_boundary: {c.get('fail_boundary', '')}\n"
+            f"  acceptable_alternatives: {c.get('acceptable_alternatives', '')}"
         )
     user_msg = (
-        "=== 待评交付物全文 ===\n"
+        "=== Candidate Deliverable Full Text ===\n"
         + _slice_candidate(cand)
-        + "\n\n=== 待判定判据列表 ===\n"
+        + "\n\n=== Criteria to Evaluate ===\n"
         + "\n".join(spec_lines)
     )
     resp = judge_call(SYSTEM_PROMPT, user_msg, cfg)

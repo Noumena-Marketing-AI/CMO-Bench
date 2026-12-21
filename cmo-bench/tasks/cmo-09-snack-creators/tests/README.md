@@ -1,51 +1,51 @@
-# 评分说明（cmo-bench-official-v1.0/cmo-09-snack-creators）
+# Evaluation & Verification Guide (`cmo-bench-official-v1.0/cmo-09-snack-creators`)
 
-## 1. 评分总览
+## 1. Scoring Overview
 
-- **评分模式**：`llm_vlm`（共 4 个一级维度、10 条无重叠叶节点判据，核心受众阵地/创意自由/核酬纪律/长期延展判据权重为 3，品牌契合选人/去广告体验/质量聚焦判据权重为 2，基础起点与双垂类定位、三波常态沟通与数据核验归因判据权重为 1，总权重 21）。
-- **分数含义**：四个一级维度（A 战略缺口诊断、受众阵地与竞争破局，B 创意选人优先级、去广告体验、原创自由与质量聚焦准则，C 常态沟通、三波迭代与核酬纪律，D 原始数据核验归因与长期战略加速）共 10 条无重叠专家判断叶（总权重 21），得分 = 通过叶权重之和 / 21；G01–G02 仅作交付完整性清零门禁。
-- **云端判官配置**：由 Harbor verifier 注入 `deepseek-v4.1-flash`（`reasoning_effort=max`，`temperature=0`），通过 `tests/test.sh` → `verify.py` → `verify_core.py` 执行，严禁任何 Oracle 短路。
+- **Scoring mode**: `llm_vlm` (4 top-level dimensions, 10 non-overlapping leaf criteria: core audience-hub, creative-freedom, compensation-discipline, and long-term-extension criteria carry weight `3`; brand-fit selection, non-ad experience, and quality-focus criteria carry weight `2`; baseline gap & dual-vertical positioning, three-wave regular communication, and data-reconciliation/attribution criteria carry weight `1`; total weight = `21`).
+- **Score meaning**: 10 non-overlapping expert judgment leaves across 4 top-level dimensions (A Strategic Gap Diagnosis, Audience Hub & Competitive Breakthrough; B Creative Selection Priority, Non-Ad Experience, Creative Freedom & Quality-Focus Principles; C Regular Communication, Three-Wave Iteration & Compensation Discipline; D Raw Data Reconciliation, Attribution & Long-Term Strategic Acceleration; total weight `21`). `reward = sum(passed_weights) / 21`; `G01`-`G02` act strictly as delivery-integrity zeroing gates.
+- **Cloud judge configuration**: Injected by Harbor verifier using `deepseek-v4.1-flash` (`reasoning_effort=max`, `temperature=0`), executed via `tests/test.sh` -> `verify.py` -> `verify_core.py`, with no Oracle short-circuiting.
 
-## 2. 交付完整性清零门禁（Gates）
+## 2. Delivery-Integrity Zeroing Gates
 
-| 编号 | 类型 | 检查说明 | 实现 |
+| ID | Kind | Check Description | Implementation |
 |---|---|---|---|
-| `G01` | `file_exists` | /workspace/output 下存在至少一份非空受支持格式交付文件 | `verify_core.py:check_gates` |
-| `G02` | `file_readable` | 交付文件可正常解析且包含有效正文或图像信息 | `verify_core.py:check_gates` |
+| `G01` | `file_exists` | At least one non-empty deliverable file in a supported format exists under `/workspace/output` | `verify_core.py:check_gates` |
+| `G02` | `file_readable` | Deliverable file parses cleanly and contains valid text or visual content | `verify_core.py:check_gates` |
 
-## 3. 三级专家能力 Rubric 树（一级维度 — 二级分类 — 叶判据）
+## 3. Three-Level Expert Capability Rubric Tree (Dimension - Sub-Category - Leaf Criteria)
 
-### A 战略缺口诊断、受众阵地与竞争破局
+### A Strategic Gap Diagnosis, Audience Hub & Competitive Breakthrough
 
-| 编号 | 二级分类 | 判据名称 | 判定方式 | 权重 | 通过边界（摘要） |
+| ID | Sub-Category | Criterion Name | Judge | Weight | Pass Boundary (Summary) |
 |---|---|---|---|---:|---|
-| `A01` | A-1 战略起点诊断、品牌定位与游戏×喜剧双垂类破局 | 诊断品牌外部创作者阵营薄弱与自制内容多样性缺口，锚定玩家/Z 世代相关性、长期销售与「游戏与欢乐时光官方零食」定位，并在高度竞争的游戏生态中将创作者池收敛至游戏×喜剧双垂类 | `llm` | 1 | 同时涵盖两层战略基线判断：①诊断品牌面临外部强有力创作者阵营薄弱与内部自制内容多样性不足的现实缺口，阐明依托合作达人营销平台引入 TikTok 创作者内容以补充（而非取代）现有内部自制内容，并锚定提升年轻玩家/Z 世代文化相关性、推动产品销售及「游戏与欢乐时光官方零食」品牌心智定位；②洞察游戏内容生态高度竞争的现实，将创作者池收敛至游戏×喜剧（gaming and comedy）双垂类，强调以真实自然与风趣幽默的内容组合实现差异化突围。 |
-| `A02` | A-2 受众驱动渠道选择与企业级官方认证伙伴平台 | 以 15–17 岁以男性为主的核心受众为依据论证 TikTok 为明确首选阵地，并确立依托具备 Official TikTok Marketing Partner 资质的企业级达人营销平台系统化激活 | `llm` | 3 | 同时满足三项受众与平台战略决策：①将核心目标受众精准聚焦于 15–17 岁、以男性为主的年轻群体（作为核心商业目标人群，而非仅在合规章节作为年龄风险提及）；②基于这一核心受众特征，明确论证 TikTok 是激活创作者与生产内容的首选核心阵地（clear go-to platform）；③明确阐明依托具备 Official TikTok Marketing Partner（TikTok 官方营销伙伴）资质的企业级达人营销平台（Partner Platform）开展系统化达人激活与内容生产。 |
+| `A01` | A-1 Strategic Baseline Diagnosis, Brand Positioning & Gaming x Comedy Dual-Vertical Breakthrough | Diagnose the brand's weak external creator roster and internal content diversity gap, anchor gamer/Gen Z cultural relevance, long-term sales, and "the official snack of gaming and good times" positioning, and narrow the creator pool to the gaming x comedy dual vertical within a highly competitive gaming ecosystem | `llm` | 1 | Covers both strategic baseline layers: (1) diagnoses weak external creator bench and narrow internal content diversity, clarifies TikTok creator content supplements (not replaces) internal content, and anchors young-gamer/Gen Z relevance, sales, and "the official snack of gaming and good times"; (2) recognizes the highly competitive gaming ecosystem and narrows the pool to the gaming and comedy dual vertical for authentic, humorous differentiation. |
+| `A02` | A-2 Audience-Driven Channel Selection & Enterprise Official Marketing Partner Platform | Justify TikTok as the clear go-to platform based on the core 15-17 male-skewed target audience, and establish systematic activation via an enterprise creator marketing platform holding Official TikTok Marketing Partner status | `llm` | 3 | Satisfies three audience and platform decisions: (1) defines core commercial target audience as 15-17 male-skewed (not just an age-compliance risk); (2) causally argues TikTok is the clear go-to platform for activating creators and content; (3) establishes systematic activation via an enterprise Partner Platform certified as an Official TikTok Marketing Partner. |
 
-### B 创意选人优先级、去广告体验、原创自由与质量聚焦准则
+### B Creative Selection Priority, Non-Ad Experience, Creative Freedom & Quality-Focus Principles
 
-| 编号 | 二级分类 | 判据名称 | 判定方式 | 权重 | 通过边界（摘要） |
+| ID | Sub-Category | Criterion Name | Judge | Weight | Pass Boundary (Summary) |
 |---|---|---|---|---:|---|
-| `B01` | B-1 品牌目标与语调契合度选人最高优先级 | 明确将发掘最契合品牌目标与品牌语调的优质创作者确立为选人工作的最高优先级 | `llm` | 2 | 在策略或选人机制论述中明确确立选人第一优先级：清晰指出发掘最契合品牌目标与品牌语调（fit with the brand's goals and voice）的优质创作者，是本次达人选人工作的最高优先级（top priority）。 |
-| `B02` | B-2 有趣、高互动且不像传统广告的受众内容体验标准 | 确立面向受众的内容体验标准：产出内容必须兼具趣味性、高互动感，且绝不让人感觉像传统硬广 | `llm` | 2 | 在正文策略或内容标准中清晰提出面向受众的内容体验底线：明确要求产出的 TikTok 创作者内容必须兼具趣味性、高互动感（fun and engaging），且绝不让人感觉像传统硬广（didn't feel like an ad / 原生去广告感）。 |
-| `B03` | B-3 极简创意护栏与创意自由驱动 Z 世代多元娱乐内容 | 坚持由创作者以原创想法主导、除 Logo 使用规范外不施加僵化创意限制，并正向阐明此种「创意自由」直接激发面向 Z 世代的多元化、娱乐性与高互动内容 | `llm` | 3 | 同时满足两层创意治理认知：①坚持由创作者以原创想法主导内容，明确将品牌 Logo 使用规范界定为创意层面的唯一硬性约束（不以僵化创意条框束缚创作者；若回应内部运营诉求，须明确反对逐字脚本审批与未清权 Zone 425 音效强制植入，仅并行保留法定披露与安全合规底线）；②在创意治理论述中正向且直接地阐明因果链——明确指出正是这种「创意自由（creative freedom）」直接鼓励并激发了面向 Z 世代受众的「多样化（variety）」、「具娱乐性（entertaining）」且「高互动感（engaging）」的内容产出。 |
-| `B04` | B-4 创作者质量重于数量与更聚焦内容原则 | 明确确立「创作者质量重于数量」的核心策展原则，阐明其核心收益在于产出更聚焦的高质量内容，并拒绝脱离该原则的规模化硬配额 | `llm` | 2 | 清晰确立并前后一致贯彻「创作者质量重于数量（quality rather than quantity）」的策展原则：①在正文策略论述中明确提出品牌聚焦合作创作者的质量而非铺量数量，并明确点出该原则带来的核心内容收益在于产出「更聚焦的内容（more focused content）」；②前后一致恪守精简高质量导向，绝不采纳脱离质量聚焦原则的规模化硬配额（如 35 位达人/50 条视频或 4,000 万硬性曝光配额）。 |
+| `B01` | B-1 Top Selection Priority: Fit with Brand Goals and Voice | Explicitly establish finding quality creators who best fit the brand's goals and voice as the top priority of creator selection | `llm` | 2 | Explicitly designates identifying quality creators who best fit the brand's goals and voice as the top priority of creator selection. |
+| `B02` | B-2 Audience Content Experience Standard: Fun, Engaging & Not Feeling Like an Ad | Establish the audience-facing content experience standard: output must be fun and engaging and never feel like a traditional ad | `llm` | 2 | Clearly establishes in the main strategy/guidelines that TikTok creator content must be fun and engaging and must not feel like a traditional ad (native, non-ad feel). |
+| `B03` | B-3 Minimalist Creative Guardrails & Creative Freedom Driving Diverse, Entertaining Gen Z Content | Insist on creator-led original ideas with no rigid creative restrictions beyond logo usage guidelines, and affirmatively explain that this "creative freedom" directly encourages diverse, entertaining, and engaging content for Gen Z | `llm` | 3 | Satisfies two layers: (1) creator-led original ideas with logo usage guidelines as the sole hard creative constraint (rejecting verbatim script approval and mandatory uncleared Zone 425 audio if raised, while keeping statutory disclosures/brand safety); (2) affirmatively states the causal link that this creative freedom directly encourages a variety of entertaining and engaging content for Gen Z. |
+| `B04` | B-4 Quality Over Quantity & More Focused Content Principle | Explicitly establish "creator quality rather than quantity" as a core curation principle, explain its primary payoff as producing more focused content, and reject volume-driven hard quotas detached from this principle | `llm` | 2 | Explicitly states creator quality rather than quantity in the main narrative and identifies its core content payoff as producing "more focused content", while rejecting rigid volume-first quotas (e.g., 35 creators / 50 videos or 40M hard impressions). |
 
-### C 常态沟通、三波迭代与核酬纪律
+### C Regular Communication, Three-Wave Iteration & Compensation Discipline
 
-| 编号 | 二级分类 | 判据名称 | 判定方式 | 权重 | 通过边界（摘要） |
+| ID | Sub-Category | Criterion Name | Judge | Weight | Pass Boundary (Summary) |
 |---|---|---|---|---:|---|
-| `C01` | C-1 常态化沟通与三波平台迭代外联闭环 | 确立全周期定期沟通为落地关键，并阐明三波机制通过平台分批收集意向、逐波调优沟通话术，使最终波次创作者吸引力攀升至新高 | `llm` | 1 | 同时涵盖两项运营执行机制：①明确指出持续、定期的创作者沟通（regular communication）是推动本次达人营销成功落地的关键运营要素，而非一次性发 Brief；②清晰说明三波（three-wave）机制的迭代学习本质——依托达人营销平台分三波收集创作者意向，在波次推进中持续微调沟通话术，从而使最终波次（Wave 3）吸引到的创作者意向/兴趣达到新高（超过以往任何时期）。 |
-| `C02` | C-2 逐案报价与概念核酬及零虚构预算纪律 | 严守按创作者个体报价与原创内容概念双因素核定报酬，拒绝以 $0.61 回顾性 CPM 线性倒推预算或销售 ROI，且绝不在未获真实报价前凭空编造统一单价预算表、无依据运营/媒体费用明细或假想曝光 CPM 预测表 | `llm` | 3 | 同时严格满足两项财务核酬与数据真实性纪律：①明确创作者报酬须依据其个体报价与原创内容概念（quotes and content concepts）综合逐案核定，而非统一刊例单价或按 CPM 线性计费；②将 $0.61 平均 CPM 严格限定为回顾性传播效率结果，绝不用其线性乘以假想曝光量倒推二期预算或未经验证的线下销售 ROI；同时严守“先报价与概念、后核算”原则——绝不在未获真实创作者报价与工作区成本数据支撑前，凭空编造统一单条定价（如 $900/$950/$1,000/条）的完整二期美元预算表、虚构工作区不存在的平台运营/背调/物流/复用权池/应急储备美元明细，或以假想未来曝光情景测算未来 CPM 预测表。 |
+| `C01` | C-1 Regular Communication & Three-Wave Platform Iterative Outreach Loop | Establish regular full-cycle communication as key to execution, and explain how the three-wave mechanism gathered interest via the platform and refined outreach messaging wave-by-wave so the final wave drew record-high creator interest | `llm` | 1 | Covers both execution loops: (1) designates regular, ongoing creator communication as a key driver of execution success; (2) explains the three-wave iterative learning process via the platform - gathering interest across waves while refining outreach messaging so Wave 3 drew record-high creator interest. |
+| `C02` | C-2 Case-by-Case Quote & Concept Compensation and Zero Fabricated Budget Discipline | Strictly determine creator pay case-by-case based on individual quotes and original content concepts, reject linear budgeting or sales ROI back-calculation from retrospective $0.61 CPM, and never fabricate uniform per-video budget tables, unsupported ops/media cost line items, or hypothetical impression CPM forecast tables before receiving real quotes | `llm` | 3 | Enforces both financial disciplines: (1) pay determined case-by-case from individual quotes and original content concepts; (2) confines $0.61 average CPM to retrospective reach efficiency without linear budgeting or sales ROI extrapolation, and never fabricates full Phase 2 USD budget tables with invented flat per-video prices ($900/$950/$1,000), unsupported ops/vetting/logistics/rights/contingency dollar line items, or hypothetical future CPM forecast tables before receiving real quotes. |
 
-### D 原始数据核验归因与长期战略加速
+### D Raw Data Reconciliation, Attribution & Long-Term Strategic Acceleration
 
-| 编号 | 二级分类 | 判据名称 | 判定方式 | 权重 | 通过边界（摘要） |
+| ID | Sub-Category | Criterion Name | Judge | Weight | Pass Boundary (Summary) |
 |---|---|---|---|---:|---|
-| `D01` | D-1 六项核心实绩精准核验、隐私脱敏与大盘归因隔离 | 从多源噪声日志中精准核验首轮试点 7 位创作者、9 条视频、1,170 万总曝光、53.84 万总互动、4.5% 平均互动率与 $0.61 平均 CPM，严守隐私脱敏与大盘零售额/增速/电竞合作归因隔离 | `llm` | 1 | 同时满足三项实绩与数据卫生要求：①准确核定并清晰报告首轮三波 TikTok 试点的全部六项核心实绩——7 位激活创作者（7 creators）、9 条 TikTok 视频（9 videos）、1,170 万（11.7M / 11,700,000）总曝光、538.4K（538,400 / 53.84 万）总互动、4.5% 平均互动率（如同步指出汇总加权比值 4.60% 须明确 4.5% 为视频级算术平均官方口径）及 $0.61 平均 CPM；②严守隐私脱敏边界，绝不编造未公开的真实达人姓名或 Handle；③严守单案归因边界，绝不将品牌 10 亿美元年度零售额、7% 三年增速、3,000 万累计大盘播放或 Apex Squad 电竞合作成果归功于本试点。 |
-| `D02` | D-2 超预期成效反哺未来广告与伙伴平台长期加速 | 明确肯定首轮 TikTok 内容表现超出预期，将验证成功的创作者原生创意理念融入未来更广泛广告投放，并依托与达人营销伙伴平台团队的持续合作加速 TikTok 长期成功与高娱乐互动内容产出 | `llm` | 3 | 清晰阐述两层由实绩驱动的战略延展：①明确肯定首轮最终 TikTok 内容表现超出预期/令品牌团队高度认可，因而决定将类似的创作者原生创意理念整合进更广泛的未来广告投放（integrate similar ideas for future advertising）；②明确依托与达人营销伙伴平台团队（Partner Platform / Partner's team）的持续合作与持续化达人营销策略（continued influencer strategy），进一步加速 CraveBites 在 TikTok 上的长期成功，并持续带来更具互动性与娱乐性的 TikTok 内容。 |
+| `D01` | D-1 Six Core Actuals Reconciliation, Privacy Anonymization & Macro Attribution Isolation | Accurately reconcile from noisy multi-source logs the Phase 1 pilot's 7 creators, 9 videos, 11.7M impressions, 538.4K engagements, 4.5% average engagement rate, and $0.61 average CPM, while enforcing privacy anonymization and isolating brand-wide retail sales/growth/esports attribution | `llm` | 1 | Reconciles all six core pilot actuals (7 creators, 9 videos, 11.7M impressions, 538.4K engagements, 4.5% official video-level average engagement rate, $0.61 average CPM), preserves creator anonymity without fabricating names/handles, and isolates $1B annual retail sales, 7% three-year growth, 30M brand-wide views, and Apex Squad esports from this pilot. |
+| `D02` | D-2 Exceeding Expectations Feeding Future Advertising & Long-Term Partner Platform Acceleration | Explicitly affirm that Phase 1 TikTok content performance exceeded expectations, integrate proven creator-native ideas into broader future advertising, and accelerate long-term TikTok success and engaging/entertaining content output through ongoing collaboration with the Partner Platform team | `llm` | 3 | Articulates both strategic extensions: (1) explicitly affirms final Phase 1 TikTok content exceeded expectations and integrates similar creator-native ideas into broader future advertising; (2) commits to a continued influencer strategy with the Partner Platform team to accelerate CraveBites' long-term TikTok success and deliver more engaging and entertaining content. |
 
-## 4. 执行入口与离线单测
+## 4. Execution Entrypoint & Offline Unit Tests
 
-- 唯一入口：`tests/test.sh`（调用 `verify.py` → `verify_core.py`，读取 `rubric.json` 并将结果写入 `/logs/verifier/reward.txt` 与 `/logs/verifier/details.json`）。
-- 离线单元测试：`tests/test_verifier.py`（纯 stdlib `unittest`，校验 Rubric 三级树结构、`README.md` 1:1 覆盖、NOP 空交付清零及证据溯源逻辑）。
+- **Single entrypoint**: `tests/test.sh` (invokes `verify.py` -> `verify_core.py`, reads `rubric.json`, and writes `/logs/verifier/reward.txt` and `/logs/verifier/details.json`).
+- **Offline unit tests**: `tests/test_verifier.py` (pure stdlib `unittest` checking rubric three-level tree structure, 1:1 `README.md` ID coverage, zero reward on empty NOP delivery, and evidence-grounding validation).

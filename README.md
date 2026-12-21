@@ -24,7 +24,7 @@ Each task is self-contained with an offline rollout container (`environment/`), 
 | 8 | [`cmo-09-snack-creators`](cmo-bench/tasks/cmo-09-snack-creators) | Influencer Marketing | Post-Campaign | 4 | `cravebites-tiktok-case-study.pdf` | 10 / 21 |
 | 9 | [`cmo-10-otc-content`](cmo-bench/tasks/cmo-10-otc-content) | Content Creation | Pre-Campaign | 7 | `project-otc-content.pdf` | 10 / 22 |
 | 10 | [`cmo-13-chocolate-operations`](cmo-bench/tasks/cmo-13-chocolate-operations) | Media Operations | In-Campaign | 8 | `project-chocolate-operations.pdf` | 11 / 25 |
-| 11 | [`cmo-14-hotel-operations`](cmo-bench/tasks/cmo-14-hotel-operations) | Media Operations | Pre-Campaign | 8 | `project-hotel-operations.pptx` | 12 / 27 |
+| 11 | [`cmo-14-hotel-operations`](cmo-bench/tasks/cmo-14-hotel-operations) | Media Operations | In-Campaign | 8 | `project-hotel-operations.pptx` | 12 / 27 |
 | 12 | [`cmo-15-film-relaunch`](cmo-bench/tasks/cmo-15-film-relaunch) | Media Operations | In-Campaign | 9 | `project-film-relaunch.pdf` | 11 / 11 |
 | 13 | [`cmo-16-meta-incrementality`](cmo-bench/tasks/cmo-16-meta-incrementality) | Measurement & Review | Post-Campaign | 13 | `project-meta-incrementality.pdf` | 12 / 28 |
 | 14 | [`cmo-17-film-reach`](cmo-bench/tasks/cmo-17-film-reach) | Measurement & Review | Post-Campaign | 7 | `project-film-reach.pdf` | 10 / 22 |

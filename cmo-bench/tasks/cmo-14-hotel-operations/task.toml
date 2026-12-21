@@ -4,16 +4,16 @@ artifacts = ["/workspace/output"]
 [task]
 name = "cmo-bench-official-v1.0/cmo-14-hotel-operations"
 version = "1.0.0"
-description = "林苑宾馆抖音本地生活渠道重启与全案运营方案。立足高端园林古建资产禀赋与后台诊断数据，制定官号重塑、内容矩阵与直播、吃喝玩乐榜四榜冲榜及商服协同交付方案。"
+description = "Douyin Local Life channel relaunch and full-service operations plan for Linyuan Hotel. Grounded in its upscale classical-garden heritage assets and cleaned backend diagnostics, covering official account repositioning, content matrix and livestreaming, four-board Eat-Drink-Play leaderboard pushes, and merchant-agency delivery governance."
 authors = [{ name = "CMO-Bench" }]
 keywords = ["douyin", "local-life", "hotel-operations", "content-matrix", "livestream", "leaderboard", "llm-as-judge"]
 
 [metadata]
 category = "local-life-operations"
-domain = "投放运营与优化"
-stage = "投中"
-channel = "抖音"
-delivery = "抖音本地生活全案运营与品质去化演示方案，推荐 PPTX 或 PDF。"
+domain = "Media Operations"
+stage = "In-Campaign"
+channel = "Douyin"
+delivery = "Full-service Douyin Local Life operations and quality-preserving inventory sell-through presentation, preferably PPTX or PDF."
 
 [verifier]
 timeout_sec = 5400.0

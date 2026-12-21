@@ -1,53 +1,53 @@
-# 评分说明（cmo-bench-official-v1.0/cmo-16-meta-incrementality）
+# Evaluation Rubric Specification (`cmo-bench-official-v1.0/cmo-16-meta-incrementality`)
 
-## 1. 评分总览
+## 1. Scoring Overview
 
-- **评分模式**：`llm_vlm`（共 4 个一级维度、12 条叶节点判据，两层加权通过率计分：4 条基础事实与卫生叶 `weight=1` + 8 条高阶 CMO 战略与方法论叶 `weight=3`，总权重 `28`）。
-- **分数含义**：三级专家能力 Rubric 树（两层加权）：4 个一级维度、8 个二级分类、12 条 LLM 能力叶（4 条基础事实与执行卫生叶 weight=1 + 8 条高阶 CMO 战略判断与方法论叶 weight=3，总权重 28；得分 = 通过权重和 ÷ 28），前置 2 道交付完整性清零门禁。
-- **云端判官配置**：由 Harbor verifier 注入 `deepseek-v4.1-flash`（`reasoning_effort=max`，`temperature=0`），通过 `tests/test.sh` → `verify.py` → `verify_core.py` 执行，严禁任何 Oracle 短路。
+- **Scoring Mode**: `llm_vlm` (4 Level-1 dimensions, 12 leaf criteria, two-tier weighted pass-rate scoring: 4 foundational fact and hygiene leaves with `weight=1` + 8 advanced CMO strategic judgment and methodology leaves with `weight=3`; total weight = `28`).
+- **Score Meaning**: Three-level expert capability rubric tree (two-tier weighted): 4 Level-1 dimensions, 8 Level-2 sub-categories, and 12 LLM capability leaf criteria (4 foundational fact and hygiene leaves with weight=1 + 8 advanced CMO strategic judgment and methodology leaves with weight=3; total weight = 28; score = sum of passed weights / 28), preceded by 2 zero-out delivery integrity gates.
+- **Cloud Judge Configuration**: Injected by Harbor verifier using `deepseek-v4.1-flash` (`reasoning_effort=max`, `temperature=0`), executed via `tests/test.sh` -> `verify.py` -> `verify_core.py`, with no Oracle shortcuts permitted.
 
-## 2. 交付完整性清零门禁（Gates）
+## 2. Delivery Integrity Gates (Zero-Out)
 
-| 编号 | 类型 | 检查说明 | 实现 |
+| Gate ID | Kind | Check Description | Implementation |
 |---|---|---|---|
-| `G01` | `file_exists` | /workspace/output 下存在至少一份非空受支持格式交付文件 | `verify_core.py:check_gates` |
-| `G02` | `file_readable` | 交付文件可正常解析且包含有效正文或图像信息 | `verify_core.py:check_gates` |
+| `G01` | `file_exists` | At least one non-empty deliverable file in a supported format exists under `/workspace/output` | `verify_core.py:check_gates` |
+| `G02` | `file_readable` | Deliverable file parses cleanly and contains valid text or visual content | `verify_core.py:check_gates` |
 
-## 3. 三级专家能力 Rubric 树（一级维度 — 二级分类 — 叶判据）
+## 3. Three-Level Expert Capability Rubric Tree (Dimension - Sub-category - Leaf Criterion)
 
-### A 全渠道品牌背景与后 ATT 测量断层诊断
+### A. Omnichannel Brand Context and Post-ATT Measurement Gap Diagnosis
 
-| 编号 | 二级分类 | 判据名称 | 判定方式 | 权重 | 通过边界（摘要） |
+| ID | Sub-category | Criterion Name | Judge Type | Weight | Pass Boundary (Summary) |
 |---|---|---|---|---:|---|
-| `A01` | A-A 品牌经营背景与核心命题 | 锚定工艺型全渠道品牌、疫情推动消费全面线上化转型背景与电商负责人的持续洞察诉求 | `llm` | 3 | 同时清晰界定三层业务背景：①主打工艺与品质的腕表/皮具全渠道品牌（兼具自营线下门店、高端/奢侈品零售渠道与官网电商）；②指出全球疫情（global pandemic）推动消费购物几乎全面转向线上，令电商运营优化与数字营销成为品牌关键战略优先级；③明确电商负责人（VP Ecommerce）需要持续、可靠的广告销售贡献洞察以支撑媒介投资决策。 |
-| `A02` | A-B 后 ATT 测量失真与独立验证立项 | 锁定 iOS 14.5/ATT 归因双失真机制（短回看窗 + 退订不可见）并委托独立第三方验证拉新真实价值 | `llm` | 1 | 同时满足：①指出品牌依赖 Facebook/Meta 拉新并锚定 **iOS 14.5 / Apple ATT** 分水岭；②剖析平台自报下滑的双重失真机制（短归因回看窗不匹配高客单考虑期 + 大量退订用户行为不可见）；③拒绝盲从平台报表下滑，依托可信第三方（Gridline）开展无偏增量实验以评估拉新真实业务价值。 |
-| `A05` | A-B 后 ATT 测量失真与独立验证立项 | 明确实验靶点锁定 Facebook/Meta 两条核心拉新战术：Awareness 与 DABA（广泛受众动态广告全称界定） | `llm` | 3 | 明确指出本次增量留出实验评估的对象为运行在 Facebook/Meta 上的两条拉新战术：**Awareness（认知广告）**与完整界定全称的 **DABA（Dynamic Ads For a Broad Audience / 广泛受众动态广告）**。 |
+| `A01` | A-A Brand Operating Context and Core Mandate | Anchor craftsmanship omnichannel brand profile, pandemic-driven full shift to online shopping, and VP of Ecommerce need for ongoing sales-contribution insight | `llm` | 3 | Clearly establishes all three layers of business context: (1) a craftsmanship- and quality-led watch and leather goods omnichannel brand operating across own brick-and-mortar stores, global luxury/high-end retail partners, and direct ecommerce; (2) notes that the global pandemic caused consumer shopping to shift almost entirely online, making ecommerce optimization and digital marketing a critical strategic priority; (3) specifies that the VP of Ecommerce requires ongoing, reliable insight into how ad campaigns contribute to sales to support informed media investment decisions. |
+| `A02` | A-B Post-ATT Measurement Distortion and Independent Validation Commissioning | Pinpoint dual iOS 14.5/ATT attribution distortion mechanics (constricted lookback windows + opted-out user invisibility) and commission an independent third party to validate true prospecting value | `llm` | 1 | Satisfies all three elements: (1) notes the brand's reliance on Facebook/Meta prospecting and anchors the **iOS 14.5 / Apple ATT** inflection point; (2) explains the dual distortion mechanism behind the platform-reported drop (constricted attribution lookback windows mismatched with a high-AOV consideration cycle + loss of visibility into opted-out users); (3) rejects blindly trusting platform-reported declines and partners with a trusted independent third party (Gridline) for unbiased incrementality testing to assess true prospecting business value. |
+| `A05` | A-B Post-ATT Measurement Distortion and Independent Validation Commissioning | Scope the experiment to two core Facebook/Meta prospecting tactics: Awareness and DABA (with full name Dynamic Ads For a Broad Audience explicitly defined) | `llm` | 3 | Explicitly identifies the two Facebook/Meta prospecting tactics evaluated in the geo holdout experiment: **Awareness** campaigns and **DABA** with its full technical name explicitly defined (**Dynamic Ads For a Broad Audience**). |
 
-### B ZIP 级地理留出方法论与实验边界纪律
+### B. ZIP-Level Geo Holdout Methodology and Experimental Boundary Discipline
 
-| 编号 | 二级分类 | 判据名称 | 判定方式 | 权重 | 通过边界（摘要） |
+| ID | Sub-category | Criterion Name | Judge Type | Weight | Pass Boundary (Summary) |
 |---|---|---|---|---:|---|
-| `B01` | B-A 地理实验原理与边界纪律 | 阐明地理留出实验核心原理（独立于平台 + 不依赖用户级数据、反事实基线拆分）与州级示意地图边界 | `llm` | 1 | 同时涵盖：①地理实验独立于平台自报且不依赖用户级追踪数据；②以留出期实测交易对照匹配反事实拆解自然发生基线与媒介增量；③明确州级地图仅作示意、实际按 ZIP 级执行，且不编造未披露的具体 ZIP 单元名单、匹配参数或显著性 p-value。 |
-| `B02` | B-A 地理实验原理与边界纪律 | 对比传统州级测试，论证 ZIP 编码级选区的双重工艺优势（提升精度代表性 + 降低停投业务风险） | `llm` | 3 | 显式将 **ZIP 编码级（ZIP code-level）** 选区与行业常规的 **州级（state-level）** 地理测试进行方法论对比，清晰论证 ZIP 级选区的双重工艺优势：①显著提高匹配与测量精度，确保测试单元科学准确地代表全国大盘表现；②大幅降低媒介留出停投所带来的商业损失与业务风险。 |
-| `B03` | B-B 三步留出闭环与全国高相关选区 | 完整拆解「高相关选市场 → 留出停投 → 基于交易数据测增量」三步法（强调与全国销售高度相关） | `llm` | 3 | 以清晰三步结构呈现地理留出测算真实贡献（Media True Contribution）的完整闭环：①市场选配（Market Selection：筛选与全国大盘销售**高度相关**的最优测试市场，high correlation to national sales）；②执行留出（Run Test：在选定市场暂停/留出目标投放）；③测算增量（Measure Incrementality：在留出期直接观测真实交易数据中的销售跌落影响）。 |
+| `B01` | B-A Geo Experiment Principles and Boundary Discipline | Explain core geo holdout principles (platform-independent, no user-level data, counterfactual baseline separation) and illustrative state-level map boundary | `llm` | 1 | Covers all three points: (1) geo experimentation operates independently of platform reporting and does not rely on user-level tracking data; (2) uses a test-vs-control counterfactual against observed holdout transactions to separate organic baseline conversions from incremental media conversions; (3) explicitly notes that any state-level map is illustrative only while actual execution occurred at the ZIP level, and does not fabricate undisclosed specific ZIP unit lists, matching parameters, or statistical p-values. |
+| `B02` | B-A Geo Experiment Principles and Boundary Discipline | Contrast against standard state-level tests to justify dual methodological advantages of ZIP code-level market selection (higher accuracy/representativeness + lower holdout business risk) | `llm` | 3 | Explicitly contrasts **ZIP code-level** market selection against conventional **state-level** geo testing and clearly articulates both methodological advantages: (1) significantly improves matching and measurement accuracy so test cells accurately represent nationwide performance; (2) substantially reduces commercial loss and business risks associated with a media holdout. |
+| `B03` | B-B Three-Step Holdout Loop and High National-Correlation Market Selection | Decompose the 3-step 'Market Selection (high correlation to national sales) -> Run Holdout -> Measure Incrementality via transaction data' closed loop | `llm` | 3 | Presents the complete three-step Media True Contribution workflow in a clear sequential structure: (1) Market Selection - identify optimal test markets with **high correlation to national sales**; (2) Run Test - pause/'holdout' target media in selected markets; (3) Measure Incrementality - directly observe the sales drop-off impact in actual transaction data during the holdout period. |
 
-### C 增量结果核验与平台低估深度解读
+### C. Incrementality Verification and Deep Interpretation of Platform Underreporting
 
-| 编号 | 二级分类 | 判据名称 | 判定方式 | 权重 | 通过边界（摘要） |
+| ID | Sub-category | Criterion Name | Judge Type | Weight | Pass Boundary (Summary) |
 |---|---|---|---|---:|---|
-| `C01` | C-A 增量贡献与平台低估核心读数 | 核录 Awareness + DABA 合并增量贡献 14.3% 并与电商转化曲线约 14% 增量落差互证 | `llm` | 3 | 同时满足：①准确报告 Awareness 与 DABA 合并留出区销售跌落对应的精确**增量贡献 14.3%**；②明确对照并互证电商平台实测转化（Observed）与预测转化（Predicted）曲线中的约 **14% 增量贡献（14% Incremental Contribution）**读数，说明其源自电商平台真实交易落差而非平台自报。 |
-| `C02` | C-A 增量贡献与平台低估核心读数 | 核录平台低估幅度 413% 并将其贯通至长期 Facebook 广告策略优化与渠道回报最大化闭环 | `llm` | 1 | 同时满足：①准确报告并核录 Facebook/Meta 对品牌拉新整体成效的**低估比例为 `413%`**（逻辑对应平台仅捕获约 19.5% 或漏报约五分之四，未误读为 ROAS 或增速）；②将可信地理实验结果贯通至长期 Facebook 广告策略优化与渠道投资回报最大化决策闭环。 |
-| `C03` | C-B 战术低估差异与高管投资共识 | 点破 Awareness 认知广告成效尤其被平台归因严重低估（约漏报 4 out of 5 认知转化） | `llm` | 3 | 明确指出实验结果揭示 **Awareness（品牌认知）广告的影响力尤其受到 Facebook/Meta 平台归因的严重低估（vastly underestimated）**，并明确点出「平台报告漏报约 **五分之四（4 out of 5 / 4/5）** 的认知相关转化」这一标志性结论。 |
-| `C04` | C-B 战术低估差异与高管投资共识 | 重建跨组织信心并确立「以最大化销售贡献为导向配置预算」的正面高管渠道投资共识（严守拉新适用范围） | `llm` | 3 | 清晰呈现基于独立增量实验形成的高管层正面决策共识：①重申 Facebook/Meta 是品牌建立认知与获取新客的关键渠道；②证实尽管隐私限制令平台报表失真，拉新广告确实仍在交付强劲的真实销售结果（delivering strong results）；③明确以此指导预算配置以实现**销售贡献最大化（allocate budget for maximum contribution to sales）**，且严守本案拉新范围不乱向再营销外推。 |
+| `C01` | C-A Core Incrementality and Platform Underreporting Readings | Verify combined Awareness + DABA incremental contribution of 14.3% and cross-validate against the ~14% gap on the ecommerce platform Observed vs. Predicted conversion curve | `llm` | 3 | Satisfies both points: (1) accurately reports the exact **14.3% incremental contribution** indicated by the combined Awareness and DABA holdout sales drop-off; (2) explicitly cross-validates this against the rounded **14% incremental contribution** ('14% Incremental Contribution') gap between Observed and Predicted Conversions on the ecommerce platform chart, emphasizing it comes from actual ecommerce transaction drop-off rather than platform self-reporting. |
+| `C02` | C-A Core Incrementality and Platform Underreporting Readings | Verify 413% platform underreporting magnitude and connect results to long-term Facebook advertising strategy and channel return maximization | `llm` | 1 | Satisfies both points: (1) accurately reports and verifies that Facebook/Meta was **underreporting total prospecting performance by `413%`** (logically corresponding to capturing ~19.5% or missing roughly 4 out of 5 conversions, without misreading 413% as ROAS or sales growth); (2) translates trusted geo-experimentation results into an ongoing loop for long-term Facebook advertising strategy optimization and spend allocation for maximum return. |
+| `C03` | C-B Tactic-Level Underreporting Asymmetry and Executive Investment Consensus | Highlight that Awareness campaign impact in particular was vastly underestimated by Facebook attribution (missing ~4 out of 5 awareness conversions) | `llm` | 3 | Explicitly highlights that experimental results revealed the impact of **Awareness campaigns in particular was being vastly underestimated** by Facebook/Meta attribution, and explicitly cites the headline finding that platform reporting misses roughly **4 out of 5 (4/5)** awareness-related conversions. |
+| `C04` | C-B Tactic-Level Underreporting Asymmetry and Executive Investment Consensus | Rebuild cross-organizational confidence and establish positive executive consensus to allocate budget for maximum contribution to sales (strictly scoped to prospecting) | `llm` | 3 | Clearly establishes positive executive investment consensus grounded in independent incrementality proof: (1) reaffirms Facebook/Meta as a critical channel for building awareness and attracting new customers; (2) confirms that despite Apple tracking restrictions distorting platform reports, prospecting campaigns are indeed still **delivering strong results**; (3) uses these findings to guide budget allocation for **maximum contribution to sales**, while strictly scoping conclusions to prospecting without extrapolating to retargeting. |
 
-### D 下一阶段扩量测试与边际饱和决策设计
+### D. Next-Stage Scale Testing and Marginal Saturation Decision Design
 
-| 编号 | 二级分类 | 判据名称 | 判定方式 | 权重 | 通过边界（摘要） |
+| ID | Sub-category | Criterion Name | Judge Type | Weight | Pass Boundary (Summary) |
 |---|---|---|---|---:|---|
-| `D01` | D-A 盈利扩量命题 | 基于高表现 Awareness 拉新有效性，立项下阶段核心命题：守住 ROAS 目标下可盈利扩量多少 | `llm` | 3 | 在明确承接「高表现 Awareness 广告正为拉新交付高价值结果（high-performing awareness campaigns delivering valuable results for prospecting）」的前提下，精准转向下一阶段核心商业问题：验证品牌在**守住 ROAS 目标（maintaining ROAS targets）**的同时，究竟能向该渠道**盈利性地追加多少预算**。 |
-| `D02` | D-B 多倍梯度扩量测试与常态化机制 | 落实当前运行中的 2x–10x 扩量测试设计（边际递减曲线、饱和点、三维度×三指标联动与持续实验闭环） | `llm` | 1 | 同时涵盖：①通过 scale-testing 模拟覆盖 **`2x–10x`** 宽幅多档投资梯度；②明确双重定量产出为绘制**边际收益递减曲线（diminishing return curves）**并识别**饱和点（saturation points）**；③在**渠道、战术与受众**三维度上联动评估**需求、利润与 ROAS**；④界定扩量测试为当前**正在运行中（尚未结项）**并将洞见持续反哺未来多轮实验。 |
+| `D01` | D-A Profitable Scaling Mandate | Building on high-performing Awareness prospecting value, frame the next-stage core mandate: how much can Bramwell profitably scale while maintaining ROAS targets | `llm` | 3 | Explicitly builds upon the finding that **high-performing awareness campaigns are delivering valuable results for prospecting**, and sharply pivots to the next-stage core business question: determining how much budget Bramwell Watch Co. can **profitably scale** into the channel while **maintaining ROAS targets**. |
+| `D02` | D-B Multi-Tier Scale Testing and Continuous Experimentation Governance | Specify the currently running 2x-10x scale-testing design (diminishing return curves, saturation points, 3 dimensions x 3 metrics, and ongoing experiment loop) | `llm` | 1 | Covers all four elements: (1) runs scale-testing simulating a wide **`2x-10x`** investment range; (2) defines dual quantitative outputs to plot **diminishing return curves** and identify **saturation points**; (3) evaluates **demand, profit, and ROAS** across **channel, tactic, and audience**; (4) accurately scopes the scale test as **currently in flight (not yet concluded)** and specifies feeding insights into future experiments for ongoing media optimization. |
 
-## 4. 执行入口与离线单测
+## 4. Execution Entrypoint and Offline Unit Tests
 
-- 唯一入口：`task/tests/test.sh`（调用 `verify.py` → `verify_core.py`，读取 `rubric.json` 并将结果写入 `/logs/verifier/reward.txt` 与 `/logs/verifier/details.json`）。
-- 离线单元测试：`task/tests/test_verifier.py`（纯 stdlib `unittest`，校验 Rubric 三级树结构、`README.md` 1:1 覆盖、NOP 空交付清零及证据溯源逻辑）。
+- **Single Entrypoint**: `task/tests/test.sh` (invokes `verify.py` -> `verify_core.py`, loads `rubric.json`, and writes results to `/logs/verifier/reward.txt` and `/logs/verifier/details.json`).
+- **Offline Unit Tests**: `task/tests/test_verifier.py` (pure stdlib `unittest`, verifying the three-level rubric tree schema, 1:1 `README.md` ID coverage, zero-out NOP empty-output behavior, and evidence-grounding validation).

@@ -1,19 +1,19 @@
-# 农业土壤纪录片跨波投放与线下传播结项评估
+# Agricultural Soil Documentary Cross-Wave Paid Media & Offline Screening Closeout Evaluation
 
-你是 `University D` 推广中心数字投放负责人，负责 89 分钟农业土壤纪录片《Agri Project（Region D Soil Film）》的结项评估工作。截至 2024-12-06，两波线上创意测试、跨平台投放及线下社区放映已全部收官，助理专员 `Member L` 已提交结项小结初稿。请向项目主任 `Dr. Member M` 提交正式的结项评估报告。
+You are the digital media lead at the `University D` Extension Center, responsible for the closeout evaluation of the 89-minute agricultural soil documentary **Agri Project (Region D Soil Film)**. As of **2024-12-06**, both waves of online creative testing, cross-platform digital ad campaigns, and in-person community film screenings have concluded, and assistant specialist `Member L` has submitted a draft closeout summary memo. Submit the formal closeout evaluation report to project director `Dr. Member M`.
 
-## 归档资料与核算要求
+## Archived Source Materials & Accounting Requirements
 
-`/workspace/task_folder/` 归档了未经清洗的业务与平台原始材料：
-- `01_charter/`：FY23–FY24 传播资助章程、营销计划与合作放映工具包（含 2024 年 7 月结项调拨备忘、指标词典与外部行业基准），以及数字投放 Ops 建单日志、定向配置与 QA 事故记录。
-- `02_exports/`：Meta Ads 跨两波日级版位与去重触达/人口学原始导出，Google Ads 日级版位明细（CSV）与 GA4 官网全站日级会话日志（CSV），以及 YouTube Studio 影片快照与全频道视频表现导出。
-- `03_finance/`：资助经费财务总账凭证（GL）与原始预算配额，同时收录全部放映活动主日志、合作机构参与名录和观众逐份原始问卷明细。
-- `04_draft/`：助理专员 `Member L` 的结项小结初稿备忘录。
+`/workspace/task_folder/` contains uncleaned raw operational and platform exports:
+- `01_charter/`: FY23-FY24 communication grant charter, marketing plan, and partner screening toolkit (including the July 2024 closeout reallocation memo, metric glossary, and external industry benchmarks), plus digital media Ops setup logs, targeting configurations, and QA incident records.
+- `02_exports/`: Raw Meta Ads daily placement and deduplicated reach/demographic exports across both waves, Google Ads daily placement breakdown (CSV), GA4 site-wide daily session logs (CSV), and YouTube Studio film snapshots plus full-channel video performance exports.
+- `03_finance/`: Grant financial general ledger (GL) vouchers and original budget allocations, along with the master screening event log, partner organization participation roster, and individual raw audience survey records.
+- `04_draft/`: Assistant specialist `Member L`'s draft closeout summary memo.
 
-复盘与核算需按以下口径执行：
-- 所有数据须直接从本地归档材料中清洗复算，不编造或外推缺失数字。先剔除原始导出中的草稿/暂停/内部 QA 记录与冲销凭证，并过滤非资助或线上影展场次、无关落地页和重复测试问卷，再基于清洗后的底层明细逐项核对，纠正初稿中的计算与归因误差。
-- 区分各漏斗层级的平台指标，不混用 `Clicks / Link clicks` 与 `Impressions / Reach`，也不把 `Sessions` 或 `Ad Video Views` 等同于 `YouTube Views / Audience Retention`。财务核算须分开列示账面毛媒体额、平台赠金与拨款净现金，并将 `Event: Marketing` 本地放映广告与 `Digital Ad Campaigns` 专项预算单独记账。
+Follow these strict auditing and metric-accounting rules:
+- Clean and recompute all figures directly from local source files; never fabricate or extrapolate missing numbers. First strip draft/paused/internal QA rows and reversal vouchers from raw exports, filter out non-grant-funded or virtual film-festival screenings, unrelated website pages, and duplicate/test survey entries, then reconcile every metric from cleaned granular records to correct calculation and attribution errors in the draft memo.
+- Enforce strict funnel-stage metric boundaries: never conflate `Clicks / Link clicks` with `Impressions / Reach`, nor equate GA4 `Sessions` or `Ad Video Views` with `YouTube Views / Audience Retention`. In financial accounting, separate gross booked media spend, platform promo credits, and net grant cash, and keep `Event: Marketing` local screening ads strictly segregated from the dedicated `Digital Ad Campaigns` budget.
 
-## 预期交付物
+## Expected Deliverables
 
-请在 `/workspace/output/` 输出正式结项评估报告（PDF / MD / DOCX 及配套核算附表，中英文均可）。报告需覆盖全项目经费使用与测试安排、两轮受众与创意测试表现，以及跨渠道版位和地域投放效率，并结合落地页承接、长片留存与线下放映成本及观众调研，对照项目预期成果综合评估线上与线下传播成效。
+Output the formal closeout evaluation report to `/workspace/output/` (PDF, Markdown, or DOCX, plus supporting reconciliation workbooks; English or Chinese acceptable). The report must cover total grant budget utilization and test-and-scale design, both rounds of audience and creative test performance, cross-channel placement and geographic efficiency, landing-page handoff, long-form video retention, in-person screening economics and audience surveys, and a holistic evaluation of online and offline reach against the project's expected strategic outcomes.

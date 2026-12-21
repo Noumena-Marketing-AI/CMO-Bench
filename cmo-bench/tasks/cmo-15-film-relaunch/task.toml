@@ -4,14 +4,14 @@ artifacts = ["/workspace/output"]
 [task]
 name = "cmo-bench-official-v1.0/cmo-15-film-relaunch"
 version = "1.0.0"
-description = "农业土壤纪录片全周期跨波数字投放与线下放映结项评估。基于两轮 Meta 素材测试、Meta/Google 跨渠道投放、GA4 落地页监测、YouTube 长片留存及 9 场线下社区放映调研原始数据，开展全漏斗归因诊断与跨波优化复盘。"
+description = "Full-cycle cross-wave digital media and in-person screening closeout evaluation for an agricultural soil documentary. Conducts full-funnel attribution diagnostics and cross-wave optimization review across two rounds of Meta creative testing, Meta/Google cross-channel campaigns, GA4 landing-page logs, YouTube long-form retention, and 9 community screening surveys."
 authors = [{ name = "CMO-Bench" }]
 keywords = ["paid-social", "meta-ads", "creative-testing", "budget-reallocation", "measurement", "documentary"]
 
 [metadata]
 category = "media-operations"
-domain = "投放运营与优化"
-stage = "投中"
+domain = "Media Operations"
+stage = "In-Campaign"
 channel = "Meta"
 
 [verifier]

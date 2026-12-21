@@ -4,14 +4,14 @@ artifacts = ["/workspace/output"]
 [task]
 name = "cmo-bench-official-v1.0/cmo-16-meta-incrementality"
 version = "1.0.0"
-description = "Bramwell Watch Co. 后 ATT Meta 拉新归因审计与 Q2 扩量实验：原始 UTC 流水清洗、SKU 级成熟退货与总账反推、含税日结门店归一化与 36 集群非对称功效设计（DOCX + XLSX）"
+description = "Bramwell Watch Co. post-ATT Meta prospecting attribution audit and Q2 scale-testing experiment: raw UTC log cleaning, SKU-level matured return and GL reconciliation, tax-inclusive daily store POS normalization, and 36-cluster asymmetric power design (DOCX + XLSX)."
 authors = [{ name = "CMO-Bench" }]
 keywords = ["meta-ads", "incrementality", "geo-holdout", "unit-economics", "retail", "attribution"]
 
 [metadata]
 category = "measurement-audit"
-domain = "营销效果衡量与复盘"
-stage = "投后"
+domain = "Measurement & Review"
+stage = "Post-Campaign"
 channel = "Meta"
 
 [verifier]

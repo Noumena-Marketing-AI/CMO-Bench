@@ -4,16 +4,16 @@ artifacts = ["/workspace/output"]
 [task]
 name = "cmo-bench-official-v1.0/cmo-01-browser-launch"
 version = "2.0.0"
-description = "AI 原生桌面浏览器 Helios 首发品类定位与官方发布方案。清洗千行级内测遥测与反馈明细，核验安全隐私与分层算力约束，重构品类定位主张并撰写可直接上线的官方首发发布文案。"
+description = "Category positioning and official launch plan for Helios, an AI-native desktop browser. Clean thousand-row beta telemetry and feedback logs, verify security, privacy, and tiered compute constraints, reframe the category positioning thesis, and draft publish-ready official launch copy."
 authors = [{ name = "CMO-Bench" }]
 keywords = ["product-launch", "positioning", "message-house", "ai-browser", "x-thread", "llm-as-judge"]
 
 [metadata]
 category = "consumer-insight-and-strategy"
-domain = "洞察与营销策略"
-stage = "投前"
+domain = "Insight & Strategies"
+stage = "Pre-Campaign"
 channel = "X"
-delivery = "中文或英文品类定位与官方首发发布方案（PDF/HTML/Markdown 及可选配套核查工作簿）。"
+delivery = "Category positioning and official launch plan in English or Chinese (PDF/HTML/Markdown, plus optional internal verification workbook)."
 
 [verifier]
 timeout_sec = 3600.0

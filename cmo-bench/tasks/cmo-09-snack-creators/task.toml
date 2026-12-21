@@ -4,16 +4,16 @@ artifacts = ["/workspace/output"]
 [task]
 name = "cmo-bench-official-v1.0/cmo-09-snack-creators"
 version = "2.0.0"
-description = "冷冻零食品牌 CraveBites TikTok 达人首轮三波试点原始数据清洗复盘与二期拓展治理方案。涵盖多源原始外联与监测日志去重核验、品牌大盘归因隔离、创作者原创自由度与质量治理、报价核酬纪律及长期广告资产延展。"
+description = "Frozen snack brand CraveBites TikTok creator three-wave pilot raw-data reconciliation recap and Phase 2 expansion governance plan. Covers multi-source outreach and monitoring log deduplication, brand-wide attribution isolation, creator creative freedom and quality governance, quote-and-concept compensation discipline, and long-term advertising asset extension."
 authors = [{ name = "CMO-Bench" }]
 keywords = ["influencer-marketing", "tiktok", "creator-activation", "post-campaign-recap", "data-reconciliation", "llm-as-judge"]
 
 [metadata]
 category = "influencer-and-partnership-execution"
-domain = "达人营销与合作执行"
-stage = "投后"
+domain = "Influencer Marketing"
+stage = "Post-Campaign"
 channel = "TikTok"
-delivery = "TikTok 创作者营销首轮复盘与二期三波策略报告（PDF/Markdown/DOCX 及可选配套核验工作簿）。"
+delivery = "TikTok creator marketing Phase 1 pilot recap and Phase 2 three-wave strategy report (PDF/Markdown/DOCX plus optional supporting verification workbook)."
 
 [verifier]
 timeout_sec = 3600.0
