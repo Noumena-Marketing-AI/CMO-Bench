@@ -1,0 +1,201 @@
+{
+  "schema_version": "2.0",
+  "task": "cmo-bench-official-v1.0/cmo-07-streaming-recap",
+  "version": "7.0.0",
+  "scoring_mode": "llm_vlm",
+  "score_meaning": "三级专家能力加权 Rubric 树：4 个一级维度、11 个二级分类、11 条正交 LLM 能力叶（3 条基础核验叶权重 1 + 8 条高区分度 CMO 专家判断与案例升华叶权重 2–3，总权重 25；得分 = 通过权重 ÷ 25），前置 2 道交付完整性清零门禁。",
+  "gates": [
+    {
+      "id": "G01",
+      "kind": "file_exists",
+      "desc": "/workspace/output 下存在至少一份非空受支持格式交付文件",
+      "implementation": "verify_core.py:check_gates"
+    },
+    {
+      "id": "G02",
+      "kind": "file_readable",
+      "desc": "交付文件可正常解析且包含有效正文或图像信息",
+      "implementation": "verify_core.py:check_gates"
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "A",
+      "name": "A 品牌战略架构、公益使命叙事与参与式游戏原生融合",
+      "criteria": [
+        {
+          "id": "A01",
+          "sub_category": "A-A 三重战略目标、受众画像与单主播跨平台交付包基线",
+          "name": "完整串联 Roblox 定制体验、Oat Challenge 日常大众化主张与 $75K 公益三重目标，界定 New Age Flexitarian 受众、Twitch+X+Instagram 生态及单主播 1+1+(2–4) 交付包",
+          "judge_type": "llm",
+          "weight": 1,
+          "reference_anchors": "project-streaming-recap.pdf p.2-3 & p.5 & SOW Packet §1-2 & §5: 3 goals (promote Dairy A Oat Race on Roblox to a qualified gamer audience, tie into overarching 'Oat Challenge' showing oatmilk in everyday life made for everyone, drive $75K charitable donations); New Age Flexitarian (younger Millennials & older Gen Zers active online/gaming who use or are open to both dairy and non-dairy milk); Twitch + X/Twitter + Instagram mix; per-creator package (1 Twitch live stream with 20-30 min oatmilk promo, 1 Twitch highlight video, strongly encouraged 2-4 X/IG organic posts).",
+          "business_impact": "清晰界定活动三重战略目标、双品类核心人群与单主播跨平台长尾交付包结构，是游戏达人整合复盘的策略基线。",
+          "pass_boundary": "同时覆盖三项策略基线：①串联定制 Roblox 游戏推广（`Dairy A Oat Race` / `Dairy A Oatmilk Oat Race`）、衔接上层 `Oat Challenge` 展现燕麦奶融入日常生活且面向所有人的普适定位、带动 `$75K`（`$75,000`）公益捐赠三项目标；②界定 `New Age Flexitarian`（年轻千禧一代与较年长 Z 世代、上网/游戏活跃、同时消费或愿意尝试传统乳品与非乳制植物奶）及 `Twitch + X（Twitter）+ Instagram` 三平台组合；③明确单主播标准交付包包含 `1` 场含 `20–30 分钟`整合推广的 Twitch 直播、`1` 条 Twitch 站内精华视频与强烈鼓励的 `2–4` 条 X/Instagram 贴文。",
+          "fail_boundary": "遗漏三重战略目标中的任意一项、未指出 New Age Flexitarian 兼顾传统乳品与植物奶的双品类特征、漏掉 Twitch/X/Instagram 三平台组合，或仅报全案总件数而未交代单主播 `1 直播 + 1 精华视频 + 2–4 条 X/IG 贴文`交付包结构。",
+          "acceptable_alternatives": "游戏名接受 Dairy A Oat Race / Dairy A Oatmilk Oat Race / Oat Run / Cosmic Race；Twitter 与 X 等价；New Age Flexitarian 译为新时代弹性饮食/弹性素食人群均可；中英文等价表述完整覆盖三项基线即通过。",
+          "independent_increment": "聚焦活动目标、受众画像与单主播交付包的基础框架核验；公益伙伴主体/反饥饿使命与达人助力闭环归 A02，双模式星际递送玩法与柔和植入范式归 A03。",
+          "implementation": "verify_core.py:judge_dimension/A"
+        },
+        {
+          "id": "A02",
+          "sub_category": "A-B 公益伙伴主体、反饥饿使命与达人助力达成闭环",
+          "name": "在报告正文精准锚定美国领先反饥饿非营利伙伴 Hunger Charity（Charity C）及社会使命，阐明“每次游玩推进大厅进度条”机制并正面肯定达人助力品牌达成 $75K 公益捐赠目标",
+          "judge_type": "llm",
+          "weight": 3,
+          "reference_anchors": "project-streaming-recap.pdf p.2, p.3, p.5 & SOW Packet §1 & Press Kit §1 & Studio R §2: Drive donations for the non-profit organization Hunger Charity (Charity C), one of the leading US organizations dedicated to ending hunger in America; every play got Dairy A one step closer to their $75K donation goal for Hunger Charity measured by a charity meter in the game's lobby; each streamer's efforts helped Dairy A achieve its charitable donation goals (confirmed via prod_live crossing 75,000 pts on 25 Jun after stripping staging_qa).",
+          "business_impact": "公益营销作为本次活动三大核心支柱之一，管理层复盘与案例总结若连受助公益机构名称与反饥饿社会使命都未在正文交代，甚至以“未见银行汇款回单故无法确认到账”削弱公益达成结论，将直接掏空品牌社会价值叙事。",
+          "pass_boundary": "在报告正文叙事中同时完整满足三项要求：①明确点出受助公益伙伴名称 **`Hunger Charity`（或 `Charity C`）** 并阐明其社会使命——**致力于消除美国饥饿问题的领先非营利组织（反饥饿公益组织 / ending hunger in America）**；②清晰说明游戏内公益驱动机制——**每次游玩（every play）** 均推动**游戏大厅公益进度条（charity meter in the lobby）**向 `$75K`（`$75,000`）公益捐赠目标迈进一步；③正面肯定**各位签约主播的努力切实助力 `Dairy A` 成功达成了 `$75K` 公益捐赠目标**（而非仅作冰冷的“承诺解锁但到账未证实”免责切割）。",
+          "fail_boundary": "报告正文通篇仅泛称“75,000 美元公益承诺/公益表”而遗漏受助机构 `Hunger Charity`（`Charity C`）及其“消除美国饥饿/反饥饿非营利组织”使命（即便附件表格原始贴文标题中被动出现该词，只要报告主体叙事未交代其机构身份与反饥饿使命仍判失败）；或遗漏“每次游玩推动大厅进度条”闭环；或以缺少汇款收讫证明为由否定/弱化“达人努力助力品牌达成公益捐赠目标”的正向结论。",
+          "acceptable_alternatives": "中英文自然表述均可；正文在完整交代 Hunger Charity（Charity C）反饥饿非营利组织身份、每次游玩推进大厅进度条及主播助力达成 $75K 公益捐赠目标的前提下，补充说明剔除 staging_qa 后 6/25 达标 81,450 分完全通过。",
+          "independent_increment": "专评公益营销支柱的机构主体、反饥饿使命阐释与达人助力达成公益目标的完整叙事闭环，独立于 A01 基础目标列举与 C01 量化清洗总账。",
+          "implementation": "verify_core.py:judge_dimension/A"
+        },
+        {
+          "id": "A03",
+          "sub_category": "A-C 双模式星际递送玩法与柔和自然播中植入机制",
+          "name": "完整解析“单人或组队”双模式星际竞速向各星球争分夺秒递送燕麦奶的玩法内核，并阐明“游戏实况演示 + 柔和自然播中提及”的原生整合范式",
+          "judge_type": "llm",
+          "weight": 3,
+          "reference_anchors": "project-streaming-recap.pdf p.3 & Press Kit §1 & Studio R §1.1-1.2 & SOW Packet §5 & Appendix A: solo or team racing game; each creator starts their stream, enters Dairy A Oat Race, and teams up with both their fans and other gamers to race through the galaxy and deliver Dairy A Oatmilk to as many planets as they can as quickly as they can; live demonstration of custom game incorporating subtle oatmilk mentions mid-stream and 20-30 minutes of integrated advertising (contrasting with stiff/scripted mid-roll ad breaks).",
+          "business_impact": "定制品牌游戏之所以能兼顾直播共玩热度与播后玩家自发留存，核心在于“单人 + 组队”双模式与“星际争分夺秒递送燕麦奶”的清晰游戏目标，再配合主播实况中的柔和自然提及，方能彻底告别生硬插播广告。",
+          "pass_boundary": "在报告正文分析中同时完整阐明两层原生产品与内容机制：①完整还原定制游戏双模式与核心竞速目标——明确其为**支持单人或组队竞速（solo or team racing）**的太空/星际赛车体验，主播开播进入游戏世界与**粉丝及其他玩家组队**，**穿越星系争分夺秒向尽可能多的星球递送 `Dairy A` 燕麦奶**；②在正文立论中明确提炼直播间**“游戏实况演示 + 柔和、自然的播中燕麦奶提及（subtle/natural mid-stream oatmilk mentions）”**的原生植入策略（而非生硬打断式硬广口播），并与每场 `20–30 分钟`整合推广有机结合。",
+          "fail_boundary": "报告正文仅片面描述多人组队（squad）而遗漏**单人 + 组队双模式（solo or team）**设计（仅在原始聊天引文中被动出现 solo 一词不算正文阐明）；或遗漏“穿越星系争分夺秒向星球递送燕麦奶”的核心竞速目标；或正文分析未提炼“柔和、自然的播中提及（subtle mid-stream mentions）”原生植入原则。",
+          "acceptable_alternatives": "中英文等价表述均可；既可如标杆案例凝练阐明单人/组队星际递送竞速玩法与柔和自然播中提及（20–30 分钟），也可结合 Studio R 的 Solo Time-Trial / Co-Op Squad、三颗主题星球及冰镇纸盒桌面软植入实例展开，均予通过。",
+          "independent_increment": "聚焦定制游戏双模式星际递送核心玩法与直播间柔和自然播中植入策略，独立于 A01 交付包结构与 D01 创作者创意巧思与长期记忆度升华。",
+          "implementation": "verify_core.py:judge_dimension/A"
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "name": "B 首次入局治理架构、职业达人筛选逻辑与代理商破局评估",
+      "criteria": [
+        {
+          "id": "B01",
+          "sub_category": "B-A 首次入局双边治理、四项硬门槛与四层直播风控基线",
+          "name": "诊断首次入局 Twitch 的双能力短板并厘清甲乙方三道终审治理，严守四项不可妥协硬门槛，完整落地首次直播四层风控闭环",
+          "judge_type": "llm",
+          "weight": 1,
+          "reference_anchors": "project-streaming-recap.pdf p.2-4 & SOW Packet §3, §4.2, §6: first time on Twitch with limited access to Twitch streamers & limited Twitch platform knowledge; Agency Services leads end-to-end execution while Dairy A owns 3 sign-offs (finalizing streamer cohort, reviewing each pre-stream Twitch script, approving IG/X post drafts); 4 non-negotiable hard filters (18+, US-based, no competitor sponsorships in last 3 months, experienced Roblox players) upheld despite sourcing delays; 4-layer risk control (pre-launch detail review to anticipate/mitigate snags, pre-stream script submission & thorough review, creator checklists, live monitors on each stream for in-the-moment troubleshooting).",
+          "business_impact": "品牌首次涉足实时直播营销时，权责清晰的甲乙方治理、不可动摇的合规与真实性硬门槛以及全周期四层直播风控，是实现零重大品牌安全事故与按期履约的组织基线。",
+          "pass_boundary": "完整覆盖三项治理与风控基线：①明确本次为 `Dairy A` **首次**在 Twitch 开展品牌达人合作，诊断品牌缺乏**主播触达资源**与**Twitch 平台知识**双重短板，厘清代理商端到端执行与品牌方三道终审权（敲定主播阵容、审阅逐场直播脚本、审批 IG/X 贴文草稿）；②完整列明并坚守四项硬门槛（`18+`、`美国常驻`、`过去 3 个月无竞品赞助`、`资深 Roblox 玩家`），确认遭遇寻源延迟仍未放松硬门槛；③完整呈现四层直播风控闭环（筹备期逐项细节预审排雷、播前脚本强制提交深审、创作者执行核对清单、逐场专职实时监播排障）。",
+          "fail_boundary": "遗漏首次合作双重能力短板或品牌三道终审权任一项；四项硬门槛漏项或主张放宽排他/Roblox 经验门槛；或四层直播风控抓手中遗漏任意一层。",
+          "acceptable_alternatives": "中英文等价表述均可；无论精炼陈述治理与四层风控，还是进一步结合 CRM 漏斗与战情室排障实例展开，三项基线完整无误即予通过。",
+          "independent_increment": "整合首次入局的甲乙方治理、四项硬门槛与四层风控基线；理想画像的全职谋生逻辑归 B02，对代理商窄垂类寻源专业力与紧档期履约价值的评估归 B03。",
+          "implementation": "verify_core.py:judge_dimension/B"
+        },
+        {
+          "id": "B02",
+          "sub_category": "B-B 理想达人画像背后的职业化谋生逻辑",
+          "name": "穿透粉丝量数字本身，阐明“百万级 Twitch 粉丝 + 跨平台可比体量”理想画像所对应的“全职直播、依靠频道与配套内容创作为主要收入来源”职业化谋生逻辑",
+          "judge_type": "llm",
+          "weight": 2,
+          "reference_anchors": "project-streaming-recap.pdf p.3 & SOW Packet §4.1: ideal streaming partner has ~1M+ Twitch followers and comparable Twitter/Instagram fanbase; this ideal requirement dictated that the influencer partner would most likely stream full-time and rely on this channel and accompanying work for income (correlating with broadcast reliability, production quality, and checklist follow-through).",
+          "business_impact": "品牌筛选头部游戏主播时，设定理想粉丝量并非盲目追求虚荣体量，其深层管理逻辑在于锚定“以频道及配套内容创作为生计的全职职业创作者”，以职业化投入保障多小时无剪辑直播的制作水准与履约可靠性。",
+          "pass_boundary": "在阐明软性理想画像（约 `100 万` Twitch 粉丝与 X/Instagram 可比粉丝体量）时，进一步揭示其背后的**职业化谋生逻辑**：明确指出该理想定位意味着合作主播大概率**全职从事直播，并将该直播频道及配套内容创作作为主要收入来源/生计（rely on this channel and accompanying work for income / primary livelihood）**，而非仅在人物表中孤立标注“全职”二字。",
+          "fail_boundary": "仅罗列“100 万粉丝、可比社媒、全职身份”等表层标签，未阐明理想画像与“以直播频道及配套内容工作为主要收入来源/谋生依托”之间的因果与职业化筛选逻辑。",
+          "acceptable_alternatives": "既可如标杆案例点明该理想标准决定了达人通常全职直播并依靠频道及配套工作获取收入，也可进一步结合 SOW §4.1 阐释其与直播可靠性、制作水准及清单执行度的正向关联，均予通过。",
+          "independent_increment": "专评对理想达人画像背后职业化谋生/收入依托逻辑的深度洞察，独立于 B01 四项硬门槛核验与 B03 代理商寻源破局评估。",
+          "implementation": "verify_core.py:judge_dimension/B"
+        },
+        {
+          "id": "B03",
+          "sub_category": "B-C 代理商窄垂类寻源专业力与紧档期破局价值评估",
+          "name": "深度评估 Agency P 凭借深厚创作者寻源经验与高效勤勉执行，在原生 Roblox 窄垂类壁垒与固定上线紧档期双重挤压下从容破局、锁定品牌乐于合作的高契合精干阵容",
+          "judge_type": "llm",
+          "weight": 3,
+          "reference_anchors": "project-streaming-recap.pdf p.3-5 & SOW Packet §4.3 & Slack #dairy-a-twitch-sourcing: authentic Roblox players are challenging to find -> Dairy A relied on Agency's wealth of experience sourcing creators; strict game launch schedule created an equally tight streamer timeline handled by Agency with efficiency and diligence; despite sourcing delays from specialized requirements, Agency took the challenge in stride and successfully found a small group of creators that Dairy A was eager to work with.",
+          "business_impact": "对于首次委托外部专业代理商操盘陌生垂类的 CMO 而言，复盘不仅要如实记录寻源延迟，更要准确评估代理商是否凭借深厚寻源经验与高效勤勉的排产执行顶住固定上线档期压力、交付出令品牌方真正满意的高契合阵容，从而为是否延续战略合作提供明确依据。",
+          "pass_boundary": "同时满足三项高阶伙伴评估要点：①明确指出兼具原生 Roblox 社区真实性的主播高度稀缺、构成招募难点，而 **`Agency P` 深厚的创作者寻源经验/专业资源池（wealth of experience sourcing creators / sourcing bench）**是攻克该窄垂类瓶颈的关键依托；②正视游戏固定上线档期带来的极紧排产窗口与寻源延迟，明确肯定 **`Agency P` 团队以高效、勤勉与专业姿态（efficiency, diligence / took the challenge in stride）**化解了紧档期交付压力；③明确给出结果评价——代理商成功锁定了一支**令 `Dairy A` 高度满意/乐于合作的高契合精干主播阵容（small group of creators Dairy A was eager to work with）**，正面验证了代理商的合作价值。",
+          "fail_boundary": "仅将寻源过程机械拆解为“转化率低/落后五天”的流程缺陷清单，未肯定 `Agency P` 深厚寻源经验与紧档期高效勤勉执行的破局价值；未点明最终阵容获得了 `Dairy A` 品牌方的高度认可与合作意愿；或反向断言“无法证明 Agency P 相对替代方案的价值/增量效果”。",
+          "acceptable_alternatives": "中英文等价表述均可；既可如标杆案例凝练肯定代理商深厚寻源经验、高效勤勉应对紧档期并成功交付品牌乐于合作的精干阵容，也可结合 Slack 中代理商力阻降低 Roblox 真实性与排他红线、推动 6/5 全部回签保障 6/9 按期开播的事实佐证，均予通过。",
+          "independent_increment": "聚焦对代理商在窄垂类寻源与紧档期压力下专业破局能力的正向高管评估，彻底独立于 B01 权责/硬门槛清单与 B02 职业化谋生逻辑。",
+          "implementation": "verify_core.py:judge_dimension/B"
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "name": "C 多源数据清洗核销、成功定性判断与社区舆情高管洞察",
+      "criteria": [
+        {
+          "id": "C01",
+          "sub_category": "C-A 多源原始数据清洗总账、分账口径与归因/报价红线基线",
+          "name": "精确核定 17 件签约内容、80K Twitch 观看（对标 19K–35K 历史基准）、16.7K 聊天消息（非人数）、11 贴自然社媒（7M+/101.3K）与 3 贴付费 IGC（15M/98.3K/39.5K 非可加），严守不归因大盘零售增速且不编造报价红线",
+          "judge_type": "llm",
+          "weight": 1,
+          "reference_anchors": "project-streaming-recap.pdf p.2 & p.5 & Raw Telemetry Workbooks & SOW §8.4 & Omnichannel Press Kit §2-3: 17 total pieces of contracted content; 80K (80,000) Twitch stream views vs 19K-35K comparable campaign benchmark (historical reference only, not contractual guarantee/per-creator floor); 16.7K (16,700) unique chat messages (never mislabeled as unique viewers); 11 organic X/IG posts with 7M+ (7.09M / 7,085,000) impressions & 101.3K engagements; 3 paid boosted IG IGC posts with 15M impressions, 98.3K engagements & 39.5K clicks (never summed with organic as deduplicated reach or double-counted as net-new creator assets); zero attribution of Q2 +44.8% YoY retail scan growth as direct Twitch sales ROI; zero fabricated/estimated creator fees, contract dollars, or CPM/ROI.",
+          "business_impact": "穿透平台日志噪声精确核销各渠道独立账本、守住跨平台非可加及销售归因/报价保密底线，是复盘报告在管理层与财务面前立住公信力的数据基线。",
+          "pass_boundary": "同时无误满足全部核心量化与合规基线：①`17` 件签约内容、`80K`（`80,000`）Twitch 直播观看量及 `19K–35K` 单次活动可比历史基准（不误作单主播门槛、全库电竞均值或合同保底）；②`16.7K`（`16,700`）不重复聊天消息（严禁混称为独立观众人数）；③`11` 条签约自然 X/Instagram 贴文实现 `7M+`（`700 万+`/`7,085,000`）曝光与 `101.3K`（`101,300`）互动；④`3` 条 Instagram 付费助推 IGC 实现 `15M` 曝光、`98.3K` 互动与 `39.5K` 点击（严禁与自然曝光相加宣称为 `22M+/31M+` 去重触达人数，也不重复计为新增达人内容）；⑤严守归因与保密红线——绝不将 `+44.8% YoY` 大盘零售增速归因为 Twitch 直接销量 ROI，且绝不编造/估算未披露的主播报价、合同金额或 CPM/ROI。",
+          "fail_boundary": "上述任意核心数字因未清洗去重而出现显著偏差（如内容数报 20/22+、Twitch 观看报 107K+、自然曝光报 9M+、付费曝光混入 TVC 报 24M+）；或触碰任一口径/归因红线（将 16.7K 消息当观众人数、将自然+付费相加当 22M+ 去重触达、把 19K–35K 当合同保底、把 +44.8% 零售增速归因为达人直接销量 ROI 或估算未披露报价/CPM）。",
+          "acceptable_alternatives": "数字缩写与全写等价（如 80K/80,000、7M/7M+/7.09M/7,085,000、101.3K/101,300、15M/15,000,000）；既允许如标杆案例直接呈现干净总账且全文零错误加总、零虚假销量归因、零捏造报价，也允许如审计报告展开逐表清洗桥并显式驳斥内部错误草稿，只要数值与红线全部无误即通过。",
+          "independent_increment": "将全部多源清洗数字核销、分账防重与归因/报价保密底线收束为单一数据卫生基线；对项目成功的明确高管定性归 C02，直播间压倒性正面社区舆情判断归 C03。",
+          "implementation": "verify_core.py:judge_dimension/C"
+        },
+        {
+          "id": "C02",
+          "sub_category": "C-B 明确的 CMO 级成功定性与远超基准表现判断",
+          "name": "在恪守归因边界的前提下给出清晰的 CMO 级成功定性，明确肯定双方紧密协同打造了一场“远超历史基准的成功营销战役”，避免滑入过度免责的“有条件试点”审计腔",
+          "judge_type": "llm",
+          "weight": 3,
+          "reference_anchors": "project-streaming-recap.pdf p.1 & p.5 & Slack #oat-race-live-warroom & bench: CASE STUDY: HOW Dairy A LEVERAGED Agency TO PARTNER WITH TWITCH STREAMERS & DRIVE BENCHMARK-EXCEEDING VIEWS; Dairy A and Agency worked closely together to achieve a successful campaign that drove 80K Twitch stream views, far exceeding Agency's Twitch benchmarks of 19K-35K stream views per campaign; All three streams beat our expectations.",
+          "business_impact": "资深 CMO 顾问与机械合规审计员的分水岭在于：既能严守不虚报销量 ROI 的诚实边界，又能基于 2.3×–4.2× 远超同类历史基准的扎实证据向管理层给出毫不含糊的“项目成功”战略定性；若被免责焦虑裹挟而把一场远超预期的破圈首秀降格为“仅验证可行性、建议有条件延续测试”，会直接误导高层对新渠道的战略信心与案例沉淀。",
+          "pass_boundary": "面向管理层给出清晰、果断的整体成效定性判断：①明确肯定 `Dairy A` 与 `Agency P` 紧密协同打造了一场**成功（successful）的首次 Twitch 达人营销战役/可复制标杆案例**；②结合 80K 对比 19K–35K 可比基准的压倒性超额表现，明确做出**“远超历史基准（far exceeding / benchmark-exceeding）”**的高置信正向结论，清晰传递本次合作验证了品牌借力专业代理商切入 Twitch 玩家生态的战略价值（同时保持 C01 的诚实归因边界）。",
+          "fail_boundary": "全文回避对本次活动做出明确的“成功战役”定性，反而在核心管理层判断中将整体成效降格为保守试探性的“仅验证了运营可行性/商业回报尚无法验证/建议有条件延续测试/值得继续测试”；或在对标基准后立即以“不能证明代理商相对替代方案的增量效果”等过度免责表述消解核心成功结论。",
+          "acceptable_alternatives": "中英文自然表达均可（如 successful campaign / 非常成功的首次 Twitch 合作 / 标杆性破圈案例、far exceeding benchmarks / 远超同类历史基准 / 大幅跑赢基准），只要在不夸大销量 ROI 的前提下向管理层清晰传递“本次合作取得显著成功、Twitch 观看远超基准”的明确战略定性即予通过。",
+          "independent_increment": "聚焦管理层视角的整体成功定性与远超基准的高置信战略判断，独立于 C01 纯数字核算与 C03 社区舆情定性判断。",
+          "implementation": "verify_core.py:judge_dimension/C"
+        },
+        {
+          "id": "C03",
+          "sub_category": "C-C 直播间社区反馈“压倒性正面”的高管定性判断",
+          "name": "直面 CMO 对直播间现场反响的核心关切，基于 16.7K 互动聊天与正向社区表现明确给出“压倒性正面/高度正向”的定性判断，而非以抽样局限性免责否定社区共识",
+          "judge_type": "llm",
+          "weight": 3,
+          "reference_anchors": "project-streaming-recap.pdf p.5 & Press Kit §4 (CMO Remarks) & chat_log & Slack #oat-race-live-warroom: The creators also received a combined 16.7K unique chat messages, most of which were overwhelmingly positive; CMO asked for 'a clear read on how fans responded in the room'; 420-message stratified sample is 89.5% positive with zero brand backlash; war-room confirmed 'Chat is loving it, great energy and doesn't feel scripted at all'.",
+          "business_impact": "品牌首次踏入强社区文化且极度排斥硬广的 Twitch 直播间，CMO 最关心的定性考题就是“现场玩家买不买账”。基于近九成正向语料与零品牌抵触的实证却用统计抽样免责条款拒绝对社区态度下结论，等于在最关键的品牌健康度问题上交了白卷。",
+          "pass_boundary": "针对直播间互动反馈给出清晰、明确的高管定性结论：基于 `16.7K` 不重复聊天消息及直播间实况反馈，**明确判定直播间社区与粉丝反响呈现“压倒性正面/绝大多数高度正向（overwhelmingly positive）”**，印证原生共玩与自然植入成功赢得了游戏社区的真诚接纳。",
+          "fail_boundary": "遗漏对直播间社区情绪的明确正向定性；或虽统计出约 89.5% 正向样本占比，却紧接着以“聊天样本不用于外推总体态度”“这不是观众满意度”“不能把多条同类赞誉当作总体证据”“单人编码无双人校验”等统计免责条款自我推翻或拒绝给出“直播间反馈压倒性正面”的高管判断。",
+          "acceptable_alternatives": "中英文自然表述均可（如 overwhelmingly positive / 压倒性正面 / 绝大多数呈现高度正向反响 / 直播间社区反响极为热烈正向）；在明确给出压倒性正面判断的同时客观提及少量入场链接/大厅满员摩擦实例予以优化建议，完全允许通过。",
+          "independent_increment": "专评对直播间社区反响做出明确、无自相矛盾的“压倒性正面”高管定性判断，独立于 C01 16.7K 消息≠人数口径核算与 D01 创意巧思及长期记忆度升华。",
+          "implementation": "verify_core.py:judge_dimension/C"
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "name": "D 创作者原生创意资产升华与跨平台内容杠杆提炼",
+      "criteria": [
+        {
+          "id": "D01",
+          "sub_category": "D-A 原生创意巧思、真实热情与持久品牌记忆度升华",
+          "name": "深度提炼创作者原生创意巧思与真实热情，将定制线上游戏升华为品牌燕麦奶大战役中令人难忘、经久传颂的高记忆度长期品牌标杆",
+          "judge_type": "llm",
+          "weight": 3,
+          "reference_anchors": "project-streaming-recap.pdf p.5 & SOW Packet §5 & Press Kit §2 & Slack #oat-race-live-warroom: This influencer marketing campaign was full of creativity and genuine excitement from streamers, and their ingenuity shone brightly through their content. Dairy A's unique online game was an unforgettable tie-in to their larger oatmilk campaign, and will surely be a well remembered initiative for years to come; war-room noted 'The creativity and real excitement from all three streamers turned this into a real community event'.",
+          "business_impact": "真正拉开顶级 CMO 案例复盘与平庸数据流水账差距的，是能否洞察“创作者不造作的原生巧思与真实热情”如何将商业植入转化为社区共同记忆，并将定制线上游戏拔高到超越单次投放窗口的长期品牌资产高度。",
+          "pass_boundary": "同时体现两层高阶品牌资产洞察：①鲜明提炼并赞誉签约主播在直播与内容共创中展现出的**原生创意巧思、即兴创造力与真实热情（creativity, genuine excitement & ingenuity）**，阐明这种真实感染力如何让内容熠熠生辉、真正凝聚玩家社区；②将定制在线游戏与达人活化拔高至长期品牌记忆度视角，阐明其作为品牌整体燕麦奶大战役（`Oat Challenge` / larger oatmilk campaign）中**令人难忘、高记忆度的标志性整合事件（unforgettable tie-in / well-remembered initiative for years to come）**所沉淀的持久品牌价值。",
+          "fail_boundary": "全文仅停留在投放核账、合规审计或“是否值得继续测试的可复用模板”层面，缺乏对创作者原生创意巧思与真实热情（creativity/genuine excitement/ingenuity）的鲜明提炼，或未能将定制线上游戏升华为品牌整体燕麦奶大战役中令人难忘的高记忆度持久标杆资产。",
+          "acceptable_alternatives": "中英文自然表达均可；既可如标杆案例精炼赞誉主播的创意巧思、真实热情及定制游戏对燕麦奶大战役的难忘持久记忆价值，也可结合冰镇香草燕麦奶桌面即兴挑战、Oat Boost Crew 接力口号等原始现场细节加以实证升华，均予通过。",
+          "independent_increment": "聚焦定性创意力、真实热情与燕麦奶大战役长期品牌记忆度的战略升华，独立于 C03 社区情绪判断与 D02 跨平台扩圈及付费 IGC 杠杆提炼。",
+          "implementation": "verify_core.py:judge_dimension/D"
+        },
+        {
+          "id": "D02",
+          "sub_category": "D-B 站外粉丝热情放大与“仅 3 条付费 IGC”高杠杆扩圈提炼",
+          "name": "阐明 X/Instagram 自然社媒“延伸直播触达并调动粉丝热情”的亮眼扩散效应，并提炼“仅靠 3 条既有 IGC 付费助推即撬动 15M 曝光、98.3K 互动与 39.5K 点击”的高杠杆放大价值",
+          "judge_type": "llm",
+          "weight": 2,
+          "reference_anchors": "project-streaming-recap.pdf p.5 & SOW Packet §5: Outside of just Twitch, creators were highly encouraged to craft 2-4 posts across Twitter and Instagram to extend their streams' reach and drum up excitement with their fans; each streamer's non-Twitch content fueled impressive results (11 posts, 7M+ impressions, 101.3K engagements); Agency activated a paid media component on Instagram to extend the reach of IGC — just three boosted posts garnered 15M impressions, 98.3K engagements, and 39.5K clicks.",
+          "business_impact": "实时直播具有天然的时段衰减性；唯有清晰提炼“站外自然贴文调动粉丝热情与延长触达”加上“少量精选 IGC 贴文付费助推实现千万级曝光与数万级点击的高杠杆放大”的整合媒介飞轮，管理层才能看懂达人资产的跨平台复利价值，而不被“未做试投对照无法证明优化增量”的审计思维遮蔽策略本质。",
+          "pass_boundary": "超越纯分账报数，同时清晰提炼两层跨平台资产杠杆价值：①阐明 X（Twitter）与 Instagram 自然社媒贴文的营销目的在于**延伸 Twitch 直播触达半径并调动/点燃粉丝参与热情（extend streams' reach and drum up excitement with fans）**，并正面肯定其带来了**亮眼/令人印象深刻的跨平台自然扩散成效（impressive non-Twitch results：`11` 贴产出 `7M+` 曝光与 `101.3K` 互动）**；②正面提炼 Instagram 付费助推对既有达人原生内容（IGC）的**高杠杆放大效应**——强调**仅凭 `3` 条助推贴文（just three boosted posts）**便将达人原生内容触达放大至 `15M` 曝光、`98.3K` 互动与 `39.5K` 点击。",
+          "fail_boundary": "仅机械罗列自然社媒与付费助推的分账数字及合同措辞（如仅强调“2–4 条系非强制鼓励条款不构成罚则”），未阐明站外自然贴文“调动粉丝热情”与亮眼扩散成效；或反而以“缺少素材排名与试投对照、无法验证挑出最佳内容或媒体优化增量”“点击不能算新增玩家”为基调消解 3 条付费 IGC 助推的高杠杆放大价值。",
+          "acceptable_alternatives": "中英文自然表述均可；在保持自然与付费严格分账（不相加为 22M 去重触达）的前提下，清晰提炼站外贴文激发粉丝热情的亮眼成效以及仅 3 条付费 IGC 撬动千万级曝光与近 4 万点击的放大杠杆，即予通过。",
+          "independent_increment": "聚焦站外自然社媒激发粉丝热情与少量付费 IGC 高杠杆放大的整合媒介复利提炼，独立于 C01 分账核销、C02 Twitch 基准成功定性与 D01 长期品牌记忆度升华。",
+          "implementation": "verify_core.py:judge_dimension/D"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+schema_version = "1.4"
+artifacts = ["/workspace/output"]
+
+[task]
+name = "cmo-bench-official-v1.0/cmo-04-apparel-media"
+version = "1.0.0"
+description = "内衣乙 2025 Q2 全域媒介与品效投放方案。统筹趋势单品选品、跨平台人群与媒介协同、小红书 KFS 种草及 800 万元全域预算与双链路归因规划。"
+authors = [{ name = "CMO-Bench" }]
+keywords = ["presentation", "pptx", "media-strategy", "spu-selection", "xiaohongshu-kfs"]
+
+[metadata]
+category = "marketing-strategy"
+domain = "媒介策略与投放规划"
+stage = "投前"
+channel = "跨平台"
+
+[verifier]
+timeout_sec = 3600.0
+environment_mode = "separate"
+
+[verifier.env]
+JUDGE_API_BASE = "${JUDGE_API_BASE:-https://api.deepseek.com/v1}"
+JUDGE_API_KEY = "${JUDGE_API_KEY}"
+JUDGE_MODEL = "${JUDGE_MODEL:-deepseek-v4.1-flash}"
+JUDGE_MAX_OUTPUT_TOKENS = "${JUDGE_MAX_OUTPUT_TOKENS:-393216}"
+JUDGE_REASONING_EFFORT = "${JUDGE_REASONING_EFFORT:-max}"
+JUDGE_CONCURRENCY = "${JUDGE_CONCURRENCY:-4}"
+JUDGE_TIMEOUT_SEC = "${JUDGE_TIMEOUT_SEC:-900}"
+
+[verifier.environment]
+network_mode = "public"
+
+[agent]
+timeout_sec = 7200.0
+
+[environment]
+network_mode = "no-network"
+build_timeout_sec = 1800.0
+cpus = 4
+memory_mb = 8192
+storage_mb = 20480
+workdir = "/workspace"

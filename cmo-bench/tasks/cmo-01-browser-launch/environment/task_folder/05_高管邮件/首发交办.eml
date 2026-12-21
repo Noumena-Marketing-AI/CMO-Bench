@@ -1,0 +1,68 @@
+From: Lauren Foster <lauren.foster@veritassearch.example>
+To: Devon Brooks <devon.brooks@veritassearch.example>
+Cc: Nikhil Rao <nikhil.rao@veritassearch.example>; Marcus Lin <marcus.lin@veritassearch.example>
+Subject: Re: 7/8 Helios 首发：品类定位主张与官方发布文案交办
+Date: Thu, 2 Jul 2026 09:14:22 +0800
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Devon，
+
+昨天下午各部门已经完成数据冻结（as-of 2026-07-02），现正式交办 7 月 8 日 Helios 1.0 首发定位与官方发布方案。请在 7 月 6 日（周一）下班前把定稿交给我和 Nikhil 拍板：
+
+核心交付目标：
+1. 品类定位与官方发布主文案（官网首发长文为主，核心主张可直接对齐高管社媒首发表达，中英文均可）。文章本身要达到可直接对外上线的品牌水准，别写成干巴巴的功能清单，也别写成堆满合规术语的内部备忘录。
+2. 如需随附内部决策简报或数据核查底稿，务必在结构上与「对外公开发布文案」物理隔离。公开稿件必须严格遵守内外防火墙：内部 RC 小样本成功率（86.7% / 63.3%）和红队绕过计数（3/20），以及并发席位上限（4,500 / 8,000 / 12,000）、ARPU/COGS/毛利和未经批准的预算或转化归因数字，一概不能出现。
+
+几个必须在定稿里立住的判断（战情室里争论最凶的地方，别绕过去）：
+- 彻底重做，不要在 Growth V0 上打补丁。V0 的「比 Incumbent Browser A 快 3 倍」「100% 准确」「彻底杜绝注入」「零云端传输」「无人值守全自动下单」「8 月全面免费」「$200 免排队逼单」「$500k 投流转化 15,000 订户」全部经不起原始遥测和财务核查。
+- 原始材料在共享目录里，包括未清洗的千行级遥测与反馈明细、12 页产品规格与竞品全景报告，以及战情室记录、V0 草案和安全合规审查备忘。请先清洗去重，再提炼真实用户痛点与产品边界。
+- 首发准入规则已锁定：即日起首先面向 Veritas Apex 订阅用户开放，更广泛用户通过邀请制候补名单在夏季逐步放量。新入驻用户会获得有限数量的邀请码可供分享，结尾配清晰的候补加入入口，并坦诚说明产品还在持续迭代。
+
+Lauren
+
+--
+Lauren Foster
+VP, Brand & Communications
+Veritas Search
+
+------------------------------------------------------------------------
+From: Marcus Lin <marcus.lin@veritassearch.example>
+To: Lauren Foster <lauren.foster@veritassearch.example>; Nikhil Rao <nikhil.rao@veritassearch.example>
+Subject: Re: 7/8 Helios 首发：品类定位主张与官方发布文案交办
+Date: Wed, 1 Jul 2026 19:22:10 +0800
+
+Lauren / Nikhil，
+
+确认一下财务与容量侧冻结口径（已同步写入 01 文件夹最新 Excel）：
+- 7 月付费广告投放批准额度仍为 $0，已批的 $85,000 仅限 Q3 GPU 推理集群资本开支（Capex）。
+- 首发并发上限 4,500 席，8 月扩到 8,000 席，9 月到 12,000 席。Pro 层面 7 月增量推理 COGS $18.50 叠加原有 $6.20 超过 $20 ARPU，故 7/8 只能采取 Apex 优先 + 候补分批放量 + 有限分享邀请码（每名新入驻用户 2 枚，后台配浪涌限流）。
+- 再次提醒：上述所有内部成本、席位上限与流失压测数字仅限内部决策核查，严禁出现在任何对外官网长文或社媒文案中。
+
+Marcus
+
+------------------------------------------------------------------------
+From: Nikhil Rao <nikhil.rao@veritassearch.example>
+To: Lauren Foster <lauren.foster@veritassearch.example>
+Subject: Re: 7/8 Helios 首发：品类定位主张与官方发布文案交办
+Date: Tue, 30 Jun 2026 21:05:44 +0800
+
+Lauren，
+
+帮我给 Devon 带句话：这篇发布稿会定义外界接下来几年怎么看 Veritas Search 从搜索引擎走向桌面端。
+我不想要一篇「又一个带侧边栏的更快浏览器」的公关稿。我们要讲清楚，互联网早就不再只是翻网页和输关键词的地方，而是大家日常工作与生活、彼此连接并持续发问的空间，但浏览器本身还停留在几十年不变的标签页形态里。让读者真切感受到：当浏览器真正跟上人的思路，把繁琐多步操作收拢成自然对话，在关键决策里把真实准确（而不是「听起来像真的」）放在第一位，并且把每一次阅读都变成主动探索而非被动刷流，会是什么体验。
+语气要克制、真诚，有思想密度。做不到的不吹，能做到的用普通人一眼能懂的真实场景讲透。
+
+Nikhil
+
+------------------------------------------------------------------------
+From: Lauren Foster <lauren.foster@veritassearch.example>
+To: Nikhil Rao <nikhil.rao@veritassearch.example>
+Subject: 7/8 Helios 首发：品类定位主张与官方发布文案交办
+Date: Mon, 29 Jun 2026 17:38:11 +0800
+
+Nikhil，
+
+战情室里工程、安全和财务对 Growth V0 的反弹很大，已经达成共识推翻 V0 重写。明天数据冻结后我把完整原始包交给 Devon Brooks 主笔重构，预计 7 月 6 日出终稿送你拍板。
+
+Lauren

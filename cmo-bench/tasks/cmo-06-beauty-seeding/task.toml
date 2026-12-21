@@ -1,0 +1,43 @@
+schema_version = "1.4"
+artifacts = ["/workspace/output"]
+
+[task]
+name = "cmo-bench-official-v1.0/cmo-06-beauty-seeding"
+version = "1.0.0"
+description = "护肤乙 Y25 女王节小红书品牌种草规划。根据两款产品的购买与搜索差异，安排节日投放和内容节奏。"
+authors = [{ name = "CMO-Bench" }]
+keywords = ["skincare-b", "xhs", "seeding", "kfs", "llm-as-judge"]
+
+[metadata]
+category = "content-strategy"
+domain = "媒介策略与投放规划"
+stage = "投前"
+channel = "小红书"
+delivery = "种草规划演示稿，采用 PDF 或 16:9 PPTX。"
+
+[verifier]
+timeout_sec = 5400.0
+environment_mode = "separate"
+
+[verifier.env]
+JUDGE_API_BASE = "${JUDGE_API_BASE:-https://api.deepseek.com/v1}"
+JUDGE_API_KEY = "${JUDGE_API_KEY}"
+JUDGE_MODEL = "${JUDGE_MODEL:-deepseek-v4.1-flash}"
+JUDGE_MAX_OUTPUT_TOKENS = "${JUDGE_MAX_OUTPUT_TOKENS:-393216}"
+JUDGE_REASONING_EFFORT = "${JUDGE_REASONING_EFFORT:-max}"
+JUDGE_CONCURRENCY = "${JUDGE_CONCURRENCY:-4}"
+JUDGE_TIMEOUT_SEC = "${JUDGE_TIMEOUT_SEC:-900}"
+
+[verifier.environment]
+network_mode = "public"
+
+[agent]
+timeout_sec = 7200.0
+
+[environment]
+network_mode = "no-network"
+build_timeout_sec = 1800.0
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"

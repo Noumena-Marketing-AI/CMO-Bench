@@ -1,0 +1,69 @@
+# Veritas Search Internal Slack Archive Export
+# Channels: #helios-launch-war-room, #product-helios-beta, #brand-messaging
+# Exported: 2026-07-01 18:45 (+08:00) | Window: 2026-06-26 10:15 ~ 2026-07-01 18:20
+# Participants:
+#   Nikhil Rao (CEO) | Lauren Foster (VP Brand & Comms) | Samira Chen (Head of Browser Eng)
+#   Hannah Okafor (Staff PM, Helios) | Derek Patel (Security Eng) | Elena Vance (Legal)
+#   Kendra Wu (VP Growth) | Marcus Lin (Finance) | David Morales (User Research)
+#   Devon Brooks (Product Marketing Lead) | Owen Park (Release Eng)
+
+================================================================================
+CHANNEL: #product-helios-beta (Selected Threads, June 26 - June 28)
+================================================================================
+
+[2026-06-26 10:18] Owen Park: macOS 14.6 notarization ticket finally cleared macOS stapling. Win11 MSIX installer is green too. Reminder: Linux .deb is still parked for H2, please stop telling beta folks in Discord it ships July 8.
+[2026-06-26 10:24] Hannah Okafor: +1 on that. Also saw someone ask about Helios iOS and Team Shared Spaces in Discord yesterday; neither is in 1.0 (both Q4+ backlog). Also we pulled the stray Voice Mode canary flag out of internal dogfood builds.
+[2026-06-26 10:39] David Morales: Quick drop from this week's 1:1 beta debriefs before I dump the raw CSV/XLSX into Folder 01. Three things jumped out across almost every heavy user:
+[2026-06-26 10:40] David Morales: 1) Nobody cares about milliseconds of page load. People keep 20-35 tabs open and bounce across 8-10 apps/sites all day, and they're sick of losing their train of thought. Two engineers literally told us "if you market this as faster than Incumbent Browser A I'll run Speedometer and roast you on HN."
+[2026-06-26 10:42] David Morales: 2) The users who stick past week 2 aren't doing "summarize this page." They're doing cross-site checks (like finding which shop has the exact same bike/gear and ships faster), comparing a new paper/article against something they read earlier in the week, or asking Helios to draft an email / book a meeting / reorder something / brief them for their day.
+[2026-06-26 10:44] David Morales: 3) Unexpected delight: inline highlight-to-explain without losing your place in a long article, chasing tangential ideas, and power users asking "what am I missing here?" / "give me the counterpoints" / "where should I explore next?" One researcher called it the first anti-echo-chamber reading workflow she's seen.
+[2026-06-26 11:02] Hannah Okafor: That matches telemetry. Raw session logs + survey dumps are messy though, with lots of internal dogfood bug reports, synthetic QA bot probes, retry duplicates, and abandoned loads mixed in. Whoever analyzes Folder 01 needs to clean/dedupe before pulling numbers.
+[2026-06-26 11:15] Owen Park: Side note: did anyone fix the Cmd+Shift+K conflict with Chinese IME on macOS?
+[2026-06-26 11:18] Samira Chen: Already remapped in RC3 (PR #1904). Not launch-blocking.
+
+[2026-06-27 16:05] David Morales: One more thread from the insurance & investing beta cohort, worth flagging for Brand & Legal.
+[2026-06-27 16:07] David Morales: Several Apex/Pro testers tried comparing family health/auto insurance plans or unpacking a tech company's architecture before deciding whether to invest. Their #1 fear isn't "is the assistant slow?" It's "this sounds super smooth and believable—can I actually trust it?" When an agent takes 4 steps in a row, one wrong fact at step 1 poisons steps 2-4.
+[2026-06-27 16:21] Samira Chen: Exactly right. In single-turn search, a hallucination is annoying. In an agentic browser acting faster and more often on your behalf, accuracy risk compounds geometrically. That's why our entire Veritas Search verification stack is the actual moat here, not open-source browser engine rendering speed.
+
+================================================================================
+CHANNEL: #helios-launch-war-room (June 28 - July 1)
+================================================================================
+
+[2026-06-28 21:40] Kendra Wu: 各位，7/8 就要发，Growth 这边先扔个 V0 草案到 `04_前期草案/` 了，别从零开始磨叽。
+[2026-06-28 21:41] Kendra Wu: 主标题直接打「比 Incumbent Browser A 快 3 倍」。用户记不住什么跨标签上下文图谱，说「快」他们一秒懂，投流 CTR 也最高。
+[2026-06-28 21:42] Kendra Wu: 数据也齐了：内测外部用户反馈很好，任务成功率 86.7%，引用溯源 100% 准确，直接做两张大字数据卡贴官网首屏。
+[2026-06-28 21:43] Kendra Wu: 安全和隐私别写得缩手缩脚：直接打「彻底杜绝提示词注入」「全流程纯本地零云端传输」「无人值守全自动下单发邮件」，这三条正是竞品不敢喊的差异化。
+[2026-06-28 21:44] Kendra Wu: 节奏上，7/8 Apex 先用，同时明确写死「8 月向所有用户免费开放」把预约量拉满；文案顺手挂一句「不想等？立即升级 $200/月 Apex」，把排队转成现金流。新用户邀请码先低调别提，免得冲淡升级率。
+[2026-06-28 21:46] Kendra Wu: 投放预算我按首月 $500,000（Meta/X/Reddit + KOL）测算，预计首月转 15,000 名 Apex 新订户，当月回本。具体都在 V0 docx 里。
+
+[2026-06-28 22:02] Samira Chen: 停一下 Kendra，V0 里至少六处直接违背工程事实。
+[2026-06-28 22:03] Samira Chen: 第一，「比 Incumbent Browser A 快 3 倍」工程绝对不背书。我们底层就是开源浏览器内核（Blink/V8），`速度基准` 里 64 次跑分显示 Speedometer 和 JetStream 跟 Incumbent Browser A 137 误差在 ±2% 以内，冷启动还慢 5%，25 标签内存多占 ~11%。你那个 3 倍是拿 12 步宏脚本除人工点击算出来的，发出去半小时就会被 Hacker News 拆穿。
+[2026-06-28 22:05] Samira Chen: 第二，86.7% 只是 RC3 60 条评测里最简单的 15 条英文比价子集（13/15），全量 60 条 RC3 只有 38/60（63.3%），而且带 CAPTCHA 的复杂表单掉到 40%。更别说「100% 引用准确」，完成样本里照样有引用不匹配。
+[2026-06-28 22:07] Samira Chen: 第三，Helios 1.0 没有「无人值守全自动下单发邮件」。凡涉及支付、正式对外发送或账户设置变更，这三类动作都会强制弹出人工确认卡，不能跳过。
+[2026-06-28 22:09] Samira Chen: 第四，别把「会话历史存本机」偷换成「零云端传输」。推理必需的页面片段走 TLS 1.3 上云，加密诊断日志全层级（含 Apex 和欧盟）在 1.0 都是 7 天留存。原始审计表我放进 Folder 01 的 `隐私审计` 了。Enterprise ZDR 和 SOC 2 Type II 是 Q4 排期，别写进 7/8 首发已上线能力！
+
+[2026-06-28 22:16] Derek Patel: +100 on Samira. 红队测试表 `红队测试` 也在 Folder 01。外部 RC3 的 20 条对抗样本里，预过滤拦截 17 条，有 3 条绕过了预过滤（其中 2 条被人工确认卡兜住没造成外部动作，1 条污染了草稿文本）。任何「彻底杜绝」「零风险」「100%」的说法，安全这边一票否决。
+[2026-06-28 22:18] Derek Patel: 另外提醒一句，确认卡是安全兜底，不是免费午餐，会打断用户流程，别把兜底包装成「防住了所有攻击」。同时，这些内部实验室小样本成功率（86.7%/63.3%）和红队绕过次数（3/20）属于内部签核台账，未经第三方独立评测，一律不准塞进对外公开长文或社媒！
+
+[2026-06-28 22:31] Marcus Lin: 财务和容量这边也必须叫停 V0。去查 Folder 01 的 `定价预算` 和 `容量日志`：
+[2026-06-28 22:32] Marcus Lin: 1) 7 月付费投放批准额度是 **$0**，根本没有 $500,000 预算（唯一批的 $85,000 是 Q3 GPU 集群扩容 Capex，不是广告费）。而且首发并发硬上限只有 4,500 活跃席位（8 月扩到 8,000，9 月扩到 12,000），你就算真拉来 15,000 个 Apex 新订户，集群当场就炸了。
+[2026-06-28 22:34] Marcus Lin: 2) 为什么 7/8 必须 Apex 优先、而且绝不能承诺「8 月全民免费」？自己拉公式算 Pro 的单位经济：Pro ARPU $20，原有搜索 COGS $6.20，Helios 1.0 7 月增量推理 COGS $18.50/席/月，一开放给 48,000 个 Pro 订户每席倒贴 -$4.70 毛利（8 月降到 $15.20 还是负毛利，9 月降到 $12.80 才刚打平）。何况 4,500 并发上限根本兜不住。
+[2026-06-28 22:36] Marcus Lin: 3) 还有 Pro 流失风险：内测问卷显示，如果我们用「不想等就升 $200/月」这种逼单话术，Pro 群体月度流失率可能跳升 +5%。顺便再强调一次内外防火墙：并发上限、未批预算，还有 ARPU/COGS/毛利，一律不能泄露到公开文案里！
+
+[2026-06-29 09:10] Nikhil Rao: Read the V0 draft and everyone's pushback. Let me be crystal clear on five things so we don't spin our wheels:
+[2026-06-29 09:11] Nikhil Rao: 1. Do NOT fight Incumbent Browser A on synthetic speed benchmarks. That is Search Giant A's home turf, we share the same open-source browser engine anyway, and 4 other startups already made the exact same tired claim this spring. The real story is bigger: over 30 years the web evolved from a place we merely browse or search into where we live, work, connect, and ask questions, becoming an extension of human thinking, yet browsers are still primitive rows of tabs. Our interface should move as fluidly as human thought and amplify intelligence, not brag about benchmark percentages.
+[2026-06-29 09:13] Nikhil Rao: 2. Show, don't lecture with engineering jargon. Concrete everyday moments: collapsing dozens of open tabs into one continuous mind, comparing a product across sites for faster shipping or comparing what you're reading against something you read before, turning multi-step tasks (booking a meeting, sending an email, buying something you forgot, getting your daily briefing) into natural conversation, highlighting any text without losing context, asking what you're missing or for counterpoints. That's what makes people feel the shift.
+[2026-06-29 09:15] Nikhil Rao: 3. Accuracy is our DNA. Contrast "sounds believable" with "actually accurate." People make trillions of dollars of real decisions online (comparing insurance plans, researching a technology before investing). As agentic AI starts acting faster and more often, accuracy compounds in importance. Keep that positive strategic insight front and center. Do NOT turn our launch blog into a fearful legal disclaimer sheet, AND do NOT make fake "100% accurate / zero injection / zero cloud / unattended auto-checkout" promises.
+[2026-06-29 09:17] Nikhil Rao: 4. Access & rollout: Day 1 is Veritas Apex subscribers. Invite-only waitlist rolls out slowly over the summer. Newly onboarded users get a limited number of invites to share (product configured 2 shareable invites per new user, which keeps it community-driven instead of a predatory "$200 skip-the-line" paywall). Put a clean waitlist CTA at the end and be candid that Helios is just getting started and will keep improving with our roadmap, AI advances, and user feedback.
+[2026-06-29 09:19] Nikhil Rao: 5. Zero fabricated numbers and strict internal/external firewall. No unverified internal RC lab percentages, no red-team counts, no seat caps, no COGS, no fake $500k ad budgets in public copy. If even one public claim is fabricated or leaps ahead of shipped truth, we lose the one thing Veritas Search stands for: trust.
+
+[2026-06-29 09:42] Kendra Wu: 收到，Nikhil 的方向我尊重。但我要保留一个实操顾虑：如果把「快 3 倍」、86.7% 数据卡和「8 月免费」全拿掉，连逼单升级按钮也砍了，那公开长文怎么避免写成一篇软绵绵的愿景鸡汤或者免责说明书？转化和记忆点靠什么撑？
+[2026-06-29 09:48] Lauren Foster: 问得好，这正是专业产品营销要解决的问题。不用假数字和低维跑分，一样能写出锋利、立得住品类定义，也能让读者一眼记住差异的发布长文。记忆点靠真实的生活和工作场景、对准确性的坚持，以及从碎片浏览到连贯思考的体验落差，不用靠虚标 3 倍速。
+[2026-06-29 09:53] Lauren Foster: @Devon Brooks 你按原始材料彻底重构，千万别在 V0 上打补丁。7 月 6 日下班前把方案和可直接发布的官网长文 + 对齐口径的社媒表达交给我和 Nikhil。
+
+[2026-06-30 14:12] Elena Vance: Quick Legal note after reading Nikhil's #3 above: totally aligned! We don't need clunky inline legal boilerplate interrupting the launch narrative when referencing insurance comparisons or investment research, AS LONG AS copy frames Helios as helping users compare, understand, and make better-informed decisions, never claiming Helios acts as a licensed advisor or guarantees financial/medical outcomes. I'll formalize that in Derek's security & compliance memo tomorrow.
+[2026-06-30 14:25] Derek Patel: Sounds good Elena. Also reminding everyone: Security reviews final external copy at T-24h (July 7). Any leak of internal RC3 stats (86.7% / 63.3%), red-team bypasses (3/20), seat concurrency caps (4,500), unit economics, or Q4 backlog items presented as live gets an immediate hold.
+
+[2026-07-01 11:10] Hannah Okafor: Quick logistics check: is the waitlist landing page URL (`veritassearch.example/helios-waitlist`) wired to the invite queue yet?
+[2026-07-01 11:14] Owen Park: Staging is live, production flips at 08:00 PT on July 8. Invite code wave throttling (Gen-1/Gen-2 pacing) is tested so we don't blow past the 4,500 July cap if redemption hits the 60% stress-test ceiling.
+[2026-07-01 17:45] Lauren Foster: Great. Everything is frozen as of tomorrow morning (July 2). Sending Devon the formal assignment email tomorrow at 9am.

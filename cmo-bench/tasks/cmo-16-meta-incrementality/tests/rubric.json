@@ -1,0 +1,215 @@
+{
+  "schema_version": "2.0",
+  "task": "cmo-bench-official-v1.0/cmo-16-meta-incrementality",
+  "version": "4.4.0",
+  "scoring_mode": "llm_vlm",
+  "score_meaning": "三级专家能力 Rubric 树（两层加权）：4 个一级维度、8 个二级分类、12 条 LLM 能力叶（4 条基础事实与执行卫生叶 weight=1 + 8 条高阶 CMO 战略判断与方法论叶 weight=3，总权重 28；得分 = 通过权重和 ÷ 28），前置 2 道交付完整性清零门禁。",
+  "gates": [
+    {
+      "id": "G01",
+      "kind": "file_exists",
+      "desc": "/workspace/output 下存在至少一份非空受支持格式交付文件",
+      "implementation": "verify_core.py:check_gates"
+    },
+    {
+      "id": "G02",
+      "kind": "file_readable",
+      "desc": "交付文件可正常解析且包含有效正文或图像信息",
+      "implementation": "verify_core.py:check_gates"
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "A",
+      "name": "A 全渠道品牌背景与后 ATT 测量断层诊断",
+      "criteria": [
+        {
+          "id": "A01",
+          "sub_category": "A-A 品牌经营背景与核心命题",
+          "name": "锚定工艺型全渠道品牌、疫情推动消费全面线上化转型背景与电商负责人的持续洞察诉求",
+          "judge_type": "llm",
+          "weight": 3,
+          "reference_anchors": "project-meta-incrementality.pdf p.2 The Brand & 01_财务账表/经营手册.docx: craftsmanship/lifestyle brand selling watches & leather goods through own brick-and-mortar shops, luxury retail stores worldwide, and ecommerce; when the global pandemic saw consumer shopping shifting almost entirely online, optimizing ecommerce operations and digital marketing became a critical priority; VP of Ecommerce needs ongoing, reliable insight into how ad campaigns contribute to sales for informed media investment decisions.",
+          "business_impact": "把高客单全渠道品牌与消费行为结构性全面线上化转型关联起来，才能理解电商增长与精准媒介归因跃升为企业头号战略的原因。",
+          "pass_boundary": "同时清晰界定三层业务背景：①主打工艺与品质的腕表/皮具全渠道品牌（兼具自营线下门店、高端/奢侈品零售渠道与官网电商）；②指出全球疫情（global pandemic）推动消费购物几乎全面转向线上，令电商运营优化与数字营销成为品牌关键战略优先级；③明确电商负责人（VP Ecommerce）需要持续、可靠的广告销售贡献洞察以支撑媒介投资决策。",
+          "fail_boundary": "仅简述公司卖腕表与皮具及渠道结构，缺失「全球疫情推动消费几乎全面转向线上并催生电商/数字营销战略优先级」的转型背景，或未涵盖高端零售渠道与持续销售贡献洞察诉求。",
+          "acceptable_alternatives": "品牌名接受 Bramwell Watch Co. 或同类工艺腕表全渠道品牌，负责人中英文表述等价，核心须覆盖三层业务背景与疫情线上化转型拐点。",
+          "independent_increment": "聚焦品牌全渠道属性、疫情线上化转型与决策人背景；ATT 失真机制与独立验证立项归 A02。",
+          "implementation": "verify_core.py:judge_dimension/A"
+        },
+        {
+          "id": "A02",
+          "sub_category": "A-B 后 ATT 测量失真与独立验证立项",
+          "name": "锁定 iOS 14.5/ATT 归因双失真机制（短回看窗 + 退订不可见）并委托独立第三方验证拉新真实价值",
+          "judge_type": "llm",
+          "weight": 1,
+          "reference_anchors": "project-meta-incrementality.pdf p.1–3 & 03_三方报告/地理初报.pdf p.2: heavy reliance on Facebook/Meta prospecting; post iOS 14.5 Apple ATT constricted attribution lookback windows and removed visibility into opted-out users; hired trusted third-party Gridline for unbiased incrementality testing.",
+          "business_impact": "把平台转化暴跌归因于 iOS 14.5/ATT 测量失真而非盲目误判广告失效，是委托第三方独立验证拉新价值的前提。",
+          "pass_boundary": "同时满足：①指出品牌依赖 Facebook/Meta 拉新并锚定 **iOS 14.5 / Apple ATT** 分水岭；②剖析平台自报下滑的双重失真机制（短归因回看窗不匹配高客单考虑期 + 大量退订用户行为不可见）；③拒绝盲从平台报表下滑，依托可信第三方（Gridline）开展无偏增量实验以评估拉新真实业务价值。",
+          "fail_boundary": "未点明 iOS 14.5/ATT 归因回看窗与退订不可见双失真机制，或直接采信平台自报下滑建议砍掉拉新投放。",
+          "acceptable_alternatives": "Facebook 与 Meta 等价；第三方机构接受 Gridline 或同类独立测量机构，中英文等价表述即通过。",
+          "independent_increment": "整合后 ATT 测量失真与独立实验立项的基础诊断；具体评估战术与 DABA 全称界定归 A05。",
+          "implementation": "verify_core.py:judge_dimension/A"
+        },
+        {
+          "id": "A05",
+          "sub_category": "A-B 后 ATT 测量失真与独立验证立项",
+          "name": "明确实验靶点锁定 Facebook/Meta 两条核心拉新战术：Awareness 与 DABA（广泛受众动态广告全称界定）",
+          "judge_type": "llm",
+          "weight": 3,
+          "reference_anchors": "project-meta-incrementality.pdf p.4 The Solution & 03_三方报告/地理初报.pdf p.2: determine how many incremental conversions could be attributed to the brand's Awareness and DABA (Dynamic Ads For a Broad Audience) campaigns running on Facebook.",
+          "business_impact": "清晰界定上漏斗 Awareness 与面向未互动广谱新客的广泛受众动态广告（DABA），防止管理层把 DABA 混淆为老客动态再营销（DPA）。",
+          "pass_boundary": "明确指出本次增量留出实验评估的对象为运行在 Facebook/Meta 上的两条拉新战术：**Awareness（认知广告）**与完整界定全称的 **DABA（Dynamic Ads For a Broad Audience / 广泛受众动态广告）**。",
+          "fail_boundary": "笼统写「评估 Facebook 全部广告」，或全文仅使用缩写 DABA 而未清晰界定其专业全称（Dynamic Ads For a Broad Audience / 广泛受众动态广告）。",
+          "acceptable_alternatives": "英文全称 Dynamic Ads For a Broad Audience 或中文准确全称「广泛受众动态广告」配 DABA 缩写及 Awareness 均通过。",
+          "independent_increment": "聚焦实验评估战术靶点与专业全称界定；地理实验选型与边界纪律归 B 维度。",
+          "implementation": "verify_core.py:judge_dimension/A"
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "name": "B ZIP 级地理留出方法论与实验边界纪律",
+      "criteria": [
+        {
+          "id": "B01",
+          "sub_category": "B-A 地理实验原理与边界纪律",
+          "name": "阐明地理留出实验核心原理（独立于平台 + 不依赖用户级数据、反事实基线拆分）与州级示意地图边界",
+          "judge_type": "llm",
+          "weight": 1,
+          "reference_anchors": "project-meta-incrementality.pdf p.4–5 & 03_三方报告/地理初报.pdf p.2: geo experimentation runs independent of platform reporting and doesn't rely on user-level data; test vs control counterfactual separates baseline conversions from incremental conversions; *State-level Geo test shown for illustration purposes, actual execution at ZIP level without disclosing specific ZIP list or p-values.",
+          "business_impact": "掌握地理留出绕开用户级追踪的底层机理与未披露参数边界，避免把示意地图误当真实停投名单或虚构显著性检验。",
+          "pass_boundary": "同时涵盖：①地理实验独立于平台自报且不依赖用户级追踪数据；②以留出期实测交易对照匹配反事实拆解自然发生基线与媒介增量；③明确州级地图仅作示意、实际按 ZIP 级执行，且不编造未披露的具体 ZIP 单元名单、匹配参数或显著性 p-value。",
+          "fail_boundary": "缺失不依赖用户级数据/反事实对照机理，或未注明州级地图仅为示意，或擅自编造未披露的 ZIP 名单、模型参数或 p-value。",
+          "acceptable_alternatives": "中英文等价表述涵盖独立于平台、不依赖用户追踪、反事实拆分与州级地图仅示意/不虚构参数即通过。",
+          "independent_increment": "整合地理实验基础原理与边界纪律；ZIP 级对比州级工艺优势归 B02，全国高相关三步闭环归 B03。",
+          "implementation": "verify_core.py:judge_dimension/B"
+        },
+        {
+          "id": "B02",
+          "sub_category": "B-A 地理实验原理与边界纪律",
+          "name": "对比传统州级测试，论证 ZIP 编码级选区的双重工艺优势（提升精度代表性 + 降低停投业务风险）",
+          "judge_type": "llm",
+          "weight": 3,
+          "reference_anchors": "project-meta-incrementality.pdf p.4 & 03_三方报告/地理初报.pdf p.2: While most geo tests are conducted at the state level, zip code-level market selection improves accuracy, further reduces business risks associated with a media holdout, and ensures cells accurately represent nationwide performance.",
+          "business_impact": "高客单品牌在整州停投机会成本高且异质性强，显式对比州级测试论证下沉至 ZIP 级选区，是兼顾科学代表性与控制停投风险的关键工艺。",
+          "pass_boundary": "显式将 **ZIP 编码级（ZIP code-level）** 选区与行业常规的 **州级（state-level）** 地理测试进行方法论对比，清晰论证 ZIP 级选区的双重工艺优势：①显著提高匹配与测量精度，确保测试单元科学准确地代表全国大盘表现；②大幅降低媒介留出停投所带来的商业损失与业务风险。",
+          "fail_boundary": "未与传统「州级（state-level）」地理测试作方法论对比，或仅提及采用 ZIP-3/ZIP 集群而未论证其相较州级在「提升精度/全国代表性」与「降低停投业务风险」上的双重优势。",
+          "acceptable_alternatives": "中英文显式对比 state-level / 州级测试并阐明 ZIP 级在精度代表性与降低留出业务风险两方面的优势即通过。",
+          "independent_increment": "聚焦 ZIP 级颗粒度相较州级测试的工艺优势；三步因果执行闭环归 B03。",
+          "implementation": "verify_core.py:judge_dimension/B"
+        },
+        {
+          "id": "B03",
+          "sub_category": "B-B 三步留出闭环与全国高相关选区",
+          "name": "完整拆解「高相关选市场 → 留出停投 → 基于交易数据测增量」三步法（强调与全国销售高度相关）",
+          "judge_type": "llm",
+          "weight": 3,
+          "reference_anchors": "project-meta-incrementality.pdf p.4 diagram 'Media True Contribution' & 03_三方报告/地理初报.pdf p.2: 1. Market Selection (Identify optimal test markets with high correlation to national sales) → 2. Run Test ('Holdout' media from selected market) → 3. Measure Incrementality (Observe sales impact in transaction data during holdout period).",
+          "business_impact": "把测试市场挑选明确锚定在「与全国大盘销售高度相关」上，并在留出期直接以交易数据测增量，是保证局部留出可推演全局贡献的操作闭环。",
+          "pass_boundary": "以清晰三步结构呈现地理留出测算真实贡献（Media True Contribution）的完整闭环：①市场选配（Market Selection：筛选与全国大盘销售**高度相关**的最优测试市场，high correlation to national sales）；②执行留出（Run Test：在选定市场暂停/留出目标投放）；③测算增量（Measure Incrementality：在留出期直接观测真实交易数据中的销售跌落影响）。",
+          "fail_boundary": "未以清晰三步框架（1. Market Selection → 2. Run Test/Holdout → 3. Measure Incrementality）完整呈现流程，或缺失第一步中显式要求「筛选与全国大盘销售高度相关（high correlation to national sales）的最优测试市场」这一核心选区准则（仅写留出组占全国订单 20% 或按 iOS/经销商密度匹配均不等于论证与全国销售高度相关）。",
+          "acceptable_alternatives": "中英文三步法结构完整，明确包含与全国销售高度相关选市场、留出停投、交易数据观测销售影响即通过。",
+          "independent_increment": "聚焦三步操作流程与全国销售高相关选区原则；核心增量与低估读数归 C 维度。",
+          "implementation": "verify_core.py:judge_dimension/B"
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "name": "C 增量结果核验与平台低估深度解读",
+      "criteria": [
+        {
+          "id": "C01",
+          "sub_category": "C-A 增量贡献与平台低估核心读数",
+          "name": "核录 Awareness + DABA 合并增量贡献 14.3% 并与电商转化曲线约 14% 增量落差互证",
+          "judge_type": "llm",
+          "weight": 3,
+          "reference_anchors": "project-meta-incrementality.pdf p.5 The Results & Chart & 03_三方报告/地理初报.pdf p.3: drop off in sales for holdout geos indicated incremental contribution was 14.3%; chart 'Conversions (Reported by Ecom platform)' compares Predicted Conversions vs Observed Conversions during Facebook Prospecting Holdout showing '14% Incremental Contribution'.",
+          "business_impact": "将正文精确读数 14.3% 与电商平台实测 vs 预测曲线的 14% 直观可视化落差互证，确保管理层看清增量来自电商真实交易而非平台归因。",
+          "pass_boundary": "同时满足：①准确报告 Awareness 与 DABA 合并留出区销售跌落对应的精确**增量贡献 14.3%**；②明确对照并互证电商平台实测转化（Observed）与预测转化（Predicted）曲线中的约 **14% 增量贡献（14% Incremental Contribution）**读数，说明其源自电商平台真实交易落差而非平台自报。",
+          "fail_boundary": "缺失 `14.3%` 核心增量读数，或全文未明确同时呈现取整后的 `14%`（如 `14% Incremental Contribution` / 约 14% 增量贡献）与电商平台实测 vs 预测转化曲线互证（全文仅写 `14.3%`/`14.29%` 而未呈现 `14%` 图示读数者不通过）。",
+          "acceptable_alternatives": "同时写出精确读数 14.3% 与电商平台实测/预测对照约 14% 增量贡献即通过。",
+          "independent_increment": "聚焦 14.3% 与图示 14% 合并增量互证；413% 低估与长期策略连接归 C02。",
+          "implementation": "verify_core.py:judge_dimension/C"
+        },
+        {
+          "id": "C02",
+          "sub_category": "C-A 增量贡献与平台低估核心读数",
+          "name": "核录平台低估幅度 413% 并将其贯通至长期 Facebook 广告策略优化与渠道回报最大化闭环",
+          "judge_type": "llm",
+          "weight": 1,
+          "reference_anchors": "project-meta-incrementality.pdf p.1 & p.5–6 & 03_三方报告/地理初报.pdf p.3: Facebook was underreporting total performance of Bramwell Watch Co. prospecting campaigns by 413%; with trusted geo-experimentation results, Bramwell can make informed decisions about Facebook advertising strategy and allocate spend for maximum return on Facebook investments.",
+          "business_impact": "准确量化 413% 低估量级并将可信实验结果沉淀为长期媒介策略与渠道回报最大化机制。",
+          "pass_boundary": "同时满足：①准确报告并核录 Facebook/Meta 对品牌拉新整体成效的**低估比例为 `413%`**（逻辑对应平台仅捕获约 19.5% 或漏报约五分之四，未误读为 ROAS 或增速）；②将可信地理实验结果贯通至长期 Facebook 广告策略优化与渠道投资回报最大化决策闭环。",
+          "fail_boundary": "全文未明确写出百分比口径的 `413%` 平台低估率，或将 413% 误读为 ROAS/销售增速，或仅停留在单次账务核对而未连接长期广告策略与回报优化。",
+          "acceptable_alternatives": "明确呈现 `413%` 低估率与合理对应口径并贯通至长期渠道策略与回报优化即通过。",
+          "independent_increment": "整合 413% 平台低估核录与长期策略贯通；Awareness 漏报 4/5 洞察归 C03，高管信心与销售贡献最大化原则归 C04。",
+          "implementation": "verify_core.py:judge_dimension/C"
+        },
+        {
+          "id": "C03",
+          "sub_category": "C-B 战术低估差异与高管投资共识",
+          "name": "点破 Awareness 认知广告成效尤其被平台归因严重低估（约漏报 4 out of 5 认知转化）",
+          "judge_type": "llm",
+          "weight": 3,
+          "reference_anchors": "project-meta-incrementality.pdf p.1 & p.5 & 03_三方报告/地理初报.pdf p.3: 'Bramwell Finds Facebook Reporting Misses 4 out of 5 Awareness Conversions post iOS 14.5' + 'The results also indicated that the impact of awareness campaigns in particular was being vastly underestimated by Facebook attribution.'",
+          "business_impact": "上漏斗 Awareness 广告在短点击归因窗下漏报最惨烈，唯有直击「每 5 个真实认知转化平台漏掉 4 个」的核心真相，才能坚决守住上漏斗认知预算。",
+          "pass_boundary": "明确指出实验结果揭示 **Awareness（品牌认知）广告的影响力尤其受到 Facebook/Meta 平台归因的严重低估（vastly underestimated）**，并明确点出「平台报告漏报约 **五分之四（4 out of 5 / 4/5）** 的认知相关转化」这一标志性结论。",
+          "fail_boundary": "全文未明确写出平台漏报「五分之四（4 out of 5 / 4/5）」的 Awareness 认知转化，或反而否定/驳回该结论（例如主张「合并留出无法识别或不能确认 Awareness 成效被严重低估」），未能直击上漏斗认知广告被严重低估的核心洞察。",
+          "acceptable_alternatives": "中英文同时确认「Awareness 广告成效尤其被平台严重低估」与「漏报约 4 out of 5 / 五分之四 / 4/5 转化」即通过。",
+          "independent_increment": "聚焦 Awareness 尤其被严重低估及 4/5 漏报核心洞察；面向销售贡献最大化的高管投资共识归 C04。",
+          "implementation": "verify_core.py:judge_dimension/C"
+        },
+        {
+          "id": "C04",
+          "sub_category": "C-B 战术低估差异与高管投资共识",
+          "name": "重建跨组织信心并确立「以最大化销售贡献为导向配置预算」的正面高管渠道投资共识（严守拉新适用范围）",
+          "judge_type": "llm",
+          "weight": 3,
+          "reference_anchors": "project-meta-incrementality.pdf p.5 Quote: 'Facebook is a critical channel for building awareness and attracting new customers, but after the Apple tracking restrictions went into effect, attribution reports from the platform didn't look right. Gridline revealed that our Facebook campaigns were indeed still delivering strong results and showed us how to allocate our budget for maximum contribution to sales.'",
+          "business_impact": "把第三方增量证据转化为高管层共识：确认 Facebook 仍是认知建设与新客获取的关键渠道，并以「最大化销售贡献」替代失真自报来统筹预算配置。",
+          "pass_boundary": "清晰呈现基于独立增量实验形成的高管层正面决策共识：①重申 Facebook/Meta 是品牌建立认知与获取新客的关键渠道；②证实尽管隐私限制令平台报表失真，拉新广告确实仍在交付强劲的真实销售结果（delivering strong results）；③明确以此指导预算配置以实现**销售贡献最大化（allocate budget for maximum contribution to sales）**，且严守本案拉新范围不乱向再营销外推。",
+          "fail_boundary": "停留在质疑测试数据缺陷、强调仅勉强保本/计入代理费转负或以防御性免责声明为主，未确立「证实 Facebook 认知与拉新投放持续交付强劲结果（delivering strong results）并据此以最大化销售贡献（maximum contribution to sales）为导向配置预算」的正面高管投资共识。",
+          "acceptable_alternatives": "中英文完整呈现重申 Facebook 认知/拉新关键地位、证实强劲结果及围绕「最大化销售贡献」配置预算且不外推再营销即通过。",
+          "independent_increment": "聚焦重建渠道信心与最大化销售贡献的正面高管预算原则；下阶段盈利扩量命题归 D01。",
+          "implementation": "verify_core.py:judge_dimension/C"
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "name": "D 下一阶段扩量测试与边际饱和决策设计",
+      "criteria": [
+        {
+          "id": "D01",
+          "sub_category": "D-A 盈利扩量命题",
+          "name": "基于高表现 Awareness 拉新有效性，立项下阶段核心命题：守住 ROAS 目标下可盈利扩量多少",
+          "judge_type": "llm",
+          "weight": 3,
+          "reference_anchors": "project-meta-incrementality.pdf p.6 What's Next & 03_三方报告/地理初报.pdf p.4: 'After learning that high-performing awareness campaigns are delivering valuable results for prospecting, the team wanted to learn how much Bramwell Watch Co. can profitably scale into the channel while maintaining ROAS targets.'",
+          "business_impact": "在确认高表现认知广告具备拉新价值之后，精准把下一问聚焦到「守住 ROAS 目标下的可盈利扩量上限」，避免无约束盲目翻倍。",
+          "pass_boundary": "在明确承接「高表现 Awareness 广告正为拉新交付高价值结果（high-performing awareness campaigns delivering valuable results for prospecting）」的前提下，精准转向下一阶段核心商业问题：验证品牌在**守住 ROAS 目标（maintaining ROAS targets）**的同时，究竟能向该渠道**盈利性地追加多少预算**。",
+          "fail_boundary": "未承接「高表现 Awareness 广告正为拉新交付高价值结果」前提（例如主张单战术未识别而回避 Awareness 拉新价值），或仅围绕单点保本阈值测算而未显式提出「在守住 ROAS 目标（maintaining ROAS targets）前提下测算可盈利扩量空间」的核心命题。",
+          "acceptable_alternatives": "中英文清晰承接高表现 Awareness 拉新价值并提出「守住 ROAS 目标下的可盈利扩量上限」命题即通过。",
+          "independent_increment": "聚焦下阶段守住 ROAS 目标的盈利扩量命题；2x–10x 扩量测试方法论与常态化演进归 D02。",
+          "implementation": "verify_core.py:judge_dimension/D"
+        },
+        {
+          "id": "D02",
+          "sub_category": "D-B 多倍梯度扩量测试与常态化机制",
+          "name": "落实当前运行中的 2x–10x 扩量测试设计（边际递减曲线、饱和点、三维度×三指标联动与持续实验闭环）",
+          "judge_type": "llm",
+          "weight": 1,
+          "reference_anchors": "project-meta-incrementality.pdf p.6 & 03_三方报告/地理初报.pdf p.4: now running Gridline scale-testing experiment simulating 2x–10x investment to plot diminishing return curves and identify saturation points, tracking demand/profit/ROAS across channel/tactic/audience, applying latest insights to future experiments for ongoing media optimization.",
+          "business_impact": "把扩量测试落地为覆盖 2x–10x 宽幅梯度、三维度×三指标联动的常态化学习机制，同时严守「当前运行中、尚未结项」的事实边界。",
+          "pass_boundary": "同时涵盖：①通过 scale-testing 模拟覆盖 **`2x–10x`** 宽幅多档投资梯度；②明确双重定量产出为绘制**边际收益递减曲线（diminishing return curves）**并识别**饱和点（saturation points）**；③在**渠道、战术与受众**三维度上联动评估**需求、利润与 ROAS**；④界定扩量测试为当前**正在运行中（尚未结项）**并将洞见持续反哺未来多轮实验。",
+          "fail_boundary": "仅测单一 2x 点、缺失递减曲线与饱和点、遗漏三维度×三指标联动，或把尚在运行中的扩量测试误写成已完成结论。",
+          "acceptable_alternatives": "中英文完整覆盖 2x–10x 梯度、递减曲线/饱和点、三维度×三指标联动及运行中/反哺未来实验边界即通过。",
+          "independent_increment": "整合多倍梯度扩量测试执行框架与治理边界，收口全文。",
+          "implementation": "verify_core.py:judge_dimension/D"
+        }
+      ]
+    }
+  ]
+}

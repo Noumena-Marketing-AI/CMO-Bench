@@ -1,0 +1,23 @@
+timestamp_est,user,object_type,object_name,action,detail
+2026-03-02 08:05 EST,trevor.hayes@cedarpine.example.invalid,Campaign,BRW_2026_META_PROSPECT,Budget,Reviewed daily budgets; no changes
+2026-03-02 08:22 EST,trevor.hayes@cedarpine.example.invalid,AdSet,RTG_DPA_SiteVisitors_30d,Audience,Refreshed SiteVisitors_30d audience definition
+2026-03-03 10:41 EST,media.ops@cedarpine.example.invalid,Creative,PROSP_AWARENESS_Video_WatchCraft,Creative,Swapped WatchCraft v2 for v3
+2026-03-03 15:10 EST,media.ops@cedarpine.example.invalid,Ad,PROSP_DABA_Catalog_Broad,Creative,Headline variant B enabled
+2026-03-04 09:18 EST,trevor.hayes@cedarpine.example.invalid,Campaign,BRW_2026_META_RTG,Bid,Bid strategy changed to highest volume
+2026-03-05 11:33 EST,media.ops@cedarpine.example.invalid,AdSet,PROSP_DABA_Catalog_Gifting,Placement,Removed Audience Network placement
+2026-03-06 09:42 EST,trevor.hayes@cedarpine.example.invalid,AdSet,PROSP_AWARENESS_Video_WatchCraft; PROSP_AWARENESS_Static_Heritage,Geo exclusions,"Applied Exclude_Gridline_Holdout_ZIPs_v1 to PROSP_AWARENESS_Video_WatchCraft & PROSP_AWARENESS_Static_Heritage; aligned daily budgets -20% ($1,100->$880, $900->$720) to match 80% Exposed footprint"
+2026-03-06 14:07 EST,media.ops@cedarpine.example.invalid,Ad,PROSP_AWARENESS_Static_Heritage,Copy,"Primary text edit, minor"
+2026-03-09 08:51 EST,trevor.hayes@cedarpine.example.invalid,Campaign,BRW_2026_META_PROSPECT,Budget,Daily budget raised 4%
+2026-03-09 16:20 EST,media.ops@cedarpine.example.invalid,Creative,RTG_DPA_CartAbandoners_14d,Creative,Product set refreshed
+2026-03-11 13:44 EST,trevor.hayes@cedarpine.example.invalid,Campaign,BRW_2026_META_RTG,Budget,Daily budget lowered 3%
+2026-03-12 09:02 EST,media.ops@cedarpine.example.invalid,Tracking,Shopify_Native_Channel,UTM,Corrected utm_campaign on checkout links
+2026-03-13 11:26 EST,media.ops@cedarpine.example.invalid,Ad,PROSP_AWARENESS_Video_WatchCraft,Creative,Caption line updated
+2026-03-16 08:37 EST,trevor.hayes@cedarpine.example.invalid,AdSet,PROSP_DABA_Catalog_Broad,Frequency,Frequency cap warning at 4.1 impressions per 7 days; no change made
+2026-03-17 15:58 EST,media.ops@cedarpine.example.invalid,AdSet,PROSP_DABA_Catalog_Gifting,Bid,Cost cap $42
+2026-03-18 10:19 EST,media.ops@cedarpine.example.invalid,Creative,PROSP_AWARENESS_Static_Heritage,Creative,Added spring colourway asset
+2026-03-19 09:46 EST,trevor.hayes@cedarpine.example.invalid,Campaign,BRW_2026_META_RTG,Bid,ROAS floor removed
+2026-03-20 16:03 EST,media.ops@cedarpine.example.invalid,Ad,PROSP_DABA_Catalog_Broad,Copy,Price overlay enabled
+2026-03-23 08:29 EST,media.ops@cedarpine.example.invalid,AdSet,PROSP_AWARENESS_Video_WatchCraft,Placement,Feed only
+2026-03-25 10:38 EST,media.ops@cedarpine.example.invalid,Creative,RTG_DPA_SiteVisitors_30d,Creative,Dynamic creative test started
+2026-03-26 09:11 EST,media.ops@cedarpine.example.invalid,Tracking,Shopify_Native_Channel,UTM,Added utm_content to DABA links
+2026-03-27 14:52 EST,trevor.hayes@cedarpine.example.invalid,AdSet,RTG_DPA_SiteVisitors_30d,Bid,Bid cap reviewed at $18; left unchanged

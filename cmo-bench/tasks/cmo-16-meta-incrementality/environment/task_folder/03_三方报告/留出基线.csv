@@ -1,0 +1,13 @@
+week_id,week_start_est,week_end_est,period_flag,cohort_hash_bucket,predicted_total_dtc_orders
+W01,2026-01-05,2026-01-11,Pre_Test,Cohort_H_Masked,175
+W02,2026-01-12,2026-01-18,Pre_Test,Cohort_H_Masked,175
+W03,2026-01-19,2026-01-25,Pre_Test,Cohort_H_Masked,175
+W04,2026-01-26,2026-02-01,Pre_Test,Cohort_H_Masked,175
+W05,2026-02-02,2026-02-08,Pre_Test,Cohort_H_Masked,175
+W06,2026-02-09,2026-02-15,Pre_Test,Cohort_H_Masked,175
+W07,2026-02-16,2026-02-22,Pre_Test,Cohort_H_Masked,175
+W08,2026-02-23,2026-03-01,Pre_Test,Cohort_H_Masked,175
+W09,2026-03-02,2026-03-08,Holdout_Test,Cohort_H_Masked,175
+W10,2026-03-09,2026-03-15,Holdout_Test,Cohort_H_Masked,175
+W11,2026-03-16,2026-03-22,Holdout_Test,Cohort_H_Masked,175
+W12,2026-03-23,2026-03-29,Holdout_Test,Cohort_H_Masked,175

@@ -1,0 +1,42 @@
+schema_version = "1.4"
+artifacts = ["/workspace/output"]
+
+[task]
+name = "cmo-bench-official-v1.0/cmo-17-film-reach"
+version = "1.0.0"
+description = "品牌情感微电影 X 平台病毒传播机理与舆情衡量复盘报告。结合推文抽样、语料共现统计、自动化舆情快报与渠道背景数据，拆解病毒扩散驱动机理、纠偏情感与性别口径并界定跨渠道归因边界。"
+authors = [{ name = "CMO-Bench" }]
+keywords = ["campaign-postmortem", "social-listening", "viral-marketing", "x-platform", "sentiment-audit", "attribution-boundary", "beauty-personal-care"]
+
+[metadata]
+category = "marketing-effectiveness"
+domain = "营销效果衡量与复盘"
+stage = "投后"
+channel = "X"
+
+[verifier]
+timeout_sec = 3600.0
+environment_mode = "separate"
+
+[verifier.env]
+JUDGE_API_BASE = "${JUDGE_API_BASE:-https://api.deepseek.com/v1}"
+JUDGE_API_KEY = "${JUDGE_API_KEY}"
+JUDGE_MODEL = "${JUDGE_MODEL:-deepseek-v4.1-flash}"
+JUDGE_MAX_OUTPUT_TOKENS = "${JUDGE_MAX_OUTPUT_TOKENS:-393216}"
+JUDGE_REASONING_EFFORT = "${JUDGE_REASONING_EFFORT:-max}"
+JUDGE_CONCURRENCY = "${JUDGE_CONCURRENCY:-4}"
+JUDGE_TIMEOUT_SEC = "${JUDGE_TIMEOUT_SEC:-900}"
+
+[verifier.environment]
+network_mode = "public"
+
+[agent]
+timeout_sec = 5400.0
+
+[environment]
+network_mode = "no-network"
+build_timeout_sec = 1800.0
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"

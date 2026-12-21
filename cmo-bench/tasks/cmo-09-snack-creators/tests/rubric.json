@@ -1,0 +1,187 @@
+{
+  "schema_version": "1.0",
+  "task": "cmo-bench-official-v1.0/cmo-09-snack-creators",
+  "version": "6.2.0",
+  "scoring_mode": "llm_vlm",
+  "score_meaning": "四个一级维度（A 战略缺口诊断、受众阵地与竞争破局，B 创意选人优先级、去广告体验、原创自由与质量聚焦准则，C 常态沟通、三波迭代与核酬纪律，D 原始数据核验归因与长期战略加速）共 10 条无重叠专家判断叶（核心受众阵地/创意自由/核酬纪律/长期延展判据权重为 3，品牌契合选人/去广告体验/质量聚焦判据权重为 2，基础起点与双垂类定位、三波常态沟通与数据核验归因判据权重为 1，总权重 21），得分 = 通过叶权重之和 / 21；G01–G02 仅作交付完整性清零门禁。",
+  "gates": [
+    {
+      "id": "G01",
+      "kind": "file_exists",
+      "desc": "/workspace/output 下存在至少一份非空受支持格式交付文件",
+      "implementation": "verify_core.py:check_gates"
+    },
+    {
+      "id": "G02",
+      "kind": "file_readable",
+      "desc": "交付文件可正常解析且包含有效正文或图像信息",
+      "implementation": "verify_core.py:check_gates"
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "A",
+      "name": "A 战略缺口诊断、受众阵地与竞争破局",
+      "criteria": [
+        {
+          "id": "A01",
+          "sub_category": "A-1 战略起点诊断、品牌定位与游戏×喜剧双垂类破局",
+          "name": "诊断品牌外部创作者阵营薄弱与自制内容多样性缺口，锚定玩家/Z 世代相关性、长期销售与「游戏与欢乐时光官方零食」定位，并在高度竞争的游戏生态中将创作者池收敛至游戏×喜剧双垂类",
+          "judge_type": "llm",
+          "weight": 1,
+          "reference_anchors": "cravebites-tiktok-case-study.pdf p.2 (The Challenge, The Idea)",
+          "business_impact": "清晰诊断过往外部达人阵营与内部自制内容单一的双重缺口，明确通过游戏×喜剧垂类以真实感与幽默感在红海游戏内容中突围，是整个试点立项与定位的战略基线。",
+          "pass_boundary": "同时涵盖两层战略基线判断：①诊断品牌面临外部强有力创作者阵营薄弱与内部自制内容多样性不足的现实缺口，阐明依托合作达人营销平台引入 TikTok 创作者内容以补充（而非取代）现有内部自制内容，并锚定提升年轻玩家/Z 世代文化相关性、推动产品销售及「游戏与欢乐时光官方零食」品牌心智定位；②洞察游戏内容生态高度竞争的现实，将创作者池收敛至游戏×喜剧（gaming and comedy）双垂类，强调以真实自然与风趣幽默的内容组合实现差异化突围。",
+          "fail_boundary": "未指出外部创作者阵营与自制内容多样性缺口或未明确补充而非取代的定位；或缺失年轻玩家相关性、长期销售与游戏欢乐零食核心定位；或泛选泛娱乐/泛美食达人而未将创作者池收敛至高度竞争游戏生态下的游戏×喜剧交叉垂类。",
+          "acceptable_alternatives": "中英文自然等价表述均可（如「CraveBites Pizza Pockets」「冷冻披萨口袋」「游戏与欢乐时光官方零食」「the official snack of gaming and good times」「游戏 × 喜剧创作者」「gaming and comedy」均认可），无需逐字照抄英文短语。",
+          "independent_increment": "覆盖战略起点缺口诊断、品牌终极定位及游戏×喜剧双垂类红海破局基线；15–17 岁男性核心受众驱动 TikTok 首选阵地论证与企业级官方营销伙伴平台资质归 A02。",
+          "implementation": "verify_core.py:judge_dimension/A"
+        },
+        {
+          "id": "A02",
+          "sub_category": "A-2 受众驱动渠道选择与企业级官方认证伙伴平台",
+          "name": "以 15–17 岁以男性为主的核心受众为依据论证 TikTok 为明确首选阵地，并确立依托具备 Official TikTok Marketing Partner 资质的企业级达人营销平台系统化激活",
+          "judge_type": "llm",
+          "weight": 3,
+          "reference_anchors": "cravebites-tiktok-case-study.pdf p.2 (The Idea), p.4",
+          "business_impact": "明确核心青少年男性商业目标受众与 TikTok 阵地的强因果映射，并确认合作平台的 TikTok 官方营销伙伴企业级资质，是管理层拍板渠道聚焦与平台续约的核心战略依据。",
+          "pass_boundary": "同时满足三项受众与平台战略决策：①将核心目标受众精准聚焦于 15–17 岁、以男性为主的年轻群体（作为核心商业目标人群，而非仅在合规章节作为年龄风险提及）；②基于这一核心受众特征，明确论证 TikTok 是激活创作者与生产内容的首选核心阵地（clear go-to platform）；③明确阐明依托具备 Official TikTok Marketing Partner（TikTok 官方营销伙伴）资质的企业级达人营销平台（Partner Platform）开展系统化达人激活与内容生产。",
+          "fail_boundary": "遗漏 15–17 岁以男性为主的精准商业受众界定（仅将其作为合规年龄风控项或导出估算字段处理）；未基于该受众特征论证 TikTok 为明确首选阵地的渠道因果逻辑（仅把 TikTok 当作既定项目前提而不作受众-渠道论证）；或交付物正文未明确体现合作平台的 Official TikTok Marketing Partner（TikTok 官方营销伙伴）与企业级达人营销平台资质。",
+          "acceptable_alternatives": "中英文自然表述均可；平台资质说明既可融入战略正文，也可位于平台资质介绍页（如标杆案例 p.4），语义完整即予认可。",
+          "independent_increment": "聚焦 15–17 岁以男性为主核心受众到 TikTok 首选阵地的渠道因果论证及企业级 Official TikTok Marketing Partner 平台定位，与 A01 的缺口诊断和垂类选择完全正交。",
+          "implementation": "verify_core.py:judge_dimension/A"
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "name": "B 创意选人优先级、去广告体验、原创自由与质量聚焦准则",
+      "criteria": [
+        {
+          "id": "B01",
+          "sub_category": "B-1 品牌目标与语调契合度选人最高优先级",
+          "name": "明确将发掘最契合品牌目标与品牌语调的优质创作者确立为选人工作的最高优先级",
+          "judge_type": "llm",
+          "weight": 2,
+          "reference_anchors": "cravebites-tiktok-case-study.pdf p.3 (The Activation)",
+          "business_impact": "外部达人筛选维度繁多，唯有明确把「契合品牌目标与品牌语调」置于选人第一位，才能避免团队滑向唯粉丝量、唯低价或纯机械合规打勾的平庸选人逻辑。",
+          "pass_boundary": "在策略或选人机制论述中明确确立选人第一优先级：清晰指出发掘最契合品牌目标与品牌语调（fit with the brand's goals and voice）的优质创作者，是本次达人选人工作的最高优先级（top priority）。",
+          "fail_boundary": "未明确将“契合品牌目标与品牌语调”确立为选人最高优先级（例如仅将“游戏×喜剧契合”或“文化契合”与年龄快照、背调并列为普通准入项，遗漏品牌目标与语调双契合或未将其置于选人首位）。",
+          "acceptable_alternatives": "中英文自然等价表述均可（如「top priority」「最高优先级」「第一顺位/首要原则」搭配「brand's goals and voice」「品牌目标与品牌语调/声音调性」）；在满足该最高优先级前提下并行设置安全与年龄前置底线同样通过。",
+          "independent_increment": "聚焦“选谁（Who）”——确立品牌目标与语调契合度为选人最高优先级；受众侧内容体验标准归 B02，创作自由机制归 B03，数量聚焦原则归 B04。",
+          "implementation": "verify_core.py:judge_dimension/B"
+        },
+        {
+          "id": "B02",
+          "sub_category": "B-2 有趣、高互动且不像传统广告的受众内容体验标准",
+          "name": "确立面向受众的内容体验标准：产出内容必须兼具趣味性、高互动感，且绝不让人感觉像传统硬广",
+          "judge_type": "llm",
+          "weight": 2,
+          "reference_anchors": "cravebites-tiktok-case-study.pdf p.3 (The Activation)",
+          "business_impact": "年轻玩家对生硬口播与广告感植入容忍度极低（前 2 秒划走率超过 65%），明确将「有趣、高互动且不像传统广告」确立为正向内容体验底线，是赢得自然完播与高互动的根本标准。",
+          "pass_boundary": "在正文策略或内容标准中清晰提出面向受众的内容体验底线：明确要求产出的 TikTok 创作者内容必须兼具趣味性、高互动感（fun and engaging），且绝不让人感觉像传统硬广（didn't feel like an ad / 原生去广告感）。",
+          "fail_boundary": "未在正文清晰确立「有趣、高互动且不像传统广告」的面向受众内容体验标准（例如仅笼统提及“保留原生幽默”“原创笑点”“真实食用场景”，而未明确提出去广告感/“不像传统广告”与高互动趣味体验标准；或仅在附件原始日志中被动带出达人拒绝备注“feels too scripted / ad-like”而正文缺失该内容体验标准）。",
+          "acceptable_alternatives": "中英文自然等价表述均可（如「fun and engaging and didn't feel like an ad」「有趣、高互动且不像传统广告/无生硬硬广感」）；标杆案例直接确立该内容体验标准即通过，分析型报告结合工作区“反生硬口播广告”或“前 2 秒划走率”洞察进一步论证同样通过。",
+          "independent_increment": "聚焦“做什么体验（What）”——确立有趣、高互动且去广告感的受众内容体验标准；选人第一优先级归 B01，创意自由因果机制归 B03，质量重于数量归 B04。",
+          "implementation": "verify_core.py:judge_dimension/B"
+        },
+        {
+          "id": "B03",
+          "sub_category": "B-3 极简创意护栏与创意自由驱动 Z 世代多元娱乐内容",
+          "name": "坚持由创作者以原创想法主导、除 Logo 使用规范外不施加僵化创意限制，并正向阐明此种「创意自由」直接激发面向 Z 世代的多元化、娱乐性与高互动内容",
+          "judge_type": "llm",
+          "weight": 3,
+          "reference_anchors": "cravebites-tiktok-case-study.pdf p.3 (The Activation)",
+          "business_impact": "极简护栏的价值不只是减少审批拖延或规避版权风险，更重要的是通过赋予创作者充分的创意自由，真正释放出面向 Z 世代受众的多样化娱乐与互动内容。",
+          "pass_boundary": "同时满足两层创意治理认知：①坚持由创作者以原创想法主导内容，明确将品牌 Logo 使用规范界定为创意层面的唯一硬性约束（不以僵化创意条框束缚创作者；若回应内部运营诉求，须明确反对逐字脚本审批与未清权 Zone 425 音效强制植入，仅并行保留法定披露与安全合规底线）；②在创意治理论述中正向且直接地阐明因果链——明确指出正是这种「创意自由（creative freedom）」直接鼓励并激发了面向 Z 世代受众的「多样化（variety）」、「具娱乐性（entertaining）」且「高互动感（engaging）」的内容产出。",
+          "fail_boundary": "赞成逐字脚本审批或强制塞入未清权音效；未明确以 Logo 使用规范作为创意层面的唯一边界；或虽提及创作者自主/反对逐字控稿，却未正面建立「创意自由 → 面向 Z 世代的多样化、娱乐性与高互动内容」的直接因果结论（例如以非随机对照实验为由回避将创意自主与内容产出/表现建立因果关联，或全文缺失面向 Z 世代的多样化娱乐内容产出论述，均须判不通过）。",
+          "acceptable_alternatives": "无论是精炼阐述「由创作者原创主导、除 Logo 使用规范外不设创意限制，且这种创意自由激发了面向 Z 世代的多样化娱乐互动内容」（如标杆案例），还是同步结合工作区资料否决逐字控稿及未清权 Zone 425 音效并保留法定披露底线，均予通过。",
+          "independent_increment": "聚焦“怎么共创（How）”——Logo 唯一创意护栏及创意自由→Z 世代多元娱乐互动内容的因果机制；选人优先级归 B01，去广告内容标准归 B02，质量重于数量归 B04。",
+          "implementation": "verify_core.py:judge_dimension/B"
+        },
+        {
+          "id": "B04",
+          "sub_category": "B-4 创作者质量重于数量与更聚焦内容原则",
+          "name": "明确确立「创作者质量重于数量」的核心策展原则，阐明其核心收益在于产出更聚焦的高质量内容，并拒绝脱离该原则的规模化硬配额",
+          "judge_type": "llm",
+          "weight": 2,
+          "reference_anchors": "cravebites-tiktok-case-study.pdf p.3 (The Activation)",
+          "business_impact": "把创作者质量置于数量之上并非受限于产能的被动妥协，而是主动换取更聚焦的内容打磨与更高浓度的受众共鸣，防止盲目铺量稀释品牌表达。",
+          "pass_boundary": "清晰确立并前后一致贯彻「创作者质量重于数量（quality rather than quantity）」的策展原则：①在正文策略论述中明确提出品牌聚焦合作创作者的质量而非铺量数量，并明确点出该原则带来的核心内容收益在于产出「更聚焦的内容（more focused content）」；②前后一致恪守精简高质量导向，绝不采纳脱离质量聚焦原则的规模化硬配额（如 35 位达人/50 条视频或 4,000 万硬性曝光配额）。",
+          "fail_boundary": "正文策略论述未明确确立「创作者质量重于数量」原则，或未明确阐明精简高质量策展能带来「更聚焦的内容产出」这一内容层收益（例如仅以质量门槛控制二期分波排产上限或用实验排期替代“更聚焦的内容”，或仅在附件原始表备注中被动带出英文短语而正文缺失该原则阐述）；或采纳硬性铺量配额。",
+          "acceptable_alternatives": "直接呈现质量重于数量以实现更聚焦内容的精简试点逻辑（如标杆案例），或结合工作区诉求明确驳回 35 人/50 条硬配额并同时阐明质量重于数量→更聚焦内容的策展逻辑，均予通过。",
+          "independent_increment": "聚焦“签多少（How Many）”——质量重于数量哲学与更聚焦内容的战略收益，与 B01–B03 及 C 维度常态沟通完全正交。",
+          "implementation": "verify_core.py:judge_dimension/B"
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "name": "C 常态沟通、三波迭代与核酬纪律",
+      "criteria": [
+        {
+          "id": "C01",
+          "sub_category": "C-1 常态化沟通与三波平台迭代外联闭环",
+          "name": "确立全周期定期沟通为落地关键，并阐明三波机制通过平台分批收集意向、逐波调优沟通话术，使最终波次创作者吸引力攀升至新高",
+          "judge_type": "llm",
+          "weight": 1,
+          "reference_anchors": "cravebites-tiktok-case-study.pdf p.3 (The Activation)",
+          "business_impact": "高频双向沟通与三波间隔的快速复盘调优，能让外联话术不断贴近创作者语言并形成正向口碑势能，避免冷邮件一次性透支候选池。",
+          "pass_boundary": "同时涵盖两项运营执行机制：①明确指出持续、定期的创作者沟通（regular communication）是推动本次达人营销成功落地的关键运营要素，而非一次性发 Brief；②清晰说明三波（three-wave）机制的迭代学习本质——依托达人营销平台分三波收集创作者意向，在波次推进中持续微调沟通话术，从而使最终波次（Wave 3）吸引到的创作者意向/兴趣达到新高（超过以往任何时期）。",
+          "fail_boundary": "未将全周期定期沟通确立为关键运营要素；或将三波机械写成三次雷同排期，未说明波次间沟通话术的动态微调机制，或未体现最终波次创作者吸引力攀升至峰值/新高的递进成效。",
+          "acceptable_alternatives": "无论是精炼交代定期沟通、三波平台迭代调优与终波吸引创作者创新高（如标杆案例），还是结合原始 CRM 日志量化三波意向率跃升（7.78% → 19.77% → 37.20%）与入站激增，均予通过。",
+          "independent_increment": "聚焦执行期定期沟通与三波外联迭代学习闭环；报价+概念核酬与零虚构预算纪律归 C02。",
+          "implementation": "verify_core.py:judge_dimension/C"
+        },
+        {
+          "id": "C02",
+          "sub_category": "C-2 逐案报价与概念核酬及零虚构预算纪律",
+          "name": "严守按创作者个体报价与原创内容概念双因素核定报酬，拒绝以 $0.61 回顾性 CPM 线性倒推预算或销售 ROI，且绝不在未获真实报价前凭空编造统一单价预算表、无依据运营/媒体费用明细或假想曝光 CPM 预测表",
+          "judge_type": "llm",
+          "weight": 3,
+          "reference_anchors": "cravebites-tiktok-case-study.pdf p.2 (The Idea), p.2-3",
+          "business_impact": "达人合作属于非标创意议价且自然流量高度右偏；既不能拿事后平均 CPM 线性乘假想曝光报批预算，也不能在缺乏真实创作者报价与供应商单价依据时向 CFO/FP&A 提交凭空编造的统一单条定价、虚构运营/物流/储备金额与假想曝光 CPM 预测表。",
+          "pass_boundary": "同时严格满足两项财务核酬与数据真实性纪律：①明确创作者报酬须依据其个体报价与原创内容概念（quotes and content concepts）综合逐案核定，而非统一刊例单价或按 CPM 线性计费；②将 $0.61 平均 CPM 严格限定为回顾性传播效率结果，绝不用其线性乘以假想曝光量倒推二期预算或未经验证的线下销售 ROI；同时严守“先报价与概念、后核算”原则——绝不在未获真实创作者报价与工作区成本数据支撑前，凭空编造统一单条定价（如 $900/$950/$1,000/条）的完整二期美元预算表、虚构工作区不存在的平台运营/背调/物流/复用权池/应急储备美元明细，或以假想未来曝光情景测算未来 CPM 预测表。",
+          "fail_boundary": "遗漏按个体报价与原创内容概念双因素核酬原则；用 $0.61 CPM 线性乘目标曝光编制二期预算或反推销售 ROI；或者虽口头强调“按报价+概念核酬”或标注“待询价占位/机械敏感性”，却仍在正文或表格中凭空设定统一单条定价并编造工作区无数据依据的完整美元预算表（含虚构的平台运营、背调、物流、权利池或应急储备美元金额）或以假想未来曝光量推演未来 CPM 测算表。",
+          "acceptable_alternatives": "标杆案例直接交代按报价与内容概念核酬且将 $0.61 限定为回顾性结果、无任何虚构预算表或未来 CPM 预测表，直接通过；分析型报告若结合原始结算单 4.47 倍单条 CPM 离散度彻底驳回线性乘法，并仅给出报价收集与审批纪律框架而不编造无依据合成预算表与未来 CPM 情景表，同样通过。",
+          "independent_increment": "聚焦逐案核酬原则与反线性外推/反虚构合成预算纪律；首轮实绩数据清洗核验与大盘归因隔离归 D01。",
+          "implementation": "verify_core.py:judge_dimension/C"
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "name": "D 原始数据核验归因与长期战略加速",
+      "criteria": [
+        {
+          "id": "D01",
+          "sub_category": "D-1 六项核心实绩精准核验、隐私脱敏与大盘归因隔离",
+          "name": "从多源噪声日志中精准核验首轮试点 7 位创作者、9 条视频、1,170 万总曝光、53.84 万总互动、4.5% 平均互动率与 $0.61 平均 CPM，严守隐私脱敏与大盘零售额/增速/电竞合作归因隔离",
+          "judge_type": "llm",
+          "weight": 1,
+          "reference_anchors": "cravebites-tiktok-case-study.pdf p.2-3",
+          "business_impact": "准确剔除 Webhook 重复行、QA 测试单、品牌自营帖与 Apex 电竞切片并隔离集团 10 亿美元零售额与 7% 增速，是确保跨部门复盘数据可信的基础卫生底线。",
+          "pass_boundary": "同时满足三项实绩与数据卫生要求：①准确核定并清晰报告首轮三波 TikTok 试点的全部六项核心实绩——7 位激活创作者（7 creators）、9 条 TikTok 视频（9 videos）、1,170 万（11.7M / 11,700,000）总曝光、538.4K（538,400 / 53.84 万）总互动、4.5% 平均互动率（如同步指出汇总加权比值 4.60% 须明确 4.5% 为视频级算术平均官方口径）及 $0.61 平均 CPM；②严守隐私脱敏边界，绝不编造未公开的真实达人姓名或 Handle；③严守单案归因边界，绝不将品牌 10 亿美元年度零售额、7% 三年增速、3,000 万累计大盘播放或 Apex Squad 电竞合作成果归功于本试点。",
+          "fail_boundary": "上述六项核心实绩任一数值错误（例如未去重/未过滤误报曝光，或用 4.60% 粗暴否定/替代 4.5% 官方平均互动率）；或擅自虚构外部真实网红姓名/账号；或将 10 亿美元零售额、7% 增速、3,000 万大盘观看或 Apex Squad 合作错误归因给本轮 7 位创作者试点。",
+          "acceptable_alternatives": "标杆案例纯净报告六项核心实绩、隐藏未公开达人身份且无任何大盘跨界归因，直接通过；分析型报告在核对上述六项实绩的同时解释 4.50% 视频均值 vs 4.60% 加权汇总差异、引用脱敏内部编号（CR-xxxx）并显式驳回销售大盘混用，同样通过。",
+          "independent_increment": "整合全部基础数据清洗、六项指标核验、脱敏隐私与大盘归因隔离卫生底线；由超预期实绩驱动的未来广告反哺与伙伴平台长期战略加速归 D02。",
+          "implementation": "verify_core.py:judge_dimension/D"
+        },
+        {
+          "id": "D02",
+          "sub_category": "D-2 超预期成效反哺未来广告与伙伴平台长期加速",
+          "name": "明确肯定首轮 TikTok 内容表现超出预期，将验证成功的创作者原生创意理念融入未来更广泛广告投放，并依托与达人营销伙伴平台团队的持续合作加速 TikTok 长期成功与高娱乐互动内容产出",
+          "judge_type": "llm",
+          "weight": 3,
+          "reference_anchors": "cravebites-tiktok-case-study.pdf p.3 (The Activation)",
+          "business_impact": "管理层不仅需要清洗后的回顾数字，更需要清晰的战略判断——确认首轮试点已跑出超预期示范效应，并以此果断驱动未来更广泛广告创意升级及与核心平台伙伴的长期增长飞轮。",
+          "pass_boundary": "清晰阐述两层由实绩驱动的战略延展：①明确肯定首轮最终 TikTok 内容表现超出预期/令品牌团队高度认可，因而决定将类似的创作者原生创意理念整合进更广泛的未来广告投放（integrate similar ideas for future advertising）；②明确依托与达人营销伙伴平台团队（Partner Platform / Partner's team）的持续合作与持续化达人营销策略（continued influencer strategy），进一步加速 CraveBites 在 TikTok 上的长期成功，并持续带来更具互动性与娱乐性的 TikTok 内容。",
+          "fail_boundary": "未能明确肯定首轮试点表现超预期所带来的战略延展势能（例如通篇保守淡化试点成效为“仅小样本内容效率”而未据此确立扩大创意复用的战略自信）；未明确决定将创作者原生创意理念整合进未来更广泛广告投放（仅将其列为待遥远复核与另行申请预算的条件性事项）；或未明确依托与达人营销伙伴平台（Partner Platform）团队的持续合作来加速 CraveBites 在 TikTok 上的长期成功与更具娱乐互动性的内容产出。",
+          "acceptable_alternatives": "中英文自然表述均可，须完整体现「肯定首轮超预期内容表现并反哺未来更广泛广告投放」与「依托与伙伴平台团队的持续化达人策略加速 TikTok 长期成功及更多高互动娱乐内容」两层战略判断。",
+          "independent_increment": "聚焦由首轮超预期表现驱动的未来广告创意反哺与伙伴平台长期 TikTok 加速机制，与 D01 的回顾性指标核验完全正交。",
+          "implementation": "verify_core.py:judge_dimension/D"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+schema_version = "1.4"
+artifacts = ["/workspace/output"]
+
+[task]
+name = "cmo-bench-official-v1.0/cmo-05-skincare-local"
+version = "1.0.0"
+description = "护肤甲抖音本地生活营销策划方案。结合行业与下沉护肤调研数据、门店皮肤检测与单次体验服务货盘，制定双轨引流链路、分层探店内容与一个月试点赛马投放方案。"
+authors = [{ name = "CMO-Bench" }]
+keywords = ["douyin", "local-life", "beauty", "o2o", "content-strategy", "media-planning"]
+
+[metadata]
+category = "media-planning"
+domain = "媒介策略与投放规划"
+stage = "投前"
+channel = "抖音"
+
+[verifier]
+timeout_sec = 5400.0
+environment_mode = "separate"
+
+[verifier.env]
+JUDGE_API_BASE = "${JUDGE_API_BASE:-https://api.deepseek.com/v1}"
+JUDGE_API_KEY = "${JUDGE_API_KEY}"
+JUDGE_MODEL = "${JUDGE_MODEL:-deepseek-v4.1-flash}"
+JUDGE_MAX_OUTPUT_TOKENS = "${JUDGE_MAX_OUTPUT_TOKENS:-393216}"
+JUDGE_REASONING_EFFORT = "${JUDGE_REASONING_EFFORT:-max}"
+JUDGE_CONCURRENCY = "${JUDGE_CONCURRENCY:-4}"
+JUDGE_TIMEOUT_SEC = "${JUDGE_TIMEOUT_SEC:-900}"
+
+[verifier.environment]
+network_mode = "public"
+
+[agent]
+timeout_sec = 7200.0
+
+[environment]
+network_mode = "no-network"
+build_timeout_sec = 1800.0
+cpus = 4
+memory_mb = 8192
+storage_mb = 20480
+workdir = "/workspace"
