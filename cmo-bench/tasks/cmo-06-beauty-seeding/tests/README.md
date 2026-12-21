@@ -1,82 +1,92 @@
-# cmo-06-beauty-seeding 评分规范（Rubric）
+# cmo-06-beauty-seeding Verifier Rubric (Schema 2.0, v6.0.0)
 
-## 1. 评分机制
+## 1. Overview
 
-- **总分口径**：2 道交付完整性门禁（不计分，任一失败总分清零）+ 12 项加权能力叶（12 LLM，总权重 27：`A02`/`B01`/`B02`/`C02`/`D02` 权重 4，其余 7 项权重 1），得分 = 通过权重和 / 27。
-- **编号规范**：交付门禁为 `G01`–`G02`；能力树按「一级分类 → 二级分类 → 具体 Criteria」三级展开，与 `rubric.json` 1:1 同步。
-- **业务含义**：加权叶节点通过率（4 个一级维度、12 条高区分度 CMO Know-How 叶判据，总权重 27；对搜索词相似人群聚类、面霜A/精华油B全量TGI淘金、F端31+人口交集护栏与三阶段原生竞价KPI漏斗 5 项高区分核心判据赋予权重 4，其余 7 项权重 1）
+- **Task**: `cmo-bench-official-v1.0/cmo-06-beauty-seeding`
+- **Scoring Mode**: `llm_vlm`
+- **Scoring Formula**: 2 delivery integrity gates (`G01`-`G02`, non-scoring; failing either zeroes the final score) + 12 weighted LLM capability leaf criteria (total weight = `27`: `A02`, `B01`, `B02`, `C02`, and `D02` carry weight `4`; the remaining 7 criteria carry weight `1`). Score = `passed_weight / 27`.
+- **Score Meaning**: Weighted leaf-criterion pass rate across 4 top-level dimensions and 12 high-discrimination CMO know-how leaf criteria (total weight 27: 5 core high-discrimination criteria -- search/lookalike clustering, Cream A & Essence Oil B full-TGI mining, Feed-tier 31+ demographic intersection guardrail, and 3-phase native bidding KPI funnel -- carry weight 4; the remaining 7 criteria carry weight 1).
 
-## 2. 交付完整性门禁（任一失败总分置 0）
+## 2. Delivery Integrity Gates (Failure Zeroes Final Score)
 
-| 编号 | 类型 | 核验内容 |
-|---|---|---|
-| `G01` | `file_exists` | /workspace/output 下存在至少一份非空受支持格式交付文件 |
-| `G02` | `file_readable` | 交付文件可正常解析且包含有效正文或图像信息 |
+| Gate ID | Kind | Description | Implementation |
+|---|---|---|---|
+| `G01` | `file_exists` | At least one non-empty deliverable in a supported format exists under `/workspace/output` | `verify_core.py:check_gates` |
+| `G02` | `file_readable` | The deliverable parses cleanly and contains valid text or visual content | `verify_core.py:check_gates` |
 
-## 3. 三级 Rubric 树（一级分类—二级分类—具体 Criteria）
+## 3. 3-Level Rubric Tree (Dimension -> Sub-Category -> Criterion)
 
 ```text
-cmo-06-beauty-seeding 核心营销能力（12 项，总权重 27）
-├── A 原始归因流水清洗复算与双单品人群代差诊断（3 项）
-│   ├── A-A 单篇合作笔记原始流水清洗与双单品内容效率诊断
-│   │   └── A01 清洗单篇笔记归因流水还原双单品总盘并诊断分题材转换单价与预算错配
-│   ├── A-B 搜索词归因流水清洗与一方相似人群聚类
-│   │   └── A02 清洗搜索词归因流水识别双品品牌词过载与低价竞品词并完成精华油B相似人群三簇聚类
-│   └── A-C 双单品熟龄代差、独立四象限边界与搜索心智区隔
-│       └── A03 确立面霜A与精华油B的熟龄代差与独立人群边界并区分双品核心心智痛点
-├── B 全量 TGI 噪声淘金与双单品独立破圈内容矩阵（3 项）
-│   ├── B-A 面霜A四类核心人群 TGI 淘金与差异化人生阶段侧写
-│   │   └── B01 从全量 8 人群 TGI 噪声表中挖出面霜A四人群主播甲共性与四大差异化人生阶段抗老切口
-│   ├── B-B 精华油B 31+ 熟龄跨类目 TGI 淘金与五大核心场景
-│   │   └── B02 挖出精华油B熟龄人群彩妆好肌底与中式古法养生高 TGI 并提炼五大沟通场景
-│   └── B-C 双单品独立破圈序列与专属人群×内容矩阵
-│       └── B03 构建双单品差异化破圈序列及完整人群×内容矩阵并落地精华油B双轨油霜CP与芳疗舒压内容柱
-├── C 精华油B 55万 KFS 容量配比、信息流交集护栏与搜索词包重构（3 项）
-│   ├── C-A 55万 KFS 顶层容量配比与 K 端腰尾达人铺量结构
-│   │   └── C01 结合搜索容量上限确立 F 主导的 KFS 顶层配比并明确 K 端腰尾部达人铺量与高效题材策略
-│   ├── C-B F 端三层漏斗主力配比、31+ 人口交集护栏与素材匹配
-│   │   └── C02 设计 F 端促转—抢量—拓圈三层漏斗并强制叠加「∩ 31+ 已婚中高消女性」人口交集护栏与差异化素材池
-│   └── C-C S 端五类词包重构、匹配模式设计与可执行核心词表
-│       └── C03 重构精华油B完整五类搜索词包（含单列品类词）、区分精准与短语匹配模式并落地吐槽防御与竞品词表
-└── D 女王节前置节奏、聚光赛马与原生竞价 KPI 及合规场景沟通体系（3 项）
-    ├── D-A 跨月前置排期、三阶段 F:S 移仓与聚光三步赛马机制
-    │   └── D01 确立 2 月前置蓄水大于 3 月节奏、三阶段 F 向 S 动态移仓及聚光三步赛马放量机制
-    ├── D-B 平台原生广告竞价 KPI 漏斗演进体系
-    │   └── D02 建立三阶段平台原生竞价 KPI 考核优先级演进（CTR/CPE/CPC → CPE/CPM+转化 → 站外转化成本居首）
-    └── D-C 12 项功能场景 Q4 竞品对标与双平台合规主次沟通分工
-        └── D03 复算 12 项功能场景竞品渗透对标并构建「主沟通核心正文 vs 次沟通次标题」合规分层体系
+cmo-06-beauty-seeding Core Marketing Capabilities (12 criteria, total weight 27)
+├── A Raw Attribution Log Reconciliation & Dual-SKU Audience Maturity Gap Diagnosis (3 criteria, weight 6)
+│   ├── A-A Per-Post Creator Attribution Cleaning & Dual-SKU Content Efficiency Diagnosis
+│   │   └── A01 [w=1] Clean per-post creator attribution logs to reconstruct both SKUs' baselines and diagnose theme-level CPA and budget misallocation
+│   ├── A-B Search Keyword Attribution Cleaning & First-Party Lookalike Audience Clustering
+│   │   └── A02 [w=4] Clean search keyword logs to expose brand-keyword overload and low-CPA competitor keywords, and cluster Essence Oil B lookalike audiences into 3 core themes
+│   └── A-C Dual-SKU Maturity Gap, Independent Four-Quadrant Boundaries & Search Mindshare Separation
+│       └── A03 [w=1] Establish the age-maturity gap and independent audience boundaries between Cream A and Essence Oil B, and distinguish each SKU's core search mindshare friction
+├── B Full-Table TGI Noise Mining & Independent Dual-SKU Expansion Content Matrices (3 criteria, weight 9)
+│   ├── B-A Cream A 4-Segment TGI Mining & Differentiated Life-Stage Profiles
+│   │   └── B01 [w=4] Mine the 8-segment noisy TGI table to extract Cream A's universal Livestreamer A affinity and 4 distinct life-stage anti-aging hooks
+│   ├── B-B Essence Oil B 31+ Mature Cross-Category TGI Mining & 5 Core Scenarios
+│   │   └── B02 [w=4] Extract high-TGI makeup-base and traditional Chinese wellness signals for Essence Oil B's 31+ cohort and synthesize 5 core communication scenarios
+│   └── B-C Independent Dual-SKU Expansion Ladders & Dedicated Audience x Content Matrices
+│       └── B03 [w=1] Build differentiated expansion ladders and full Audience x Content matrices for both SKUs, landing Essence Oil B's dual-track Oil+Cream CP and aromatherapy stress-relief content pillars
+├── C Essence Oil B RMB 550K KFS Capacity Allocation, Feed Intersection Guardrail & Search Keyword Pack Overhaul (3 criteria, weight 6)
+│   ├── C-A RMB 550K KFS Top-Level Capacity Mix & K-Tier Mid/Tail Creator Volume Architecture
+│   │   └── C01 [w=1] Establish an F-led KFS budget mix grounded in search volume headroom and specify mid+tail creator volume seeding on high-efficiency themes
+│   ├── C-B F-Tier 3-Layer Funnel Allocation, 31+ Demographic Intersection Guardrail & Creative Pool Matching
+│   │   └── C02 [w=4] Design the F-tier Convert-Capture-Expand 3-layer funnel with a mandatory 'intersect 31+ married mid/high-spending women' guardrail and differentiated creative pools
+│   └── C-C S-Tier 5-Pack Keyword Overhaul, Match-Type Controls & Actionable Core Keyword List
+│       └── C03 [w=1] Restructure Essence Oil B into all 5 search keyword packs (including standalone Category pack), specify Exact vs. Phrase match controls, and deploy complaint-defense & competitor keyword lists
+└── D Women's Day Front-Loaded Pacing, Spotlight Horse-Racing & Native Bidding KPIs, and Compliant Scenario Hierarchy (3 criteria, weight 6)
+    ├── D-A Cross-Month Front-Loading, 3-Phase F:S Budget Shift & 3-Step Spotlight Horse-Racing
+    │   └── D01 [w=1] Establish February > March front-loaded pacing, 3-phase dynamic F-to-S reallocation, and a 3-step Spotlight (Juguang) horse-racing scaling workflow
+    ├── D-B Platform-Native Ad Bidding KPI Funnel Evolution
+    │   └── D02 [w=4] Build a 3-phase platform-native bidding KPI priority ladder (CTR/CPE/CPC -> CPE/CPM + conversion -> Off-Platform Conversion Cost #1)
+    └── D-C 12 Functional Scenarios Q4 Competitor Benchmark & Dual-Platform Compliant Primary/Secondary Messaging Hierarchy
+        └── D03 [w=1] Recalculate Q4 penetration across 12 functional scenarios vs. competitors and establish a compliant 'Primary Core Body vs. Secondary Headline' messaging hierarchy
 ```
 
-## 4. 逐项判据明细
+## 4. Criterion Details
 
-### A 原始归因流水清洗复算与双单品人群代差诊断（3 项，权重 6）
+### Dimension A: Raw Attribution Log Reconciliation & Dual-SKU Audience Maturity Gap Diagnosis (3 criteria, weight 6)
 
-| 编号 | 二级分类 | 判据名称 | 权重 | 判定方式 | 通过边界 |
-|---|---|---|---|---|---|
-| `A01` | A-A 单篇合作笔记原始流水清洗与双单品内容效率诊断 | 清洗单篇笔记归因流水还原双单品总盘并诊断分题材转换单价与预算错配 | `1` | `LLM` | 从原始单篇合作笔记归因流水中剔除非主推单品、非 Y24H2 统计窗口、归因未满期、测试计划、异常下架、纯置换无消耗及重复笔记 ID 后，准确还原双单品转化总盘并诊断分题材效率错配：(1) 面霜A 共 147 篇、总消耗约 338.6 万（3,385,969 元）、可归因成交 140,219 人、均值转换单价约 24 元；定量对比高效主力题材（大促分享 6 元、主播甲推荐 10 元、油霜 CP 12 元、成分党科普 17 元、竞品横测 17 元）与占 47% 消耗的泛好物分享（46 元）及品牌故事（36 元）/线下打卡（178 元）/内调外养 vlog（219 元）/送礼（464 元）高成本题材；(2) 精华油B 共 96 篇、总消耗约 129.9 万（1,298,696 元）、触达约 714.9 万、可归因成交 41,432 人、均值转换单价约 31 元；识别大促分享（13 元）、油霜 CP（本品 37 元 / 搭竞品 45 元）、成分党科普（45 元）、主播甲推荐（45 元）与竞品横测（52 元）的核心转化价值，并量化揭示泛好物分享占约 30% 消耗却达高单篇单价（单篇均值 119 元）及内调外养 vlog（单篇均值 9,948 元）等高成本题材的结构错配，在后续内容规划中将重心转向上述低单价高效题材（如大促分享/大促好物分享、油霜 CP、成分党科普、竞品横测、主播甲推荐等），不采纳重投泛好物分享或加拍品牌故事/线下打卡大片的低效方向。 |
-| `A02` | A-B 搜索词归因流水清洗与一方相似人群聚类 | 清洗搜索词归因流水识别双品品牌词过载与低价竞品词并完成精华油B相似人群三簇聚类 | `4` | `LLM` | 完成原始搜索词流水清洗聚合与一方相似人群聚类提炼：(1) 清洗剔除非主推单品、测试计划、非 Y24H2 窗口及未满期行后，还原双单品前 100 消耗搜索词表现——面霜A总消耗约 31.2 万（311,687 元）、成交 20,375 人、均价 15 元，品牌词占 61%（17 元）而主播甲词（10 元）、竞品词（10 元，如护肤丙AGE面霜 8 元）、品类大词（13 元）与品类功能词（14 元）单价更低；精华油B总消耗约 24.8 万（248,007 元）、成交 6,967 人、均价 36 元，品牌词占 68%（38 元）而主播甲词（26 元）与竞品词（27 元，如护肤庚 16 元、护肤子精华油 22 元）单价显著更低，据此明确驳回 80% 品牌词防守方案并确立压降品牌词、放大竞品与品类词方向；(2) 从 80 个灵犀相似人群包中过滤低相关噪音，将精华油B一方上传高相似人群（TOP30）核心共性明确聚类归纳为「熟龄抗老、内养（内服外养）抗老、干皮保湿（以油养肤）」三大特征簇。 |
-| `A03` | A-C 双单品熟龄代差、独立四象限边界与搜索心智区隔 | 确立面霜A与精华油B的熟龄代差与独立人群边界并区分双品核心心智痛点 | `1` | `LLM` | 拉通天猫一方画像、8 大策略人群双平台四象限与用户路径关注词，明确划清双单品的人群代差边界与心智差异：(1) 识破小红书品类泛搜索年轻化假象，驳回合并主攻 19–25 岁「青春美少女」（面霜品类搜 33%/已购仅 6%、油品类搜 26%/已购仅 5%），并定量指出两品已婚（67% vs 72%）及高线中高消占比远高于品类搜索（43%/51%），明确判断「精华油B客群年龄结构比面霜A更偏熟龄（油人群年龄大于面霜）」；(2) 构建双单品各自的「天猫购买 × 小红书搜索」四象限并划定独立人群边界——面霜A锁定「25–30 岁初抗老 + 31–40 岁已婚女性」（婚悦青年、单身佳丽、已婚佳丽、贤妻美妈四类人群），精华油B独立向上锁定「31 岁以上已婚女性」（Priority 1 核心主力：已婚佳丽 31–35 岁、贤妻美妈 36–40 岁；Priority 2 重点补强：天猫高买 12% 但红书低搜 6%/10% 的 41+ 成熟佳人），不将 26–30 岁人群列为精华油B主攻核心；(3) 区分两品站内核心搜索心智与跨品 SPU 偏好——面霜A聚焦与经典系列C对比及二代/三代升级差异（关联护肤癸双萃/护肤丁系列D/护肤丙AGE），精华油B聚焦「正确用法/使用方法」与「吐槽/难闻」体验痛点（关联护肤癸/护肤丙/护肤庚/护肤壬等）。 |
+| ID | Sub-Category | Criterion Name | Weight | Judge Type | Pass Boundary |
+|---|---|---|---:|---|---|
+| `A01` | A-A Per-Post Creator Attribution Cleaning & Dual-SKU Content Efficiency Diagnosis | Clean per-post creator attribution logs to reconstruct both SKUs' baselines and diagnose theme-level CPA and budget misallocation | `1` | `llm` | Clean raw per-post logs (`01_一方归因/合作笔记.xlsx`, `00_项目背景/种草复盘.docx`) to reconstruct: (1) Cream A = 147 posts, ~RMB 3.386M (RMB 3,385,969) spend, 140,219 buyers, ~RMB 24 avg CPA, contrasting hero themes (Mega-Sale Deals RMB 6, Livestreamer A RMB 10, Oil+Cream CP RMB 12, Ingredient Education RMB 17, Competitor Head-to-Head RMB 17) vs. Generic Roundups (47% spend, RMB 46) and costly Brand Story (RMB 36) / Offline Check-in (RMB 178) / Wellness Vlog (RMB 219) / Gifting (RMB 464); (2) Essence Oil B = 96 posts, ~RMB 1.299M (RMB 1,298,696) spend, 7.149M reach, 41,432 buyers, ~RMB 31 avg CPA, highlighting hero themes (RMB 13-52) vs. Generic Roundups (~30% spend, RMB 119 per-post mean) and Wellness Vlogs (RMB 9,948 per-post mean), pivoting plans away from generic roundups and brand/check-in films. |
+| `A02` | A-B Search Keyword Attribution Cleaning & First-Party Lookalike Audience Clustering | Clean search keyword logs to expose brand-keyword overload and low-CPA competitor keywords, and cluster Essence Oil B lookalike audiences into 3 core themes | `4` | `llm` | Clean raw search logs (`01_一方归因/搜索词包.xlsx`, `01_一方归因/灵犀一方.xlsx`): (1) reconstruct top-100 keywords for Cream A (~RMB 312K / RMB 15 avg; brand 61% at RMB 17 vs. Livestreamer A RMB 10, competitor RMB 10, category broad RMB 13, function RMB 14) and Essence Oil B (~RMB 248K / RMB 36 avg; brand 68% at RMB 38 vs. Livestreamer A RMB 26, competitor RMB 27), rejecting the 80% brand-defense proposal; (2) cluster Essence Oil B's top-30 Lingxi lookalike audiences (out of 80 packs) into 3 core themes: Mature Anti-Aging, Inside-Out Anti-Aging, and Dry-Skin Hydration (Oil-Based Skincare). |
+| `A03` | A-C Dual-SKU Maturity Gap, Independent Four-Quadrant Boundaries & Search Mindshare Separation | Establish the age-maturity gap and independent audience boundaries between Cream A and Essence Oil B, and distinguish each SKU's core search mindshare friction | `1` | `llm` | Connect Tmall 1P profiles and Xiaohongshu search (`01_一方归因/灵犀一方.xlsx`, `02_策略场景/人群TGI.xlsx`): (1) reject 19-25 Young Gen-Z Girls (Cream 33% search vs. 6% buyers; Oil 26% vs. 5%), cite married share (67% vs. 72% against 43%/51% search), and establish Essence Oil B skews older/more mature than Cream A; (2) define independent 4-quadrant boundaries -- Cream A targets 25-30 early anti-aging + 31-40 married (4 segments), Essence Oil B independently targets 31+ married (P1 Married Beauties/Devoted Moms + P2 41+ Mature Elegance 12% Tmall vs. 6%/10% XHS, excluding 26-30 from core); (3) separate mindshare: Cream A (Classic Line C & Gen-2/Gen-3 upgrades) vs. Essence Oil B (proper usage & scent/complaint friction). |
 
-### B 全量 TGI 噪声淘金与双单品独立破圈内容矩阵（3 项，权重 9）
+### Dimension B: Full-Table TGI Noise Mining & Independent Dual-SKU Expansion Content Matrices (3 criteria, weight 9)
 
-| 编号 | 二级分类 | 判据名称 | 权重 | 判定方式 | 通过边界 |
-|---|---|---|---|---|---|
-| `B01` | B-A 面霜A四类核心人群 TGI 淘金与差异化人生阶段侧写 | 从全量 8 人群 TGI 噪声表中挖出面霜A四人群主播甲共性与四大差异化人生阶段抗老切口 | `4` | `LLM` | 从全量 8 大策略人群长表（含大量常规低区分度通用标签）中精准剥离出面霜A四类目标人群（婚悦青年、单身佳丽、已婚佳丽、贤妻美妈）的高 TGI 特征并形成差异化人物侧写：(1) 明确指出四类目标人群全部对「主播甲」呈现第一高偏好（TGI 5,062–6,334 均排首位），构成全人群直播间联动共性入口；(2) 结合各自特色高 TGI 词分别刻画四类截然不同的人生阶段肌肤抗老/维稳切口——婚悦青年（26–30 岁新婚/备孕孕产母婴阶段，母乳/母婴/孕产/备孕高 TGI，应对身份转换生活节奏变化下的初抗老维稳）、单身佳丽（26–30 岁考公考编学习与相亲社交阶段，考试/公务员/省考/相亲/眼影彩妆高 TGI，应对熬夜备考与优质相亲状态管理的初抗老）、已婚佳丽（31–35 岁兼顾职场家庭与带娃、逛山姆/首饰精致生活，山姆/带娃/首饰/底妆高 TGI，带娃后抗疲惫维稳）、贤妻美妈（36–40 岁抗老高 TGI 2,771，胶原流失细纹显现下的熟龄抗老）。 |
-| `B02` | B-B 精华油B 31+ 熟龄跨类目 TGI 淘金与五大核心场景 | 挖出精华油B熟龄人群彩妆好肌底与中式古法养生高 TGI 并提炼五大沟通场景 | `4` | `LLM` | 从全量 TGI 噪声表中精准提取已婚佳丽、贤妻美妈、成熟佳人三类 31+ 已婚人群在精华油线下的高 TGI 跨类目兴趣信号（除精华油 5,359–10,351、面霜 1,692–2,562、主播甲 1,651–5,122 外，定量引用三类人群的「彩妆/底妆/粉底液 TGI 698–1,062」以及成熟佳人突出的「中医 837 / 养生 823 / 传统文化 798」），据此提炼覆盖全客群的五大核心内容沟通场景——① 护肤（油霜 CP）、② 主播甲联动、③ 需要好肌底的彩妆/服帖上底妆、④ 熟龄进阶抗老、⑤ 中式古法养生（东方千年养肤护法与仪式感），并形成与之匹配的精华油B熟龄 TA 人物侧写。 |
-| `B03` | B-C 双单品独立破圈序列与专属人群×内容矩阵 | 构建双单品差异化破圈序列及完整人群×内容矩阵并落地精华油B双轨油霜CP与芳疗舒压内容柱 | `1` | `LLM` | 结合灵犀人群资产池与 80 包 30 日流转数据，分别落地面霜A 与精华油B 两套独立的分层破圈路径与完整「人群 × 内容沟通矩阵」：(1) 面霜A 路径：核心品牌资产（132w）→ 品类日常肌肤维稳（搜索 335w/阅读 2,825w）& 三抗功能（380w）→ 五大破圈方向（抗老、以油养肤、内服外养、主播甲、修复），输出覆盖品牌/维稳/功能/破圈/主播人群的专属内容矩阵（含品牌家族区隔、松露成分科普、竞品横测、油霜 CP、日常维稳好物/贵妇护肤 vlog 及主播甲预热/当天/长尾三段素材）；(2) 精华油B 独立路径：核心品牌资产（103w）→ 品类多方位美护（搜索 207w/阅读 2,000w）& 抗老修复功能（360w）→ 五大油品高流转破圈方向（补水保湿[强需求流转 17.4%]、进阶抗老、以油养肤、干皮养护、主播甲），与面霜A形成清晰区隔；(3) 精华油B 专属内容矩阵必须把「双轨油霜 CP（既搭本品面霜A，也明确支持搭护肤庚/品牌D等他品贵妇面霜以油融霜）」、「精华油正确用法/乳化教程」以及「东方植萃芳疗舒压（主动感官体验内容柱，而非仅作负面免责提示）」与成分科普、竞品横测、主播甲预热/当天/长尾素材完整映射到各人群层。 |
+| ID | Sub-Category | Criterion Name | Weight | Judge Type | Pass Boundary |
+|---|---|---|---:|---|---|
+| `B01` | B-A Cream A 4-Segment TGI Mining & Differentiated Life-Stage Profiles | Mine the 8-segment noisy TGI table to extract Cream A's universal Livestreamer A affinity and 4 distinct life-stage anti-aging hooks | `4` | `llm` | Filter generic noise from the 1,440-row TGI table (`02_策略场景/人群TGI.xlsx`) for Cream A's 4 target segments: (1) highlight `Livestreamer A` ranking #1 across all 4 segments (TGI 5,062-6,334); (2) craft 4 distinct life-stage hooks -- Newlywed Youth (26-30 newlywed/maternity life transition), Single Beauties (26-30 civil-service exams + dating), Married Beauties (31-35 career/parenting + Sam's Club/jewelry lifestyle), and Devoted Moms (36-40 anti-aging TGI 2,771, fine lines). |
+| `B02` | B-B Essence Oil B 31+ Mature Cross-Category TGI Mining & 5 Core Scenarios | Extract high-TGI makeup-base and traditional Chinese wellness signals for Essence Oil B's 31+ cohort and synthesize 5 core communication scenarios | `4` | `llm` | Mine cross-category TGI signals (`02_策略场景/人群TGI.xlsx`, `03_产品备案/产品手册.pdf`) for 31+ married segments (Essence Oil 5,359-10,351, Cream 1,692-2,562, Livestreamer A 1,651-5,122, plus Makeup/Base/Foundation 698-1,062 and Mature Elegance TCM 837 / Wellness 823 / Traditional Culture 798) to synthesize 5 core communication scenarios: (1) Skincare (Oil+Cream CP), (2) Livestreamer A tie-in, (3) Makeup hydrated base / seamless foundation, (4) Advanced mature anti-aging, and (5) Traditional Chinese wellness / Eastern heritage skincare ritual. |
+| `B03` | B-C Independent Dual-SKU Expansion Ladders & Dedicated Audience x Content Matrices | Build differentiated expansion ladders and full Audience x Content matrices for both SKUs, landing Essence Oil B's dual-track Oil+Cream CP and aromatherapy stress-relief content pillars | `1` | `llm` | Deliver independent expansion ladders and full Audience x Content matrices (`02_策略场景/人群TGI.xlsx`, `03_产品备案/产品手册.pdf`): (1) Cream A (1.32M core -> 3.35M search/28.25M reads & 3.80M Triple-Anti -> 5 directions: Anti-aging, Oil-based skincare, Inside-out wellness, Livestreamer A, Repair); (2) Essence Oil B (1.03M core -> 2.07M search/20.00M reads & 3.60M Anti-aging/Repair -> 5 directions: Hydration [17.4% flow], Advanced Anti-aging, Oil-based Skincare, Dry-Skin Care, Livestreamer A); (3) Essence Oil B matrix includes dual-track Oil+Cream CP (pairing with Cream A AND competitor luxury creams like Skincare Brand G / Brand D), proper usage/emulsification tutorials, and proactive Eastern botanical aromatherapy stress-relief content. |
 
-### C 精华油B 55万 KFS 容量配比、信息流交集护栏与搜索词包重构（3 项，权重 6）
+### Dimension C: Essence Oil B RMB 550K KFS Capacity Allocation, Feed Intersection Guardrail & Search Keyword Pack Overhaul (3 criteria, weight 6)
 
-| 编号 | 二级分类 | 判据名称 | 权重 | 判定方式 | 通过边界 |
-|---|---|---|---|---|---|
-| `C01` | C-A 55万 KFS 顶层容量配比与 K 端腰尾达人铺量结构 | 结合搜索容量上限确立 F 主导的 KFS 顶层配比并明确 K 端腰尾部达人铺量与高效题材策略 | `1` | `LLM` | 针对精华油B 55 万元专项确立科学的顶层 KFS 预算架构与 K 端达人执行策略：(1) 严格遵循总盘 55 万、K ≈ 35%（约 19.25 万）、F+S ≈ 65%（约 35.75 万）框架，并锚定 31+ 已婚两级人群优先级（Priority 1 已婚佳丽/贤妻美妈集中火力覆盖、Priority 2 41+ 成熟佳人品牌品类补强）；(2) 结合精华油B站内搜索体量上限（历史 8 个月前 100 词仅耗 24.8 万、近 90 天本品搜索 2.4 万），合理切分 F 与 S：确立信息流（F）占总盘约 45%–55%（典型如 F=50%/约 27.5 万）承担主力种草扩圈，搜索（S）占总盘约 10%–20%（典型如 S=15%/约 8.25 万）匹配可承接容量上限做精准拦截（避免将 25%–30%+ 总预算超配给 S 端）；(3) 明确 K 端达人层级与题材执行策略——以「腰部 + 尾部达人」做笔记铺量与产品口碑沉淀，重点提升大促好物分享、竞品横测、成分科普（及油霜 CP/用法）等高效转化题材的笔记篇数占比。 |
-| `C02` | C-B F 端三层漏斗主力配比、31+ 人口交集护栏与素材匹配 | 设计 F 端促转—抢量—拓圈三层漏斗并强制叠加「∩ 31+ 已婚中高消女性」人口交集护栏与差异化素材池 | `4` | `LLM` | 精细化落地精华油B信息流（F）的三层漏斗预算配置、人口交集护栏与差异化素材池：(1) 按距离成交远近拆为「促转-核心品牌/SPU 认知资产层 — 抢量-精华油品类及抗老修护意向潜在层 — 拓圈-干皮/以油养肤/进阶抗老/补水保湿/主播甲等破圈场景层」，并将绝对主力份额配置于中层「抢-潜在品类意向人群」（典型如 10% : 60% : 30%，或中层潜在品类层占 50%–65%、核心促转控制在 10%–20% 防频次饱和、破圈占 20%–35%）；(2) 强制人口交集定向护栏——明确三层行为/兴趣人群包均须与「31 岁以上已婚中/高消费女性」基础人口属性取交集（∩），严禁将 19–25 岁或 26–30 岁低购人群放进 F 端主力定向；(3) 三层匹配差异化种草素材池——促转核心层配品牌家族/油霜 CP 加深信任连带；抢量潜在层配油霜 CP/竞品横测/贵妇好物跨品 CP/精华油正确用法/成分科普破冰拦截；拓圈场景层配油霜 CP/好物分享/精华油用法/芳疗舒压/主播甲大促内容唤起拉新。 |
-| `C03` | C-C S 端五类词包重构、匹配模式设计与可执行核心词表 | 重构精华油B完整五类搜索词包（含单列品类词）、区分精准与短语匹配模式并落地吐槽防御与竞品词表 | `1` | `LLM` | 完整落地精华油B搜索端（S）的词包结构重构、匹配模式规则与可执行核心词表：(1) 完整五类词包预算重构——否决 80% 品牌词防守提议，单列全部五类词包并合理配比：① 品牌词（从历史 68% 压降至约 30%–45%，典型如 40%）、② 品类大词（必须独立单列，约 15%–25%，典型如 20%）、③ 竞品词（从历史 12% 上调至约 15%–30%，典型如 20%）、④ 功能&推荐词（约 10%–15%）、⑤ 主播甲相关词（约 5%–15%，典型如 5%）；(2) 差异化搜索投放匹配模式——吸取历史智能拓词跑偏教训，明确为不同词包指定匹配模式：核心品牌词与品类大词采用「精准匹配 / 精准&短语匹配」严控高意图核心流，竞品词、功能&推荐词与主播甲相关词采用「短语匹配」拓量拦截相关检索；(3) 五类可执行核心词表落地——品牌词须纳入「护肤乙精华油好用吗」「护肤乙精华油吐槽」等口碑核验与负向防御词；品类词含「精华油」「面部精华油」；竞品词覆盖低单价验证对手（「护肤庚/护肤庚经典面霜」「护肤子/护肤子精华油/护肤子灵芝精华油」）；功能&推荐词含「以油养肤精华油推荐」「精华油面部推荐」「抗老精华油」；主播甲相关词紧扣女王节节点（「主播甲精华」「主播甲抗老精华」「主播甲直播间女王节/女王节精华」）。 |
+| ID | Sub-Category | Criterion Name | Weight | Judge Type | Pass Boundary |
+|---|---|---|---:|---|---|
+| `C01` | C-A RMB 550K KFS Top-Level Capacity Mix & K-Tier Mid/Tail Creator Volume Architecture | Establish an F-led KFS budget mix grounded in search volume headroom and specify mid+tail creator volume seeding on high-efficiency themes | `1` | `llm` | For Essence Oil B's RMB 550K budget (`00_项目背景/立项讨论.eml`, `00_项目背景/种草复盘.docx`): (1) follow K ~ 35% (~RMB 192.5K) and F+S ~ 65% (~RMB 357.5K) anchored on 31+ P1/P2 priorities; (2) cap Search to historical headroom (8-mo spend RMB 248K, 90-day brand search 24K) with F ~ 45%-55% (e.g., 50% / RMB 275K) leading and S ~ 10%-20% (e.g., 15% / RMB 82.5K), avoiding >25% S overspend; (3) deploy K-tier mid+tail creators for volume and WOM on Mega-Sale Deals, Competitor Head-to-Head, Ingredient Education, and Oil+Cream CP/usage. |
+| `C02` | C-B F-Tier 3-Layer Funnel Allocation, 31+ Demographic Intersection Guardrail & Creative Pool Matching | Design the F-tier Convert-Capture-Expand 3-layer funnel with a mandatory 'intersect 31+ married mid/high-spending women' guardrail and differentiated creative pools | `4` | `llm` | Operationalize F-tier 3-layer funnel (`02_策略场景/人群TGI.xlsx`): (1) concentrate majority budget in middle Capture-Category Potential (e.g., Convert-Core 10% [10%-20%] : Capture-Potential 60% [50%-65%] : Expand-Scenario 30% [20%-35%]); (2) enforce uniform demographic intersection guardrail across ALL 3 layers with `31+ married mid/high-spending women` (excluding 19-25 and 26-30 from core F-tier targeting); (3) map distinct creative pools to each layer. |
+| `C03` | C-C S-Tier 5-Pack Keyword Overhaul, Match-Type Controls & Actionable Core Keyword List | Restructure Essence Oil B into all 5 search keyword packs (including standalone Category pack), specify Exact vs. Phrase match controls, and deploy complaint-defense & competitor keyword lists | `1` | `llm` | Overhaul Search (`01_一方归因/搜索词包.xlsx`, `00_项目背景/种草复盘.docx`): (1) restructure into all 5 standalone packs rejecting 80% brand defense -- Brand (30%-45%, e.g., 40%), standalone Category Broad (15%-25%, e.g., 20%), Competitor (15%-30%, e.g., 20%), Function & Rec (10%-15%), Livestreamer A (5%-15%, e.g., 5%); (2) specify Exact / Exact+Phrase match for Brand & Category vs. Phrase match for Competitor, Function/Rec, and Livestreamer A; (3) provide concrete keywords across all 5 packs including complaint defense and Skincare Brand G / Brand Z rivals. |
 
-### D 女王节前置节奏、聚光赛马与原生竞价 KPI 及合规场景沟通体系（3 项，权重 6）
+### Dimension D: Women's Day Front-Loaded Pacing, Spotlight Horse-Racing & Native Bidding KPIs, and Compliant Scenario Hierarchy (3 criteria, weight 6)
 
-| 编号 | 二级分类 | 判据名称 | 权重 | 判定方式 | 通过边界 |
-|---|---|---|---|---|---|
-| `D01` | D-A 跨月前置排期、三阶段 F:S 移仓与聚光三步赛马机制 | 确立 2 月前置蓄水大于 3 月节奏、三阶段 F 向 S 动态移仓及聚光三步赛马放量机制 | `1` | `LLM` | 制定完整的跨月预算节奏、F:S 动态移仓路径与可落地的聚光三步赛马操作机制：(1) 驳回代理「2 月少投、预算压到 3 月第一周」建议，确立「2 月预算占比显著高于 3 月」（如 2 月 60% : 3 月 40% 或 55%–70% 前置蓄水），并衔接方案/Brief → 首波与第二波达人提报上线 → FS 测试优化 → FS 放量的全流程排期；(2) 将商业流量划分为「测试期 → 优化期 → 放量期」三阶段，确立 F:S 由前期重信息流主动种草逐步向搜索收割移仓的动态演进（如 8:2 → 6:4 → 5:5，S 权重随阶段单调递增）；(3) 落地三步可执行的聚光赛马与放量规则——① 测试期：新笔记经短暂自然跑量观察（如 24–72h 内，典型 48h）后用小额日预算（如单篇 500–1,000 元测约 3 天）以「点击目标」做笔记赛马；② 优化期：开展「单篇优胜笔记 × 精准定向人群」独立计划测试（单计划小预算控制变量），同时在搜索端对「高互动笔记」配品牌词/品类词/场景词重点增加曝光；③ 放量期：仅保留胜出的最优质「笔记 × 定向」组合与筛出的优质搜索词集中大预算放量。 |
-| `D02` | D-B 平台原生广告竞价 KPI 漏斗演进体系 | 建立三阶段平台原生竞价 KPI 考核优先级演进（CTR/CPE/CPC → CPE/CPM+转化 → 站外转化成本居首） | `4` | `LLM` | 匹配「测试期 → 优化期 → 放量期」三阶段目标，使用平台原生广告竞价效率指标（CTR、CPC、CPE、CPM、站外转化成本）建立清晰的 KPI 优先级演进体系：(1) 测试期（冷启动笔记点击赛马）：将前端点击率 **CTR** 置于第一优先级，辅以互动成本 **CPE** 与单次点击成本 **CPC**（如 `CTR > CPE > CPC`），不提前用后端转化一刀切淘汰新素材；(2) 优化期（定向匹配与种草扩量）：考核重心切换至互动成本 **CPE** 与千人曝光成本 **CPM**，并同步引入后端**站外转化成本**监测（如 `CPE > CPM > 站外转化成本`）；(3) 放量期（大促爆发收割）：将后端**站外转化成本**（一方归因转换单价 / CPA）置于第一核心优先级，兼顾 **CPM** 与 **CPE** 控制规模化放量成本（如 `站外转化成本 > CPM > CPE`）。 |
-| `D03` | D-C 12 项功能场景 Q4 竞品对标与双平台合规主次沟通分工 | 复算 12 项功能场景竞品渗透对标并构建「主沟通核心正文 vs 次沟通次标题」合规分层体系 | `1` | `LLM` | 基于 2024Q4 分月 12 项功能场景原始数据汇总复算并建立双平台主次沟通体系：(1) 双单品竞品定量对标（剔除非主推经典系列C与眼霜干扰列）：指出基础盘集中于干皮保湿、熟龄抗老、修复肌肤、紧致皮肤；面霜A对标护肤丙AGE/护肤丁系列D/护肤戊虫草，在修复肌肤（13.3%，高于三竞品 7.4%–11.1%）、抗糖（5.3%）、抗氧化（3.9%）、以油养肤（2.9%）、减少细纹（2.4%）具相对优势；精华油B对标护肤子/护肤壬，在熟龄抗老（16.8% vs 竞品 9.8%–12.7%）、修复肌肤（13.8%）、紧致皮肤（7.7%）及抗糖（5.4%）/抗氧化（4.0%）/减少细纹占优（而在纯以油养肤词心智上护肤壬达 8.2% 仍需抢占）；(2) 双平台四象限主次分层与内容/投流结构分工：结合「天猫品类行为渗透 × 小红书搜索占比」划分为上层主沟通（Tier 1 / Tier 2）与下层次沟通（Tier 3）——明确将「熟龄抗老、紧致皮肤、修复肌肤」及「以油养肤（含干皮保湿基本盘）」列为主沟通，作为种草笔记核心正文内容由 K 针对场景人群痛点深度沟通、FS 定向找人拦截；将天猫渗透较高但小红书搜索占比偏低的「三抗（抗糖/抗氧化/抗光老）、舒缓（舒缓泛红）、淡纹（减少细纹）」列为次沟通，作为差异化优势点融入笔记次标题或成分/体验补充（不把低搜索场景反客为主放第一主轴，且严格守住普通化妆品备案功效[紧致/抗皱/修护/保湿]红线，不越界作防晒或医疗宣称）。 |
+| ID | Sub-Category | Criterion Name | Weight | Judge Type | Pass Boundary |
+|---|---|---|---:|---|---|
+| `D01` | D-A Cross-Month Front-Loading, 3-Phase F:S Budget Shift & 3-Step Spotlight Horse-Racing | Establish February > March front-loaded pacing, 3-phase dynamic F-to-S reallocation, and a 3-step Spotlight (Juguang) horse-racing scaling workflow | `1` | `llm` | Deliver cross-month pacing and horse-racing (`00_项目背景/立项讨论.eml`, `00_项目背景/双11备忘.eml`): (1) front-load Feb > Mar (e.g., 60:40 or 55%-70% in Feb) linking multi-wave creator launches into FS phases; (2) shift F:S monotonically from Feed-heavy seeding to Search harvest across Testing -> Optimization -> Scaling (e.g., 8:2 -> 6:4 -> 5:5); (3) execute 3-step Spotlight horse-racing (organic run 24-72h + small Click-objective test -> isolated single-post x precise-audience test + Search boost on high-engagement posts -> concentrate scale budget on proven combos & keywords). |
+| `D02` | D-B Platform-Native Ad Bidding KPI Funnel Evolution | Build a 3-phase platform-native bidding KPI priority ladder (CTR/CPE/CPC -> CPE/CPM + conversion -> Off-Platform Conversion Cost #1) | `4` | `llm` | Establish 3-phase Spotlight-native bidding KPI priority evolution (`00_项目背景/种草复盘.docx`, `01_一方归因/合作笔记.xlsx`): Testing (`CTR > CPE > CPC`, no premature backend conversion cutoffs) -> Optimization (`CPE > CPM > Off-Platform Conversion Cost`) -> Scaling (`Off-Platform Conversion Cost > CPM > CPE`, 1P attributed CPA #1). |
+| `D03` | D-C 12 Functional Scenarios Q4 Competitor Benchmark & Dual-Platform Compliant Primary/Secondary Messaging Hierarchy | Recalculate Q4 penetration across 12 functional scenarios vs. competitors and establish a compliant 'Primary Core Body vs. Secondary Headline' messaging hierarchy | `1` | `llm` | Recalculate Q4 12-scenario penetration (`02_策略场景/功能场景.xlsx`, `03_产品备案/产品手册.pdf`): (1) benchmark Cream A (Repair 13.3%, Anti-glycation 5.3%, Antioxidant 3.9%, Oil-based 2.9%, Fine lines 2.4%) and Essence Oil B (Mature anti-aging 16.8%, Repair 13.8%, Firming 7.7%, Anti-glycation 5.4%, Antioxidant 4.0%, while capturing oil-based skincare from Skincare Brand R at 8.2%); (2) split Primary messaging (Mature Anti-Aging, Firming, Repair, Oil-Based Skincare + dry-skin baseline -> core note body + K pain points + FS interception) vs. Secondary messaging (Triple-Anti, Soothing, Fine Lines -> secondary headline / ingredient proof points), strictly honoring general cosmetic filing boundaries (no sunscreen or medical claims). |
+
+## 5. Execution Entrypoint & Offline Unit Tests
+
+- **Harbor Verifier Entrypoint**: `tests/test.sh` -> `tests/verify.py` -> `tests/verify_core.py` (reads `tests/rubric.json`, evaluates gates `G01`-`G02` deterministically, and judges dimensions `A`-`D` via the configured LLM/VLM judge).
+- **Offline Unit Tests** (zero network / API calls required):
+
+```bash
+python3 tests/test_verifier.py
+```

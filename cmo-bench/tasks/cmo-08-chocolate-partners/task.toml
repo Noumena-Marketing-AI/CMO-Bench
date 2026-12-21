@@ -4,15 +4,15 @@ artifacts = ["/workspace/output"]
 [task]
 name = "cmo-bench-official-v1.0/cmo-08-chocolate-partners"
 version = "2.0.0"
-description = "巧克力甲抖音达人资源评估与分层带货组合方案：基于前序品牌诊断、竞品标杆专场监测与飞瓜180天及巨量星图原始导出库，完成合规红线清洗、多维交叉建档与分档货盘匹配。"
+description = "Chocolate A Douyin creator resource evaluation and tiered live-commerce portfolio plan: based on prior brand diagnostics, competitor benchmark live-session monitoring, and raw 180-day Feigua and Ocean Engine Xingtu exports, complete compliance red-line cleansing, multi-dimensional creator profiling, and tiered assortment matching."
 authors = [{ name = "CMO-Bench" }]
 keywords = ["xlsx", "csv", "docx", "pdf", "eml", "douyin", "creator-screening", "live-commerce", "imported-food"]
 
 [metadata]
 category = "creator-marketing"
-domain = "达人营销与合作执行"
-stage = "投前"
-channel = "抖音"
+domain = "Influencer Marketing"
+stage = "Pre-Campaign"
+channel = "Douyin"
 
 [verifier]
 timeout_sec = 2400.0

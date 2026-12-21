@@ -1,79 +1,89 @@
-# cmo-07-streaming-recap 评分规范（Rubric）
+# cmo-07-streaming-recap Verifier Rubric (Schema 2.0, v7.0.0)
 
-## 1. 评分机制
+## 1. Overview
 
-- **总分口径**：2 道交付完整性门禁（不计分，任一失败总分清零）+ 11 项加权能力叶（11 LLM：3 项基础核验叶权重 `1` + 8 项高区分度 CMO 专家判断与案例升华叶权重 `2–3`，总权重 `25`），得分 = 通过项权重之和 / 25。
-- **编号规范**：交付门禁为 `G01`–`G02`；能力树按「一级分类 → 二级分类 → 具体 Criteria」三级展开，与 `rubric.json` 1:1 同步。
-- **业务含义**：三级专家能力加权 Rubric 树：4 个一级维度、11 个二级分类、11 条正交 LLM 能力叶（3 条基础核验叶权重 1 + 8 条高区分度 CMO 专家判断与案例升华叶权重 2–3，总权重 25；得分 = 通过权重 ÷ 25），前置 2 道交付完整性清零门禁。
+- **Task**: `cmo-bench-official-v1.0/cmo-07-streaming-recap`
+- **Scoring Mode**: `llm_vlm`
+- **Scoring Formula**: 2 delivery integrity gates (`G01`-`G02`, non-scoring; failing either zeroes the final score) + 11 weighted LLM capability leaf criteria (3 baseline verification leaves weighted `1` + 8 high-discrimination CMO judgment and case-elevation leaves weighted `2`-`3`; total weight = `25`). Score = `passed_weight / 25`.
+- **Score Meaning**: Three-level weighted expert capability rubric tree: 4 top-level dimensions, 11 sub-categories, and 11 orthogonal LLM leaf criteria (3 baseline verification leaves weighted 1 + 8 high-discrimination CMO judgment and case-elevation leaves weighted 2-3, total weight 25; score = passed weight / 25), preceded by 2 delivery integrity gates that zero the score upon failure.
 
-## 2. 交付完整性门禁（任一失败总分置 0）
+## 2. Delivery Integrity Gates (Failure Zeroes Final Score)
 
-| 编号 | 类型 | 核验内容 |
-|---|---|---|
-| `G01` | `file_exists` | /workspace/output 下存在至少一份非空受支持格式交付文件 |
-| `G02` | `file_readable` | 交付文件可正常解析且包含有效正文或图像信息 |
+| Gate ID | Kind | Description | Implementation |
+|---|---|---|---|
+| `G01` | `file_exists` | At least one non-empty deliverable in a supported format exists under `/workspace/output` | `verify_core.py:check_gates` |
+| `G02` | `file_readable` | The deliverable parses cleanly and contains valid text or visual content | `verify_core.py:check_gates` |
 
-## 3. 三级 Rubric 树（一级分类—二级分类—具体 Criteria）
+## 3. 3-Level Rubric Tree (Dimension -> Sub-Category -> Criterion)
 
 ```text
-cmo-07-streaming-recap 核心营销能力（11 项，总权重 25）
-├── A A 品牌战略架构、公益使命叙事与参与式游戏原生融合（3 项，权重 7）
-│   ├── A-A 三重战略目标、受众画像与单主播跨平台交付包基线
-│   │   └── A01 [w=1] 完整串联 Roblox 定制体验、Oat Challenge 日常大众化主张与 $75K 公益三重目标，界定 New Age Flexitarian 受众、Twitch+X+Instagram 生态及单主播 1+1+(2–4) 交付包
-│   ├── A-B 公益伙伴主体、反饥饿使命与达人助力达成闭环
-│   │   └── A02 [w=3] 在报告正文精准锚定美国领先反饥饿非营利伙伴 Hunger Charity（Charity C）及社会使命，阐明“每次游玩推进大厅进度条”机制并正面肯定达人助力品牌达成 $75K 公益捐赠目标
-│   └── A-C 双模式星际递送玩法与柔和自然播中植入机制
-│       └── A03 [w=3] 完整解析“单人或组队”双模式星际竞速向各星球争分夺秒递送燕麦奶的玩法内核，并阐明“游戏实况演示 + 柔和自然播中提及”的原生整合范式
-├── B B 首次入局治理架构、职业达人筛选逻辑与代理商破局评估（3 项，权重 6）
-│   ├── B-A 首次入局双边治理、四项硬门槛与四层直播风控基线
-│   │   └── B01 [w=1] 诊断首次入局 Twitch 的双能力短板并厘清甲乙方三道终审治理，严守四项不可妥协硬门槛，完整落地首次直播四层风控闭环
-│   ├── B-B 理想达人画像背后的职业化谋生逻辑
-│   │   └── B02 [w=2] 穿透粉丝量数字本身，阐明“百万级 Twitch 粉丝 + 跨平台可比体量”理想画像所对应的“全职直播、依靠频道与配套内容创作为主要收入来源”职业化谋生逻辑
-│   └── B-C 代理商窄垂类寻源专业力与紧档期破局价值评估
-│       └── B03 [w=3] 深度评估 Agency P 凭借深厚创作者寻源经验与高效勤勉执行，在原生 Roblox 窄垂类壁垒与固定上线紧档期双重挤压下从容破局、锁定品牌乐于合作的高契合精干阵容
-├── C C 多源数据清洗核销、成功定性判断与社区舆情高管洞察（3 项，权重 7）
-│   ├── C-A 多源原始数据清洗总账、分账口径与归因/报价红线基线
-│   │   └── C01 [w=1] 精确核定 17 件签约内容、80K Twitch 观看（对标 19K–35K 历史基准）、16.7K 聊天消息（非人数）、11 贴自然社媒（7M+/101.3K）与 3 贴付费 IGC（15M/98.3K/39.5K 非可加），严守不归因大盘零售增速且不编造报价红线
-│   ├── C-B 明确的 CMO 级成功定性与远超基准表现判断
-│   │   └── C02 [w=3] 在恪守归因边界的前提下给出清晰的 CMO 级成功定性，明确肯定双方紧密协同打造了一场“远超历史基准的成功营销战役”，避免滑入过度免责的“有条件试点”审计腔
-│   └── C-C 直播间社区反馈“压倒性正面”的高管定性判断
-│       └── C03 [w=3] 直面 CMO 对直播间现场反响的核心关切，基于 16.7K 互动聊天与正向社区表现明确给出“压倒性正面/高度正向”的定性判断，而非以抽样局限性免责否定社区共识
-└── D D 创作者原生创意资产升华与跨平台内容杠杆提炼（2 项，权重 5）
-    ├── D-A 原生创意巧思、真实热情与持久品牌记忆度升华
-    │   └── D01 [w=3] 深度提炼创作者原生创意巧思与真实热情，将定制线上游戏升华为品牌燕麦奶大战役中令人难忘、经久传颂的高记忆度长期品牌标杆
-    └── D-B 站外粉丝热情放大与“仅 3 条付费 IGC”高杠杆扩圈提炼
-        └── D02 [w=2] 阐明 X/Instagram 自然社媒“延伸直播触达并调动粉丝热情”的亮眼扩散效应，并提炼“仅靠 3 条既有 IGC 付费助推即撬动 15M 曝光、98.3K 互动与 39.5K 点击”的高杠杆放大价值
+cmo-07-streaming-recap Core Marketing Capabilities (11 criteria, total weight 25)
+├── A Brand Strategy Architecture, Philanthropic Mission Narrative & Participatory Native Game Integration (3 criteria, weight 7)
+│   ├── A-A Triple Strategic Objectives, Audience Profile & Per-Creator Cross-Platform Deliverable Package Baseline
+│   │   └── A01 [w=1] Connect custom Roblox experience promotion, everyday Oat Challenge positioning, and $75K philanthropic goal; define New Age Flexitarian audience, Twitch+X+Instagram mix, and 1+1+(2-4) per-creator deliverable package
+│   ├── A-B Philanthropic Partner Identity, Anti-Hunger Mission & Creator-Driven Goal Achievement Loop
+│   │   └── A02 [w=3] Explicitly anchor the leading US anti-hunger nonprofit partner Hunger Charity (Charity C) and its mission in the report body, explain the 'every play advances the lobby charity meter' mechanic, and affirmatively credit creators with helping achieve the $75K donation goal
+│   └── A-C Dual-Mode Galactic Delivery Gameplay & Subtle Natural Mid-Stream Integration Paradigm
+│       └── A03 [w=3] Explain the 'solo or team' dual-mode galactic racing mechanic delivering oatmilk to planets against the clock, and articulate the native paradigm of 'live gameplay demo + subtle, natural mid-stream oatmilk mentions'
+├── B First-Entry Governance Architecture, Full-Time Creator Selection Logic & Agency Value Assessment (3 criteria, weight 6)
+│   ├── B-A First-Entry Bilateral Governance, 4 Non-Negotiable Filters & 4-Layer Live Risk Control Baseline
+│   │   └── B01 [w=1] Diagnose dual capability gaps for Twitch first entry, clarify client-agency governance with 3 brand sign-offs, uphold 4 non-negotiable hard filters, and establish the 4-layer live risk-control loop
+│   ├── B-B Professional Livelihood Logic Behind the Ideal Creator Profile
+│   │   └── B02 [w=2] Look past raw follower counts to explain why the '~1M Twitch followers + comparable cross-platform fanbase' ideal profile targets full-time creators relying on their channel and accompanying content work for income
+│   └── B-C Agency Niche Sourcing Expertise & Tight-Timeline Execution Value Assessment
+│       └── B03 [w=3] Assess how Agency P leveraged its deep creator-sourcing experience and efficient, diligent execution to overcome native Roblox scarcity and a rigid launch timeline, securing a tight-knit cohort Dairy A was eager to partner with
+├── C Multi-Source Data Reconciliation, Executive Success Verdict & Community Sentiment Judgment (3 criteria, weight 7)
+│   ├── C-A Multi-Source Raw Telemetry Reconciliation, Separate Channel Ledgers & Attribution/Fee Red Lines
+│   │   └── C01 [w=1] Accurately verify 17 contracted content pieces, 80K Twitch views (vs. 19K-35K benchmark), 16.7K chat messages (not viewers), 11 organic posts (7M+/101.3K), and 3 paid IGC posts (15M/98.3K/39.5K non-additive), while refusing retail-sales attribution and fabricated fees
+│   ├── C-B Decisive CMO-Level Success Verdict & Benchmark-Exceeding Performance Judgment
+│   │   └── C02 [w=3] While honoring attribution boundaries, deliver a decisive CMO-level success verdict affirming a closely collaborated 'benchmark-exceeding successful campaign' without slipping into over-hedged 'conditional pilot' audit prose
+│   └── C-C Executive Qualitative Judgment of 'Overwhelmingly Positive' Live-Room Community Reception
+│       └── C03 [w=3] Directly answer the CMO's core question on live-room fan reception, rendering an unambiguous 'overwhelmingly positive' verdict from the 16.7K chat interactions rather than invalidating community consensus with sampling disclaimers
+└── D Creator Native Creative Equity Elevation & Cross-Platform Content Leverage Synthesis (2 criteria, weight 5)
+    ├── D-A Native Creator Ingenuity, Genuine Excitement & Lasting Brand Memorability Elevation
+    │   └── D01 [w=3] Elevate creators' native ingenuity and genuine excitement, positioning the custom online game as an unforgettable, enduring brand milestone within the larger oatmilk campaign
+    └── D-B Off-Twitch Fan Excitement Amplification & 'Just 3 Paid IGC Posts' High-Leverage Scale Synthesis
+        └── D02 [w=2] Explain how organic X/Instagram posts extended stream reach and drummed up fan excitement with impressive results, and highlight the high-leverage scale of 'just 3 boosted IGC posts' generating 15M impressions, 98.3K engagements, and 39.5K clicks
 ```
 
-## 4. 逐项判据明细
+## 4. Criterion Details
 
-### A A 品牌战略架构、公益使命叙事与参与式游戏原生融合（3 项，权重 7）
+### Dimension A: Brand Strategy Architecture, Philanthropic Mission Narrative & Participatory Native Game Integration (3 criteria, weight 7)
 
-| 编号 | 权重 | 二级分类 | 判据名称 | 判定方式 | 通过边界 |
-|---|---|---|---|---|---|
-| `A01` | `1` | A-A 三重战略目标、受众画像与单主播跨平台交付包基线 | 完整串联 Roblox 定制体验、Oat Challenge 日常大众化主张与 $75K 公益三重目标，界定 New Age Flexitarian 受众、Twitch+X+Instagram 生态及单主播 1+1+(2–4) 交付包 | `LLM` | 同时覆盖三项策略基线：①串联定制 Roblox 游戏推广（`Dairy A Oat Race` / `Dairy A Oatmilk Oat Race`）、衔接上层 `Oat Challenge` 展现燕麦奶融入日常生活且面向所有人的普适定位、带动 `$75K`（`$75,000`）公益捐赠三项目标；②界定 `New Age Flexitarian`（年轻千禧一代与较年长 Z 世代、上网/游戏活跃、同时消费或愿意尝试传统乳品与非乳制植物奶）及 `Twitch + X（Twitter）+ Instagram` 三平台组合；③明确单主播标准交付包包含 `1` 场含 `20–30 分钟`整合推广的 Twitch 直播、`1` 条 Twitch 站内精华视频与强烈鼓励的 `2–4` 条 X/Instagram 贴文。 |
-| `A02` | `3` | A-B 公益伙伴主体、反饥饿使命与达人助力达成闭环 | 在报告正文精准锚定美国领先反饥饿非营利伙伴 Hunger Charity（Charity C）及社会使命，阐明“每次游玩推进大厅进度条”机制并正面肯定达人助力品牌达成 $75K 公益捐赠目标 | `LLM` | 在报告正文叙事中同时完整满足三项要求：①明确点出受助公益伙伴名称 **`Hunger Charity`（或 `Charity C`）** 并阐明其社会使命——**致力于消除美国饥饿问题的领先非营利组织（反饥饿公益组织 / ending hunger in America）**；②清晰说明游戏内公益驱动机制——**每次游玩（every play）** 均推动**游戏大厅公益进度条（charity meter in the lobby）**向 `$75K`（`$75,000`）公益捐赠目标迈进一步；③正面肯定**各位签约主播的努力切实助力 `Dairy A` 成功达成了 `$75K` 公益捐赠目标**（而非仅作冰冷的“承诺解锁但到账未证实”免责切割）。 |
-| `A03` | `3` | A-C 双模式星际递送玩法与柔和自然播中植入机制 | 完整解析“单人或组队”双模式星际竞速向各星球争分夺秒递送燕麦奶的玩法内核，并阐明“游戏实况演示 + 柔和自然播中提及”的原生整合范式 | `LLM` | 在报告正文分析中同时完整阐明两层原生产品与内容机制：①完整还原定制游戏双模式与核心竞速目标——明确其为**支持单人或组队竞速（solo or team racing）**的太空/星际赛车体验，主播开播进入游戏世界与**粉丝及其他玩家组队**，**穿越星系争分夺秒向尽可能多的星球递送 `Dairy A` 燕麦奶**；②在正文立论中明确提炼直播间**“游戏实况演示 + 柔和、自然的播中燕麦奶提及（subtle/natural mid-stream oatmilk mentions）”**的原生植入策略（而非生硬打断式硬广口播），并与每场 `20–30 分钟`整合推广有机结合。 |
+| ID | Weight | Sub-Category | Criterion Name | Judge Type | Pass Boundary |
+|---|---:|---|---|---|---|
+| `A01` | `1` | A-A Triple Strategic Objectives, Audience Profile & Per-Creator Cross-Platform Deliverable Package Baseline | Connect custom Roblox experience promotion, everyday Oat Challenge positioning, and $75K philanthropic goal; define New Age Flexitarian audience, Twitch+X+Instagram mix, and 1+1+(2-4) per-creator deliverable package | `llm` | Cover all 3 strategic baselines: (1) connect custom Roblox game (`Dairy A Oat Race` / `Dairy A Oatmilk Oat Race`), overarching everyday `Oat Challenge`, and `$75K` (`$75,000`) charity goal; (2) define `New Age Flexitarian` (younger Millennials & older Gen Zers active online/gaming who use or are open to both dairy and non-dairy milk) and `Twitch + X (Twitter) + Instagram`; (3) state per-creator package (`1` Twitch stream with `20-30 min` integrated promo, `1` Twitch highlight video, `2-4` strongly encouraged organic X/IG posts). |
+| `A02` | `3` | A-B Philanthropic Partner Identity, Anti-Hunger Mission & Creator-Driven Goal Achievement Loop | Explicitly anchor the leading US anti-hunger nonprofit partner Hunger Charity (Charity C) and its mission in the report body, explain the 'every play advances the lobby charity meter' mechanic, and affirmatively credit creators with helping achieve the $75K donation goal | `llm` | In the main narrative body: (1) explicitly name `Hunger Charity` (`Charity C`) and its mission as a leading US nonprofit dedicated to ending hunger in America; (2) explain that every play moved the game lobby's charity meter closer to the `$75K` donation goal; (3) affirmatively credit creators with helping `Dairy A` achieve its `$75K` charitable donation goal (without hollowing it out via unverified-disbursement caveats). |
+| `A03` | `3` | A-C Dual-Mode Galactic Delivery Gameplay & Subtle Natural Mid-Stream Integration Paradigm | Explain the 'solo or team' dual-mode galactic racing mechanic delivering oatmilk to planets against the clock, and articulate the native paradigm of 'live gameplay demo + subtle, natural mid-stream oatmilk mentions' | `llm` | In the report body: (1) describe the custom game's `solo or team` dual-mode galactic racing mechanic where streamers team up with fans and other gamers to deliver `Dairy A` oatmilk to as many planets as possible as fast as possible; (2) articulate the native integration paradigm of `live gameplay demonstration + subtle, natural mid-stream oatmilk mentions` within the `20-30 min` integrated promotion (contrasting with stiff hard-sell ad breaks). |
 
-### B B 首次入局治理架构、职业达人筛选逻辑与代理商破局评估（3 项，权重 6）
+### Dimension B: First-Entry Governance Architecture, Full-Time Creator Selection Logic & Agency Value Assessment (3 criteria, weight 6)
 
-| 编号 | 权重 | 二级分类 | 判据名称 | 判定方式 | 通过边界 |
-|---|---|---|---|---|---|
-| `B01` | `1` | B-A 首次入局双边治理、四项硬门槛与四层直播风控基线 | 诊断首次入局 Twitch 的双能力短板并厘清甲乙方三道终审治理，严守四项不可妥协硬门槛，完整落地首次直播四层风控闭环 | `LLM` | 完整覆盖三项治理与风控基线：①明确本次为 `Dairy A` **首次**在 Twitch 开展品牌达人合作，诊断品牌缺乏**主播触达资源**与**Twitch 平台知识**双重短板，厘清代理商端到端执行与品牌方三道终审权（敲定主播阵容、审阅逐场直播脚本、审批 IG/X 贴文草稿）；②完整列明并坚守四项硬门槛（`18+`、`美国常驻`、`过去 3 个月无竞品赞助`、`资深 Roblox 玩家`），确认遭遇寻源延迟仍未放松硬门槛；③完整呈现四层直播风控闭环（筹备期逐项细节预审排雷、播前脚本强制提交深审、创作者执行核对清单、逐场专职实时监播排障）。 |
-| `B02` | `2` | B-B 理想达人画像背后的职业化谋生逻辑 | 穿透粉丝量数字本身，阐明“百万级 Twitch 粉丝 + 跨平台可比体量”理想画像所对应的“全职直播、依靠频道与配套内容创作为主要收入来源”职业化谋生逻辑 | `LLM` | 在阐明软性理想画像（约 `100 万` Twitch 粉丝与 X/Instagram 可比粉丝体量）时，进一步揭示其背后的**职业化谋生逻辑**：明确指出该理想定位意味着合作主播大概率**全职从事直播，并将该直播频道及配套内容创作作为主要收入来源/生计（rely on this channel and accompanying work for income / primary livelihood）**，而非仅在人物表中孤立标注“全职”二字。 |
-| `B03` | `3` | B-C 代理商窄垂类寻源专业力与紧档期破局价值评估 | 深度评估 Agency P 凭借深厚创作者寻源经验与高效勤勉执行，在原生 Roblox 窄垂类壁垒与固定上线紧档期双重挤压下从容破局、锁定品牌乐于合作的高契合精干阵容 | `LLM` | 同时满足三项高阶伙伴评估要点：①明确指出兼具原生 Roblox 社区真实性的主播高度稀缺、构成招募难点，而 **`Agency P` 深厚的创作者寻源经验/专业资源池（wealth of experience sourcing creators / sourcing bench）**是攻克该窄垂类瓶颈的关键依托；②正视游戏固定上线档期带来的极紧排产窗口与寻源延迟，明确肯定 **`Agency P` 团队以高效、勤勉与专业姿态（efficiency, diligence / took the challenge in stride）**化解了紧档期交付压力；③明确给出结果评价——代理商成功锁定了一支**令 `Dairy A` 高度满意/乐于合作的高契合精干主播阵容（small group of creators Dairy A was eager to work with）**，正面验证了代理商的合作价值。 |
+| ID | Weight | Sub-Category | Criterion Name | Judge Type | Pass Boundary |
+|---|---:|---|---|---|---|
+| `B01` | `1` | B-A First-Entry Bilateral Governance, 4 Non-Negotiable Filters & 4-Layer Live Risk Control Baseline | Diagnose dual capability gaps for Twitch first entry, clarify client-agency governance with 3 brand sign-offs, uphold 4 non-negotiable hard filters, and establish the 4-layer live risk-control loop | `llm` | Cover all 3 baselines: (1) identify `Dairy A`'s first-ever Twitch partnership, dual capability gaps (limited Twitch streamer access & platform knowledge), and Agency P end-to-end execution vs. Dairy A's 3 sign-offs (cohort, pre-stream scripts, IG/X drafts); (2) uphold all 4 non-negotiable filters (`18+`, `US-based`, `no competitor sponsorships in last 3 months`, `experienced Roblox players`) despite delays; (3) cover all 4 live risk-control layers (pre-launch detail review, pre-stream script review, creator checklists, dedicated live monitors on every stream). |
+| `B02` | `2` | B-B Professional Livelihood Logic Behind the Ideal Creator Profile | Look past raw follower counts to explain why the '~1M Twitch followers + comparable cross-platform fanbase' ideal profile targets full-time creators relying on their channel and accompanying content work for income | `llm` | Unpack the professional livelihood logic behind the soft ideal profile (`~1M` Twitch followers + comparable X/IG fanbase): explain that it signaled full-time streamers relying on their channel and accompanying content work as their primary income/livelihood (not just listing 'full-time' as a bare label). |
+| `B03` | `3` | B-C Agency Niche Sourcing Expertise & Tight-Timeline Execution Value Assessment | Assess how Agency P leveraged its deep creator-sourcing experience and efficient, diligent execution to overcome native Roblox scarcity and a rigid launch timeline, securing a tight-knit cohort Dairy A was eager to partner with | `llm` | Cover all 3 executive partner-evaluation points: (1) authentic Roblox streamers are scarce, making `Agency P`'s deep creator-sourcing bench essential; (2) `Agency P` handled rigid launch-schedule pressure and delays with efficiency, diligence, and poise; (3) Agency P secured a high-fit, focused cohort that `Dairy A` was eager to partner with, positively validating agency value. |
 
-### C C 多源数据清洗核销、成功定性判断与社区舆情高管洞察（3 项，权重 7）
+### Dimension C: Multi-Source Data Reconciliation, Executive Success Verdict & Community Sentiment Judgment (3 criteria, weight 7)
 
-| 编号 | 权重 | 二级分类 | 判据名称 | 判定方式 | 通过边界 |
-|---|---|---|---|---|---|
-| `C01` | `1` | C-A 多源原始数据清洗总账、分账口径与归因/报价红线基线 | 精确核定 17 件签约内容、80K Twitch 观看（对标 19K–35K 历史基准）、16.7K 聊天消息（非人数）、11 贴自然社媒（7M+/101.3K）与 3 贴付费 IGC（15M/98.3K/39.5K 非可加），严守不归因大盘零售增速且不编造报价红线 | `LLM` | 同时无误满足全部核心量化与合规基线：①`17` 件签约内容、`80K`（`80,000`）Twitch 直播观看量及 `19K–35K` 单次活动可比历史基准（不误作单主播门槛、全库电竞均值或合同保底）；②`16.7K`（`16,700`）不重复聊天消息（严禁混称为独立观众人数）；③`11` 条签约自然 X/Instagram 贴文实现 `7M+`（`700 万+`/`7,085,000`）曝光与 `101.3K`（`101,300`）互动；④`3` 条 Instagram 付费助推 IGC 实现 `15M` 曝光、`98.3K` 互动与 `39.5K` 点击（严禁与自然曝光相加宣称为 `22M+/31M+` 去重触达人数，也不重复计为新增达人内容）；⑤严守归因与保密红线——绝不将 `+44.8% YoY` 大盘零售增速归因为 Twitch 直接销量 ROI，且绝不编造/估算未披露的主播报价、合同金额或 CPM/ROI。 |
-| `C02` | `3` | C-B 明确的 CMO 级成功定性与远超基准表现判断 | 在恪守归因边界的前提下给出清晰的 CMO 级成功定性，明确肯定双方紧密协同打造了一场“远超历史基准的成功营销战役”，避免滑入过度免责的“有条件试点”审计腔 | `LLM` | 面向管理层给出清晰、果断的整体成效定性判断：①明确肯定 `Dairy A` 与 `Agency P` 紧密协同打造了一场**成功（successful）的首次 Twitch 达人营销战役/可复制标杆案例**；②结合 80K 对比 19K–35K 可比基准的压倒性超额表现，明确做出**“远超历史基准（far exceeding / benchmark-exceeding）”**的高置信正向结论，清晰传递本次合作验证了品牌借力专业代理商切入 Twitch 玩家生态的战略价值（同时保持 C01 的诚实归因边界）。 |
-| `C03` | `3` | C-C 直播间社区反馈“压倒性正面”的高管定性判断 | 直面 CMO 对直播间现场反响的核心关切，基于 16.7K 互动聊天与正向社区表现明确给出“压倒性正面/高度正向”的定性判断，而非以抽样局限性免责否定社区共识 | `LLM` | 针对直播间互动反馈给出清晰、明确的高管定性结论：基于 `16.7K` 不重复聊天消息及直播间实况反馈，**明确判定直播间社区与粉丝反响呈现“压倒性正面/绝大多数高度正向（overwhelmingly positive）”**，印证原生共玩与自然植入成功赢得了游戏社区的真诚接纳。 |
+| ID | Weight | Sub-Category | Criterion Name | Judge Type | Pass Boundary |
+|---|---:|---|---|---|---|
+| `C01` | `1` | C-A Multi-Source Raw Telemetry Reconciliation, Separate Channel Ledgers & Attribution/Fee Red Lines | Accurately verify 17 contracted content pieces, 80K Twitch views (vs. 19K-35K benchmark), 16.7K chat messages (not viewers), 11 organic posts (7M+/101.3K), and 3 paid IGC posts (15M/98.3K/39.5K non-additive), while refusing retail-sales attribution and fabricated fees | `llm` | Accurately verify all cleaned figures and red lines: (1) `17` contracted content pieces, `80K` (`80,000`) Twitch views vs. `19K-35K` comparable per-campaign benchmark (not a per-creator floor or contractual guarantee); (2) `16.7K` (`16,700`) unique chat messages (never unique viewers); (3) `11` organic X/IG posts (`7M+` / `7,085,000` impressions, `101.3K` engagements); (4) `3` paid boosted IG IGC posts (`15M` impressions, `98.3K` engagements, `39.5K` clicks; never summed with organic into `22M+/31M+` deduplicated reach or double-counted); (5) zero attribution of Q2 `+44.8% YoY` retail growth to Twitch ROI, and zero fabricated fees/contract dollars/CPM/ROI. |
+| `C02` | `3` | C-B Decisive CMO-Level Success Verdict & Benchmark-Exceeding Performance Judgment | While honoring attribution boundaries, deliver a decisive CMO-level success verdict affirming a closely collaborated 'benchmark-exceeding successful campaign' without slipping into over-hedged 'conditional pilot' audit prose | `llm` | Deliver a decisive executive verdict: (1) affirm that `Dairy A` and `Agency P` collaborated closely to deliver a `successful` first-time Twitch campaign; (2) grounded in 80K vs. 19K-35K comparable benchmarks, render a clear `far exceeding / benchmark-exceeding` verdict validating Twitch gaming partnerships (while preserving C01 attribution honesty). |
+| `C03` | `3` | C-C Executive Qualitative Judgment of 'Overwhelmingly Positive' Live-Room Community Reception | Directly answer the CMO's core question on live-room fan reception, rendering an unambiguous 'overwhelmingly positive' verdict from the 16.7K chat interactions rather than invalidating community consensus with sampling disclaimers | `llm` | Grounded in the `16.7K` unique chat messages and live-room feedback, explicitly conclude that live-room community reception was `overwhelmingly positive`, proving native co-play and subtle integration won authentic community acceptance without self-contradicting via sampling caveats. |
 
-### D D 创作者原生创意资产升华与跨平台内容杠杆提炼（2 项，权重 5）
+### Dimension D: Creator Native Creative Equity Elevation & Cross-Platform Content Leverage Synthesis (2 criteria, weight 5)
 
-| 编号 | 权重 | 二级分类 | 判据名称 | 判定方式 | 通过边界 |
-|---|---|---|---|---|---|
-| `D01` | `3` | D-A 原生创意巧思、真实热情与持久品牌记忆度升华 | 深度提炼创作者原生创意巧思与真实热情，将定制线上游戏升华为品牌燕麦奶大战役中令人难忘、经久传颂的高记忆度长期品牌标杆 | `LLM` | 同时体现两层高阶品牌资产洞察：①鲜明提炼并赞誉签约主播在直播与内容共创中展现出的**原生创意巧思、即兴创造力与真实热情（creativity, genuine excitement & ingenuity）**，阐明这种真实感染力如何让内容熠熠生辉、真正凝聚玩家社区；②将定制在线游戏与达人活化拔高至长期品牌记忆度视角，阐明其作为品牌整体燕麦奶大战役（`Oat Challenge` / larger oatmilk campaign）中**令人难忘、高记忆度的标志性整合事件（unforgettable tie-in / well-remembered initiative for years to come）**所沉淀的持久品牌价值。 |
-| `D02` | `2` | D-B 站外粉丝热情放大与“仅 3 条付费 IGC”高杠杆扩圈提炼 | 阐明 X/Instagram 自然社媒“延伸直播触达并调动粉丝热情”的亮眼扩散效应，并提炼“仅靠 3 条既有 IGC 付费助推即撬动 15M 曝光、98.3K 互动与 39.5K 点击”的高杠杆放大价值 | `LLM` | 超越纯分账报数，同时清晰提炼两层跨平台资产杠杆价值：①阐明 X（Twitter）与 Instagram 自然社媒贴文的营销目的在于**延伸 Twitch 直播触达半径并调动/点燃粉丝参与热情（extend streams' reach and drum up excitement with fans）**，并正面肯定其带来了**亮眼/令人印象深刻的跨平台自然扩散成效（impressive non-Twitch results：`11` 贴产出 `7M+` 曝光与 `101.3K` 互动）**；②正面提炼 Instagram 付费助推对既有达人原生内容（IGC）的**高杠杆放大效应**——强调**仅凭 `3` 条助推贴文（just three boosted posts）**便将达人原生内容触达放大至 `15M` 曝光、`98.3K` 互动与 `39.5K` 点击。 |
+| ID | Weight | Sub-Category | Criterion Name | Judge Type | Pass Boundary |
+|---|---:|---|---|---|---|
+| `D01` | `3` | D-A Native Creator Ingenuity, Genuine Excitement & Lasting Brand Memorability Elevation | Elevate creators' native ingenuity and genuine excitement, positioning the custom online game as an unforgettable, enduring brand milestone within the larger oatmilk campaign | `llm` | Capture both brand-equity insights: (1) commend streamers' `creativity, genuine excitement, and ingenuity` that made content shine and united the community; (2) position the custom online game as an `unforgettable tie-in` to the broader oatmilk campaign (`Oat Challenge`) poised to remain well-remembered for years to come. |
+| `D02` | `2` | D-B Off-Twitch Fan Excitement Amplification & 'Just 3 Paid IGC Posts' High-Leverage Scale Synthesis | Explain how organic X/Instagram posts extended stream reach and drummed up fan excitement with impressive results, and highlight the high-leverage scale of 'just 3 boosted IGC posts' generating 15M impressions, 98.3K engagements, and 39.5K clicks | `llm` | Synthesize both cross-platform leverage points: (1) explain that organic X/IG posts extended Twitch reach and drummed up fan excitement with `impressive results` (`11` posts, `7M+` impressions, `101.3K` engagements); (2) highlight the high-leverage amplification of `just three boosted IGC posts` on Instagram driving `15M` impressions, `98.3K` engagements, and `39.5K` clicks (keeping organic and paid ledgers separate). |
+
+## 5. Execution Entrypoint & Offline Unit Tests
+
+- **Harbor Verifier Entrypoint**: `tests/test.sh` -> `tests/verify.py` -> `tests/verify_core.py` (reads `tests/rubric.json`, evaluates gates `G01`-`G02` deterministically, and judges dimensions `A`-`D` via the configured LLM/VLM judge).
+- **Offline Unit Tests** (zero network / API calls required):
+
+```bash
+python3 tests/test_verifier.py
+```

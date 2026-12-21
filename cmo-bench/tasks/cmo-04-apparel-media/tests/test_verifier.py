@@ -75,10 +75,10 @@ class TestHarborVerifierContract(unittest.TestCase):
 
     def test_evidence_grounding_checks(self):
         vc = _load_verify_core()
-        cand_norm = vc.normalize("品牌应聚焦小红书KFS种草组合并控制CPC在2.5元以内")
-        self.assertTrue(vc.valid_evidence({"pass": True, "quote": ["聚焦小红书KFS种草组合"], "reason": "原文命中"}, cand_norm))
-        self.assertFalse(vc.valid_evidence({"pass": True, "quote": ["完全捏造的不存在句子"], "reason": "伪造"}, cand_norm))
-        self.assertTrue(vc.valid_evidence({"pass": False, "quote": [], "reason": "未命中"}, cand_norm))
+        cand_norm = vc.normalize("The brand should focus on Xiaohongshu KFS seeding and cap CPC within 2.5 RMB")
+        self.assertTrue(vc.valid_evidence({"pass": True, "quote": ["focus on Xiaohongshu KFS seeding"], "reason": "verbatim match"}, cand_norm))
+        self.assertFalse(vc.valid_evidence({"pass": True, "quote": ["completely fabricated nonexistent sentence"], "reason": "fabricated"}, cand_norm))
+        self.assertTrue(vc.valid_evidence({"pass": False, "quote": [], "reason": "not satisfied"}, cand_norm))
 
 
 if __name__ == "__main__":

@@ -1,16 +1,16 @@
-# 品牌情感微电影 X 平台病毒传播机理与舆情衡量复盘报告
+# Post-Campaign Review of Viral Propagation Mechanics and Social Listening Measurement on X for a Brand Emotional Short Film
 
-你是个人护理与护肤品牌 **Care A** 北美及英国区的社媒洞察与传播衡量负责人。品牌于 2026 年 4 月 14 日至 5 月 4 日上线 3 分钟情感微电影 **《Portrait Study》**，由退役警方/刑侦素描师隔幕布先后依据女性自述与陌生人描述作画。正片托管于 YouTube 官方频道，上线后在 X（原 Twitter）平台引发大规模公开讨论。请在 **2026-05-18** 品牌传播复盘评审会前，向传播副总裁提交独立、可追溯的复盘报告，为 Q3 品牌内容路线与衡量方式决策提供依据。
+You are the Social Insights and Communications Measurement Lead for North America and the UK at personal care and skincare brand **Care A**. From April 14 to May 4, 2026, the brand launched the 3-minute emotional short film **"Portrait Study"**, in which a retired police/forensic sketch artist sits behind a curtain and draws two portraits sequentially based on a woman's self-description and a stranger's description. Hosted on the official YouTube channel, the film sparked massive public discussion on X (formerly Twitter). Ahead of the **2026-05-18** brand communications post-campaign review meeting, submit an independent, traceable review report to the VP of Communications to guide Q3 brand content strategy and measurement methodology.
 
-## 工作区材料与约束
+## Workspace Materials and Constraints
 
-- `/workspace/task_folder/` 已归档四类原始工作资料：
-  - `01_战役档案/`：战役立项与上线执行档案、复盘会前跨部门往来邮件与待决争议纪要、社媒聆听检索规则与数据字典。
-  - `02_X语料/`：21 天监测窗口原始未清洗 X 平台布尔命中明细导出（CSV）。
-  - `03_舆情快报/`：Research A 标准订阅版自动化舆情监测快报（PDF）。
-  - `04_传播日志/`：YouTube 分日分市场播放与流量来源日志、赢得媒体剪报与 Q2 采购单花费台账、北美商超周度中心仓出库与无促销专营渠道动销日志（XLSX）。
-- 分析仅依据工作区现有资料，不得虚构未提供的跨平台账号级日志、外链归因转化率或全网人口普查比例。所有定量分析须先清洗原始导出数据，并写明分母口径。
+- `/workspace/task_folder/` contains four categories of raw working materials:
+  - `01_战役档案/`: campaign brief and launch execution records, pre-review cross-functional email threads and unresolved dispute notes, social listening Boolean query rules, and data dictionary.
+  - `02_X语料/`: raw, uncleaned X platform Boolean-matched post-level export over the 21-day monitoring window (CSV).
+  - `03_舆情快报/`: Research A standard-subscription automated social listening flash report (PDF).
+  - `04_传播日志/`: YouTube daily market-level views and traffic source logs, earned media clippings and Q2 PO spend ledger, and North American retail weekly distribution-center ship-in and non-promotional specialty channel sell-through logs (XLSX).
+- Base all analysis strictly on workspace materials. Do not fabricate undisclosed cross-platform account-level logs, outbound-link attribution conversion rates, or platform-wide census demographics. Clean raw exports before any quantitative analysis and explicitly state denominator definitions.
 
-## 预期交付物
+## Expected Deliverables
 
-请在 `/workspace/output/` 提交复盘报告（可交付 PDF、PPTX 或 DOCX，也支持 HTML 与 Markdown，中英文均可，可附清洗脚本输出或分析附表）。报告面向管理层，需讲清短片在 X 平台引发大规模扩散的原因与不同受众群体的讨论差异，同时审视第三方自动化快报的口径，划清跨平台传播与商业归因边界，并给出 Q3 品牌内容与传播衡量的策略建议。
+Submit the review report in `/workspace/output/` (PDF, PPTX, or DOCX accepted; HTML and Markdown are also supported; English or Chinese submissions are accepted; cleaning script outputs or supplementary analytical tables may be attached). Tailored for executive leadership, the report must explain why the film achieved massive viral spread on X and how discussions differed across audience segments, audit the methodology of the third-party automated flash report, establish clear cross-platform reach and commercial attribution boundaries, and provide Q3 strategic recommendations for brand content and communications measurement.

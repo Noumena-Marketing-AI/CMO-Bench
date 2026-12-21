@@ -4,16 +4,16 @@ artifacts = ["/workspace/output"]
 [task]
 name = "cmo-bench-official-v1.0/cmo-06-beauty-seeding"
 version = "1.0.0"
-description = "护肤乙 Y25 女王节小红书品牌种草规划。根据两款产品的购买与搜索差异，安排节日投放和内容节奏。"
+description = "Y25 Women's Day Xiaohongshu brand seeding plan for Skincare Brand B. Align holiday media allocation and content pacing with distinct first-party purchase and search dynamics across two hero SKUs."
 authors = [{ name = "CMO-Bench" }]
 keywords = ["skincare-b", "xhs", "seeding", "kfs", "llm-as-judge"]
 
 [metadata]
 category = "content-strategy"
-domain = "媒介策略与投放规划"
-stage = "投前"
-channel = "小红书"
-delivery = "种草规划演示稿，采用 PDF 或 16:9 PPTX。"
+domain = "Media Planning"
+stage = "Pre-Campaign"
+channel = "Xiaohongshu"
+delivery = "Brand seeding strategy presentation deck in PDF or 16:9 PPTX format."
 
 [verifier]
 timeout_sec = 5400.0

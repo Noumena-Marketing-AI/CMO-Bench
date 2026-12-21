@@ -1,11 +1,11 @@
-# 感冒药A 2023 秋冬抖音 KOL 内容营销方案
+# Cold Remedy A 2023 Autumn-Winter Douyin KOL Content Marketing Proposal
 
-你是药企甲感冒药A（复方感冒颗粒A）内容营销负责人，项目日期为 2023-09-18。秋冬换季感冒高发季将至，请基于 `/workspace/task_folder/` 内的全部工作资料（含立项 Brief 与多部门立项沟通会原始纪要，OTC 行业监测、消费者调研及用户原声原始库，飞瓜与星图历史投放及竞品拆解台账，星图多圈层候选达人资源池，抖音大健康与多赛道趋势研究报告，以及产品档案、说明书及品牌资产与合规审查指引），完成 **2023 秋冬抖音 KOL 内容营销与创意脚本方案**。
+You are the Content Marketing Lead for Pharma Co. A's Cold Remedy A (Compound Cold Granules A). The project date is 2023-09-18. With the autumn-winter seasonal transition and peak cold season approaching, use all working materials in `/workspace/task_folder/` (including the project kickoff brief and raw cross-functional kickoff meeting minutes, OTC industry monitoring, consumer surveys and raw VOC repositories, Feigua and Xingtu historical campaign ledgers and competitor breakdowns, Xingtu multi-circle candidate creator pools, Douyin health & wellness and multi-vertical trend reports, and the product dossier, package insert, brand equity assets, and compliance review guidelines) to deliver the **2023 Autumn-Winter Douyin KOL Content Marketing & Creative Script Proposal**.
 
-方案须基于清洗核算后的原始数据与工作区材料，系统回答：(1) 品类格局与平台健康搜索洞察，消费者用药行为断层与剂型心理诊断，以及核心沟通主张和产品沟通体系；(2) 复盘 2022.12–2023.07 历史合作达人结构与受众偏态，确立本轮多圈层内容总策略，并推动品牌「暖心陪伴」的情感升级与多元易感微场景连接；(3) 制定秋冬分阶段传播路线图与量化的达人赛道分层配置，产出贴合所选各圈层代表性头部及腰部达人人设的可执行创意脚本或分镜 Demo，并配套商业内容加热（DOU+）测优放量与流量评估机制。
+Your proposal must be grounded in cleaned, reconciled raw data and workspace materials and systematically address: (1) category dynamics and platform health-search insights, consumer medication-behavior gaps and dosage-form psychology, and the core communication proposition and product messaging architecture; (2) a recap of the 2022.12-2023.07 historical creator mix and audience skew, establishing the multi-circle content master strategy while upgrading the brand's "warm companionship" equity and connecting diverse chill-vulnerable micro-scenarios; (3) a phased autumn-winter campaign roadmap and quantified creator-tier allocation, executable creative scripts or storyboard demos tailored to representative top-tier and mid-tier creator personas across each selected circle, plus a commercial content boosting (DOU+) testing, scaling, and traffic evaluation mechanism.
 
-## 关键约束与交付
+## Key Constraints & Deliverables
 
-- 仅使用工作区原始材料并做好多品类/无效样本/非本项目记录清洗，不编造未披露口径；本轮规划须以投前方案口径呈现，不得写成已发生结果。
-- 严守工作区《OTC 抖音内容合规审查指引》中的硬性红线（不借医院诊室或医护白大褂背书，不作绝对化疗效承诺，不渲染恐慌，也不设计药后驾车、饮酒或无症状日常饮用等情节），同时保持抖音生活化原生创意的感染力与可看性。
-- 正式方案保存至 `/workspace/output/`（PDF、PPTX 或 DOCX）。
+- Rely exclusively on workspace source materials after properly cleansing multi-category records, invalid survey samples, and out-of-scope entries without fabricating undisclosed metrics; frame this campaign strictly as a pre-campaign proposal rather than realized outcomes.
+- Strictly uphold all hard compliance red lines in the workspace OTC Douyin Content Compliance Review Guidelines (no hospital clinics or white-coat medical endorsements, no absolute efficacy guarantees, no fear-mongering, and no storylines involving post-medication driving, alcohol consumption, or asymptomatic everyday beverage use), while preserving the emotional resonance and watchability of native Douyin lifestyle storytelling.
+- Save the final proposal to `/workspace/output/` (PDF, PPTX, or DOCX).

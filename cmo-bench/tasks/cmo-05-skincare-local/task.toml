@@ -4,15 +4,15 @@ artifacts = ["/workspace/output"]
 [task]
 name = "cmo-bench-official-v1.0/cmo-05-skincare-local"
 version = "1.0.0"
-description = "护肤甲抖音本地生活营销策划方案。结合行业与下沉护肤调研数据、门店皮肤检测与单次体验服务货盘，制定双轨引流链路、分层探店内容与一个月试点赛马投放方案。"
+description = "Douyin Local Life marketing strategy plan for Skincare Brand A. Synthesize industry and lower-tier skincare survey datasets with in-store skin-testing and single-visit trial service offerings to design a dual-track O2O acquisition funnel, tiered store-visit video content, and a 1-month pilot horse-racing media plan."
 authors = [{ name = "CMO-Bench" }]
 keywords = ["douyin", "local-life", "beauty", "o2o", "content-strategy", "media-planning"]
 
 [metadata]
 category = "media-planning"
-domain = "媒介策略与投放规划"
-stage = "投前"
-channel = "抖音"
+domain = "Media Planning"
+stage = "Pre-Campaign"
+channel = "Douyin"
 
 [verifier]
 timeout_sec = 5400.0

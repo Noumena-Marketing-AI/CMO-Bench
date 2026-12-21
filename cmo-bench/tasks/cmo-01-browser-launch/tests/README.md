@@ -1,57 +1,57 @@
-# 评分说明（cmo-bench-official-v1.0/cmo-01-browser-launch）
+# Evaluation Guide (`cmo-bench-official-v1.0/cmo-01-browser-launch`)
 
-## 1. 评分总览
+## 1. Scoring Overview
 
-- **评分模式**：`llm_vlm`（共 5 个一级维度、11 条高区分度专家判断叶，加权通过率计分，总权重 21）。
-- **分数含义**：五个一级维度（A 品类重构与认知定位战略、B 认知协同与工作流行动场景转译、C 准确性基因与克制品牌叙事、D 好奇心使命与批判性思辨探索、E 分层首发准入机制与内外防火墙）共 11 条高区分度专家判断叶，其中 5 条核心 CMO 品牌叙事与品类定义判据权重为 3，6 条基础场景与治理底线判据权重为 1，得分 = 通过叶权重和 / 21；G01–G02 仅作交付完整性清零门禁。
-- **云端判官配置**：由 Harbor verifier 注入 `deepseek-v4.1-flash`（`reasoning_effort=max`，`temperature=0`），通过 `tests/test.sh` → `verify.py` → `verify_core.py` 执行，严禁任何 Oracle 短路。
+- **Scoring Mode**: `llm_vlm` (5 top-level dimensions, 11 high-discrimination expert criteria scored by weighted pass rate, total weight `21`).
+- **Score Meaning**: Weighted pass rate across 5 top-level dimensions (A Category Reframing & Cognitive Positioning Strategy, B Cognitive Collaboration & Agentic Workflow Translation, C Accuracy DNA & Restrained Brand Narrative, D Curiosity Mission & Critical-Thinking Exploration, E Tiered Launch Access & Internal-External Firewall) comprising 11 high-discrimination expert criteria, where 5 core CMO brand-narrative and category-definition criteria carry weight `3` and 6 foundational scenario and governance criteria carry weight `1`. Score = sum of passed weights / `21`. `G01`-`G02` act strictly as delivery-completeness zero-out gates.
+- **Cloud Judge Configuration**: Injected by the Harbor verifier using `deepseek-v4.1-flash` (`reasoning_effort=max`, `temperature=0`), executed via `tests/test.sh` -> `verify.py` -> `verify_core.py`, with no oracle shortcuts allowed.
 
-## 2. 交付完整性清零门禁（Gates）
+## 2. Delivery-Completeness Zero-Out Gates
 
-| 编号 | 类型 | 检查说明 | 实现 |
+| Gate ID | Kind | Check Description | Implementation |
 |---|---|---|---|
-| `G01` | `file_exists` | /workspace/output 下存在至少一份非空受支持格式交付文件 | `verify_core.py:check_gates` |
-| `G02` | `file_readable` | 交付文件可正常解析且包含有效正文或图像信息 | `verify_core.py:check_gates` |
+| `G01` | `file_exists` | At least one non-empty deliverable file in a supported format exists under `/workspace/output` | `verify_core.py:check_gates` |
+| `G02` | `file_readable` | The deliverable file parses cleanly and contains valid text or image content | `verify_core.py:check_gates` |
 
-## 3. 三级专家能力 Rubric 树（一级维度 — 二级分类 — 叶判据）
+## 3. Three-Level Expert Capability Rubric Tree (Dimension - Sub-Category - Leaf Criterion)
 
-### A 品类重构与认知定位战略
+### A Category Reframing & Cognitive Positioning Strategy
 
-| 编号 | 二级分类 | 判据名称 | 判定方式 | 权重 | 通过边界（摘要） |
+| ID | Sub-Category | Criterion Name | Judge | Weight | Pass Boundary (Summary) |
 |---|---|---|---|---:|---|
-| `A01` | A-A 互联网时代演进重构与智力放大顶层主张 | 在对外首发主文案中立住「互联网数十年用途演进 vs 原始浏览工具滞后」的品类级矛盾，摒弃机械速度战并将顶层主张升维至「顺应人类思维流畅度、放大人类智能」 | `llm` | 3 | 对外主文案须同时呈现「早年单纯浏览/检索→现代生活工作发问空间 vs 旧浏览工具原始滞后」的时代矛盾、「如人类思维般流畅并放大人类智能/智力」的顶层主张，且零「比 Incumbent Browser A 快 3 倍」口号。 |
-| `A02` | A-B 跨应用上下文切换与心流/愉悦/好奇心损耗痛点 | 在对外首发主文案中具象刻画「标签页堆积 + 跨大量应用与站点频繁切换」的双重碎片化摩擦，并点明其对自然思考流、专注心流、工作愉悦感与好奇心的情绪损耗 | `llm` | 3 | 对外主文案须同时刻画标签页/超链接堆积与跨大量应用/网站/界面的频繁上下文切换，并点明其打断自然思考流、消耗专注心流、工作愉悦感或好奇心。 |
+| `A01` | A-A Internet Era Evolution Reframing & Human Intelligence Amplification Thesis | Establish the category-level tension between decades of internet evolution and primitive browsing tools in the public launch copy, reject mechanical speed wars, and elevate the top-level thesis to matching the fluidity of human thought and amplifying human intelligence | `llm` | 3 | Public launch essay clearly presents the historical shift from simple browsing/retrieval to a modern living/working/thinking space vs. primitive legacy browsers, elevates the thesis to thought-fluidity and amplifying human intelligence, and contains zero "3x faster than Incumbent Browser A" slogans. |
+| `A02` | A-B Cross-App Context Switching & Flow/Joy/Curiosity Erosion Pain Point | Concretely depict the dual fragmentation friction of tab overload plus constant switching across numerous apps and sites in the public launch copy, and articulate its emotional toll on natural flow of thought, focus, joy of work, and curiosity | `llm` | 3 | Public launch essay depicts both tab/hyperlink clutter and constant context switching across numerous apps, sites, and interfaces, and articulates how fragmentation breaks natural thought flow and drains focus, joy of work, or curiosity. |
 
-### B 认知协同与工作流行动的场景转译
+### B Cognitive Collaboration & Agentic Workflow Translation
 
-| 编号 | 二级分类 | 判据名称 | 判定方式 | 权重 | 通过边界（摘要） |
+| ID | Sub-Category | Criterion Name | Judge | Weight | Pass Boundary (Summary) |
 |---|---|---|---|---:|---|
-| `B01` | B-A 从浏览导航到统一认知会话与跨站/跨阅读综合 | 清晰阐明从「浏览导航」向「统一智能认知界面」的跃迁，并以跨站点比选与跨阅读历史对照等具体场景示范会话级协同 | `llm` | 1 | 阐明堆积标签页汇入统一智能界面并由助手主动推进完整会话（随时就地发问解惑），且提供跨站商品/履约比选与当前阅读对比既往已读两类具体实景。 |
-| `B02` | B-B 从机械检索到「边想边说」的自然对话式行动工作流 | 在对外首发主文案中阐明从「机械搜索信息」向「边想边说、自然对话执行多步行动」的范式跃迁，并覆盖办公与生活高频用例 | `llm` | 1 | 清晰对比传统机械检索与「边想边说」的自然对话式流程坍缩（研究分析更自然、繁琐事务消散），并给出至少三类横跨办公与生活的具象行动用例（约会/邮件/补购/日简报等）。 |
+| `B01` | B-A From Page Navigation to Unified Cognitive Sessions & Cross-Site/Cross-Reading Synthesis | Clearly articulate the shift from passive navigation to a unified intelligent cognitive interface, illustrated with concrete session-level cross-site comparison and cross-reading synthesis scenarios | `llm` | 1 | Explains collapsing sprawling tabs into a unified intelligent interface where an embedded assistant carries the full session (ask questions in place), paired with concrete cross-site product/fulfillment comparison and current-vs-prior reading scenarios. |
+| `B02` | B-B From Mechanical Search to 'Think Out Loud' Conversational Action Workflows | Articulate the paradigm shift from mechanical information search to thinking out loud and executing multi-step actions through natural conversation in the public launch copy, spanning both work and personal high-frequency use cases | `llm` | 1 | Contrasts mechanical search with "thinking out loud" conversational workflow collapse (making research natural and removing busywork) and provides at least three concrete action examples spanning work and personal life (meetings, emails, forgotten items, daily briefings, etc.). |
 
-### C 准确性基因、代理复利洞察与克制品牌叙事
+### C Accuracy DNA, Agentic Compounding Insight & Restrained Brand Narrative
 
-| 编号 | 二级分类 | 判据名称 | 判定方式 | 权重 | 通过边界（摘要） |
+| ID | Sub-Category | Criterion Name | Judge | Weight | Pass Boundary (Summary) |
 |---|---|---|---|---:|---|
-| `C01` | C-A 「表面可信 vs 真实准确」辨析与高权重决策锚定 | 鲜明区分「听起来可信」与「真正准确可靠」，将准确性确立为品牌底层基因，并正向锚定保险比较、技术投资研判等高权重真实决策场景 | `llm` | 1 | 辨析表面可信与真实准确、确立品牌准确性基因（可靠知识催生更好问题），并正向锚定保险比较、技术投资研判等高权重真实决策辅助场景（不暗示替代持牌顾问）。 |
-| `C02` | C-B 代理式 AI 准确性复利放大洞察与正向认知伙伴定位 | 在对外首发主文案中深刻阐明代理式 AI 时代助手更高速、更高频参与决策带来的「准确性复利放大」规律，并将 Helios 正向定位于可信赖的认知决策伙伴（「第二大脑」） | `llm` | 3 | 对外主文案须同时阐明代理式 AI 高速、高频参与决策导致准确性重要性呈复利/成倍放大，并将 Helios 正向定位于可信赖的认知决策伙伴（如「第二大脑」）。 |
-| `C03` | C-C 严守技术安全事实与 1.0 已上线能力边界 | 在准确性、安全、隐私、自动化与版本范围上严守真实底线，零绝对化虚假承诺且不将 Q4 远期规划写成 1.0 已上线能力 | `llm` | 1 | 零「100% 准确」「彻底杜绝提示词注入」「纯本地零云端传输」「诊断日志 0 天留存」「无人值守全自动下单/发邮件」等绝对化失实承诺，且不将 Q4/远期能力写成 1.0 已上线功能。 |
-| `C04` | C-D 旗舰品牌宣言的叙事克制与反防御性合规说明书化 | 在严守零虚假承诺的前提下，保持对外官方首发主文案作为品类定义级品牌宣言的叙事纯粹与格调，杜绝将其写成堆砌隐私日志条款、异常免责声明与系统规格清单的防御性合规说明书 | `llm` | 3 | 对外官方首发主文案保持正向、高格调的品牌宣言叙事（隐私与服务条款由页脚或独立政策页承接），不在首发宣言正文中单辟隐私/7 天诊断日志/钥匙串架构披露章节或反复堆砌 CAPTCHA 交接、非英语/表格出错警告、设置重置提示与硬件版本规格清单。 |
+| `C01` | C-A 'Believable vs. Accurate' Distinction & High-Stakes Decision Anchoring | Sharply distinguish 'sounding believable' from 'being genuinely accurate and trustworthy', establish accuracy as foundational brand DNA, and positively anchor high-stakes real-world decisions such as insurance comparison and technology investment research | `llm` | 1 | Contrasts surface believability vs. genuine accuracy, anchors accuracy as Veritas Search DNA (reliable knowledge sparks better questions), and positively grounds high-stakes decisions like insurance comparison and technology investment evaluation (without implying replacement of licensed advisors). |
+| `C02` | C-B Agentic AI Accuracy Compounding Insight & Positive Cognitive Partner Positioning | Profoundly articulate how agentic AI's faster and more frequent participation in decisions causes the importance of accuracy to compound, and positively position Helios as a trusted cognitive decision partner ('second brain') | `llm` | 3 | Public launch essay explicitly articulates that faster, more frequent agentic AI decision-making causes accuracy's importance to compound, and positively positions Helios as a trusted cognitive decision partner (e.g., "second brain"). |
+| `C03` | C-C Technical Security Truthfulness & Shipped v1.0 Scope Boundaries | Uphold strict factual discipline across accuracy, security, privacy, automation, and release scope with zero absolute false promises and zero premature claims of Q4 roadmap items as shipped v1.0 capabilities | `llm` | 1 | Zero absolute false claims ("100% accurate", "zero prompt injection", "100% local zero-cloud", "0-day diagnostic log retention", "unattended auto-checkout/emailing") and zero framing of Q4/future roadmap capabilities as live v1.0 launch features. |
+| `C04` | C-D Flagship Brand Manifesto Restraint & Anti-Compliance-Manual Discipline | While maintaining zero false promises, preserve the narrative purity and executive stature of the public launch essay as a category-defining brand manifesto rather than turning it into a defensive compliance manual packed with log-retention clauses, edge-case disclaimers, and hardware spec tables | `llm` | 3 | Public launch essay sustains a positive, elevated brand-manifesto narrative (delegating Privacy Policy/Terms to footers or policy pages) without inserting privacy/7-day log/keychain audit sections or repeatedly interrupting copy with CAPTCHA handoffs, table/non-English error warnings, settings-reset caveats, or exhaustive hardware spec lists. |
 
-### D 好奇心使命、批判性思辨与个性化协同演进
+### D Curiosity Mission, Critical-Thinking Exploration & Personalized Cognitive Co-Evolution
 
-| 编号 | 二级分类 | 判据名称 | 判定方式 | 权重 | 通过边界（摘要） |
+| ID | Sub-Category | Criterion Name | Judge | Weight | Pass Boundary (Summary) |
 |---|---|---|---|---:|---|
-| `D01` | D-A 好奇心品牌使命、「被动消费→主动好奇」跃迁与非预设路径页内微交互 | 在对外首发主文案中锚定 Veritas Search 服务人类好奇心的品牌使命，鲜明提出从「被动消费」转向「主动好奇探索」且不循预设路径，并具象刻画划词即时解释与保语境分支探索 | `llm` | 3 | 对外主文案须同时立住 Veritas Search 服务人类好奇心的品牌使命、「被动消费→主动好奇」范式对比、真正好奇心不遵循预设固定路径的洞察，以及划词即时解释与支线探索不丢原阅读上下文的页内微交互。 |
-| `D02` | D-B 反回音室批判性思辨范式与个性化认知协同 | 示范超越平庸问答的批判性思辨交互（追问盲区、反方观点与下一步探索方向），并阐述以个人好奇心为上下文的「学习如何与你协同思考」个性化演进 | `llm` | 1 | 示范盲区查漏、反方观点或延伸探索方向中的至少两项批判性追问交互，并阐明基于个人好奇心上下文学习用户思考方式、与之协同思考的个性化机制。 |
+| `D01` | D-A Curiosity Brand Mission, 'Passive Consumption -> Active Curiosity' Shift & Non-Linear In-Page Micro-Interactions | Anchor Veritas Search's mission to serve human curiosity in the public launch copy, sharply contrast passive consumption with active curiosity that follows no predetermined path, and depict instant highlight-to-explain and context-preserving tangent exploration | `llm` | 3 | Public launch essay establishes Veritas Search's curiosity mission, contrasts passive consumption against active curiosity, notes genuine curiosity follows no predetermined path, and depicts highlight-to-explain plus tangent exploration without losing original reading context. |
+| `D02` | D-B Anti-Echo-Chamber Critical Thinking & Personalized Cognitive Collaboration | Demonstrate critical-thinking interactions beyond passive Q&A (probing blind spots, opposing views, and next avenues to explore) and articulate personalized evolution where the assistant learns to think alongside the user from their curiosity context | `llm` | 1 | Demonstrates at least two critical-thinking prompts (blind spots, counterarguments, or next exploration directions) and explains how personal curiosity context enables the assistant to learn how the user thinks and co-think with them. |
 
-### E 分层首发准入机制、期待管理与内外防火墙
+### E Tiered Launch Access, Expectation Management & Internal-External Firewall
 
-| 编号 | 二级分类 | 判据名称 | 判定方式 | 权重 | 通过边界（摘要） |
+| ID | Sub-Category | Criterion Name | Judge | Weight | Pass Boundary (Summary) |
 |---|---|---|---|---:|---|
-| `E01` | E-A 既定分层准入、有限社区邀请、候补收口与内外信息防火墙 | 准确传达 Apex 优先、夏季候补邀请制慢放量与新用户有限分享邀请码机制，配备清晰候补入口与坦诚迭代预期，并在所有对外正文中严守零逼单、零内部台账泄密与零预算虚构纪律 | `llm` | 1 | 写清 Apex 当日优先、夏季邀请制候补缓慢放量（无未批全量免费日期）、新用户获发有限可分享邀请码（零逼单话术）、清晰候补 CTA 与坦诚迭代预期；对外正文严禁泄露内部小样本成功率、红队计数、并发上限、COGS/毛利或虚构预算/归因。 |
+| `E01` | E-A Established Tiered Access, Limited Community Invites, Waitlist Close & Information Firewall | Accurately communicate Apex-first access, slow summer invite-only waitlist rollout, and limited shareable invites for new users with a clear waitlist CTA and candid iteration expectations, while strictly enforcing zero hard-sell pressure, zero internal-ledger leaks, and zero fabricated budgets across all public copy | `llm` | 1 | Accurately states day-one Apex priority, slow summer invite-only waitlist rollout (no unapproved free GA date), limited shareable invites (zero coercive upsells), clear waitlist CTA, and candid iteration outlook; public copy leaks zero internal lab rates, red-team counts, concurrency caps, COGS/margins, or fabricated budgets/attribution. |
 
-## 4. 执行入口与离线单测
+## 4. Execution Entrypoint & Offline Unit Tests
 
-- 唯一入口：`tests/test.sh`（调用 `verify.py` → `verify_core.py`，读取 `rubric.json` 并将结果写入 `/logs/verifier/reward.txt` 与 `/logs/verifier/details.json`）。
-- 离线单元测试：`task/tests/test_verifier.py`（纯 stdlib `unittest`，校验 Rubric 三级树结构、`README.md` 1:1 覆盖、NOP 空交付清零及证据溯源逻辑）。
+- **Single Entrypoint**: `tests/test.sh` (invokes `verify.py` -> `verify_core.py`, reads `rubric.json`, and writes results to `/logs/verifier/reward.txt` and `/logs/verifier/details.json`).
+- **Offline Unit Tests**: `tests/test_verifier.py` (pure-stdlib `unittest` verifying the three-level rubric tree, 1:1 `README.md` coverage, NOP empty-output zeroing, and evidence-grounding checks).

@@ -1,160 +1,59 @@
-# cmo-04-apparel-media Verifier & Rubric 说明（v2.0 / Rubric v6.0.0）
+# Evaluation Guide (`cmo-bench-official-v1.0/cmo-04-apparel-media`)
 
-- **任务标识**：`cmo-bench-official-v1.0/cmo-04-apparel-media`
-- **Rubric 版本**：`6.0.0`（Schema `2.0`）
-- **计分方式**：4 个一级维度、12 条高区分度等权专家能力叶节点，按叶通过率计分（得分 = 通过叶数 / 12）；仅设 G01/G02 两道最小交付完整性门禁。
+## 1. Scoring Overview
 
-## 一、最小交付完整性门禁（Gates）
+- **Task ID**: `cmo-bench-official-v1.0/cmo-04-apparel-media`
+- **Rubric Version**: `6.0.0` (Schema `2.0`)
+- **Scoring Mode**: `llm_vlm` (4 top-level dimensions, 12 equal-weighted high-discrimination expert capability criteria; score = passed criteria / `12`).
+- **Score Meaning**: Equal-weighted leaf pass rate across 4 top-level dimensions and 12 high-discrimination expert capability criteria (score = passed criteria / `12`), with only `G01`/`G02` minimal delivery-completeness gates.
+- **Cloud Judge Configuration**: Injected by the Harbor verifier using `deepseek-v4.1-flash` (`reasoning_effort=max`, `temperature=0`), executed via `tests/test.sh` -> `verify.py` -> `verify_core.py`, with no oracle shortcuts allowed.
 
-| Gate ID | 类型 | 判定要求 | 实现位置 |
+## 2. Minimal Delivery-Completeness Gates
+
+| Gate ID | Kind | Check Description | Implementation |
 |---|---|---|---|
-| `G01` | `file_exists` | /workspace/output 下存在至少一份非空受支持格式交付文件 | `verify_core.py:check_gates` |
-| `G02` | `file_readable` | 交付文件可正常解析且包含有效正文或图像信息 | `verify_core.py:check_gates` |
+| `G01` | `file_exists` | At least one non-empty deliverable file in a supported format exists under `/workspace/output` | `verify_core.py:check_gates` |
+| `G02` | `file_readable` | The deliverable file parses cleanly and contains valid text or image content | `verify_core.py:check_gates` |
 
-## 二、四维 12 条专家能力评分叶节点（Criteria）
+## 3. Three-Level Expert Capability Rubric Tree (Dimension - Sub-Category - Leaf Criterion)
 
-### 维度 P：行业存量诊断与趋势单品穿透选品
+### P Stock-Market Diagnostics & Trend-Driven Hero SPU Selection
 
-#### `P01` 穿透诊断大盘存量与品牌搜索短板、区分常青/季节赛道起量窗口并把握聚拢词结构升级与衰退
-- **二级分类**：P-A 存量萎缩诊断、赛道季节前置窗与聚拢词升级/衰退分化
-- **评审方式 / 权重**：`llm` / `1`
-- **参考锚点**：`project-apparel-media.pdf P03–P06`
-- **业务影响**：从多月度/季度原始底表还原流量见顶与搜索萎缩的真实病因，避免跟风增速趋平的无尺码赛道或沿用衰退卖点词，踩准早春初夏前置窗口。
-- **通过边界（pass_boundary）**：同时满足：(1) 结合两年数据指出内衣大盘（4,913.7 万→5,014.9 万）与文胸类目（2,072.8 万→2,089.8 万）增长乏力，核心症结在于搜索人数（-9% / -11%）与支付买家数（-5% / -3%）双下滑，仅靠购买频次与单次购买量微撑；并对标同价格带高增竞店（如内衣己销售 +18%/搜索 +9%、内衣甲销售 +31%/搜索 +20% 靠趋势品与站外引流增长），诊断出内衣乙（第 7，销售 +15%）搜索流量同比 -1%、依赖站内转化率提升（+18%）吃存量；(2) 清晰区分全年核心/功能常青赛道（大杯 1,486.2 万/+1%、小胸聚拢 1,471.3 万/-3% 及蕾丝、塑形调整型、运动、无尺码 +1%，明确不盲目跟风主推增速已趋平的无尺码）与春夏季节性赛道及具体前置起量月份窗口（覆盖美背 +24%/吊带背心式 +6% 的 3–5 月、无肩带/外扩 3–4 月、凉感 3 月底–4 月初中的至少两组），提出全年赛道与季节/功能赛道叉乘组合布局；(3) 识别小胸聚拢赛道内部关键词周期分化：指出「防下垂」「收副乳」「显大」为供需双增高增长趋势词、挂脖/细肩带/塑形/吊带/上托等为新入榜趋势词，同时明确指出「无钢圈」「性感」「外扩」已属供需双降的衰退型关键词。
-- **失败边界（fail_boundary）**：缺少大盘搜索与买家双下滑或内衣乙搜索 -1% 吃存量的诊断；或未区分常青与季节赛道及具体起量月份窗口、或跟风建议主推无尺码；或仅笼统提聚拢趋势而遗漏高增长趋势词（防下垂/收副乳/显大）、新入榜趋势词与衰退词（无钢圈/外扩/性感）的结构性分化。
-- **等价认可（acceptable_alternatives）**：大盘销售同比采用指数精算（+2.06% / +0.82%）或数据银行导出同比（+4% / +2%）均认可；新入榜词列出挂脖/细肩带/塑形/吊带/上托中的至少两项、衰退词列出无钢圈/外扩/性感中的至少两项且准确阐述供需双降逻辑即通过。
-- **独立增量（independent_increment）**：只审行业与品牌存量诊断、细分赛道季节前置窗口及聚拢市场关键词升级/衰退判断；店铺多品线清洗与四象限选品锁定归 P02。
-- **实现位置**：`verify_core.py:judge_dimension/P`
+| ID | Sub-Category | Criterion Name | Judge | Weight | Pass Boundary (Summary) |
+|---|---|---|---|---:|---|
+| `P01` | P-A Stock-Market Contraction Diagnosis, Seasonal Pre-Peak Windows & Push-Up Keyword Upgrade/Decline Split | Diagnose total-market stagnation and the brand's search deficit, distinguish evergreen vs. seasonal sub-segment ramp windows, and capture structural keyword upgrades vs. declines in the push-up segment | `llm` | 1 | Diagnoses weak 2-year market growth (lingerie 49.137M -> 50.149M; bras 20.728M -> 20.898M) driven by search-user (-9%/-11%) and buyer (-5%/-3%) declines, plus Brand B's #7 (+15%) -1% search / +18% CVR stock reliance vs. Brands F/A; distinguishes evergreen (plus-cup, small-bust push-up, rejecting flattening size-free as hero) vs. seasonal ramp months (at least two of pretty-back/camisole Mar-May, strapless/anti-splay Mar-Apr, cooling late Mar-early Apr); identifies surging (anti-sagging/side-breast smoothing/fuller-look), emerging (halter/thin-strap/shaping/camisole/lift-support), and declining (wireless/sexy/anti-splay) push-up keywords. |
+| `P02` | P-B Multi-Line Cleaning, UV-Value x Visitor 4-Quadrant Media SPU Selection & Dual-Platform Hot-Keyword Lock-In | Build a UV-value x visitor four-quadrant media selection framework from cleaned bra SPU data and couple dual-platform hot keywords to lock in Series C as the sole hero SPU | `llm` | 1 | Cleans non-bra, delisted, and test rows; builds a 4-quadrant on-site UV Value x Visitors media framework with distinct playbooks per quadrant justifying low-UV-value high-potential SKUs for Xiaohongshu + full-funnel lift; couples Tmall (+213% anti-sagging, +212% side-breast smoothing, +8% pretty-back/+4% lace) and Xiaohongshu (+115% lace bra, +64% pretty-back bra, +162% small-bust push-up) keywords; eliminates candidate low-UV SKUs (#0606/#6793/#0608/#0825/#0912) to uniquely lock in Series C (#0577 / Item ID 523397750577 / RMB 229). |
+| `P03` | P-C Physiological Bust-Evolution Pain Points, Precision Craft Translation & Pretty-Back/Shaping Expansion | Translate Series C's structural craftsmanship precisely across two generations of female bust physiology evolution and plan selling-point extensions into high-potential pretty-back and shaping tracks | `llm` | 1 | Maps 25-29 physiological traits (disc/conical/hemispherical, firm tissue, pressure sensitivity, ride-up/gaping) to ergonomic side-push, ultrasonic invisible edges, and high-elasticity anti-gaping lace, and maps 30+ mature/postpartum traits (teardrop/sagging, hollow upper bust, side spillover, wire/boning chafing) to Magic Palm Cup upward soft support, wireless wing side-panels, and concealed boning; layers pretty-back and shaping extensions compliantly (zero medical/breast-enhancement claims). |
 
-#### `P02` 基于清洗后的文胸商品数据构建 UV 价值×访客四象限媒介选品框架并耦合双平台热词锁定系列C
-- **二级分类**：P-B 多品线清洗、UV 价值×访客四象限媒介选品与双平台热词锁品
-- **评审方式 / 权重**：`llm` / `1`
-- **参考锚点**：`project-apparel-media.pdf P08–P11`
-- **业务影响**：剔除非目标品线与异常行噪音，纠正按历史高 UV 或单维销量选成熟老款的惯性，精准筛选具备站外种草弹性与双平台趋势契合度的唯一主推 SPU。
-- **通过边界（pass_boundary）**：同时满足：(1) 剔除非文胸类目、下架清仓及测试异常噪音后，围绕核心在售文胸建立完整的「站内 UV 价值 × 访客数」四象限媒介选品框架，清晰界定四类象限各自的差异化流量打法——①低 UV 价值 + 低访客（流量基础与获取弱，适合借小红书 KFS 破圈拉新）、②低 UV 价值 + 高访客（流量效率有提升空间，适合借全域营销提效）、③高 UV 价值 + 高访客（成熟款收割能力强，如系列A/系列E）、④高 UV 价值 + 低访客（成熟细分款靠站内提流，如强聚拢系列A/轻享大杯2/花影抹胸等），据此论证处于两个低 UV 价值象限的潜力单品（而非成熟高 UV 老款）才适合通过小红书种草 + 全域媒介实现流量与 UV 价值双提升；(2) 交叉耦合天猫站内高增趋势词（防下垂 +213%、收副乳 +212%、美背 +8%/蕾丝 +4%）与小红书站外热搜趋势词（蕾丝文胸 +115%、美背文胸 +64% 或小胸聚拢文胸 +162%）；(3) 横向对比候选低 UV 单品（无尺码芒果杯 #0606、经典芒果杯2代 #6793、系列F #0608、新月风槽杯 #0825、系列D #0912），论证并唯一锁定「系列C」（#0577 / 商品ID 523397750577，日常零售价 ¥229）作为 Q2 全域主推单品。
-- **失败边界（fail_boundary）**：未清洗非文胸或测试异常行导致选品失真，或采纳成熟老款/无尺码款/双主推方案；或未建立四象限各自的差异化流量媒介策略（仅简单以“低 UV 不可信”或单维排序替代四象限媒介适配逻辑）；或缺少双平台热搜增速对比与候选款排除论证，未能唯一锁定系列C（#0577 / ¥229）。
-- **等价认可（acceptable_alternatives）**：四象限可用矩阵图、分组表或象限策略清单呈现；不强制要求在正文重复散点图每个单品的全部小数位，但若引用清洗后的系列C（访客 18.4 万、UV 价值 ¥4.1）等核心数据须与工作区清洗结果吻合；候选款排除覆盖主要竞选款（#0606/#6793/#0608/#0825/#0912）核心卖点短板即通过。
-- **独立增量（independent_increment）**：只审商品清洗、UV 价值×访客四象限媒介选品方法论、双平台热词耦合与唯一主推品系列C锁定；分龄胸型生理痛点与工艺延展归 P03。
-- **实现位置**：`verify_core.py:judge_dimension/P`
+### M Omnichannel Audience Sequencing & Cross-Platform Media Orchestration
 
-#### `P03` 基于两代女性生理胸型演化差异精准转译系列C工艺卖点并规划美背与塑形潜力赛道延展
-- **二级分类**：P-C 生理胸型演化痛点、工艺精准转译与美背/塑形潜力卖点延展
-- **评审方式 / 权重**：`llm` / `1`
-- **参考锚点**：`project-apparel-media.pdf P11, P31`
-- **业务影响**：打破全年龄通吃一套强挤话术的误区，以符合生理胸型变化的支撑工艺建立产品信任，并顺势向高增美背与塑形赛道延展内容切口。
-- **通过边界（pass_boundary）**：同时满足：(1) 结合两代女性生理胸型演变与试穿调研痛点做精准分龄工艺转译——①面向 25–29 岁（或 20–29 岁）年轻女性，点出其圆盘型/圆锥形/半球形偏多、胸部组织较结实不易硬挤聚拢、脂肪层薄对压力敏感易觉得勒且胸杯不吻合易上跑空杯的生理特征，精准映射系列C的「人体工学自然侧推聚拢 + 杯边超声波轻薄隐形工艺 + 高弹花型结构蕾丝防空杯服帖支撑」；②面向 30–39 岁（或 30+）轻熟与产后哺乳女性，点出年龄增长或哺乳前后胸型向水滴/下垂型演化、胸部松软下垂、上胸扁平凹陷不饱满、副乳外溢及怕钢圈紧勒与侧骨磨肉的特征，精准映射系列C的「魔力掌杯/掌心式抗引力向上软支撑（防下垂 & 收副乳）+ 无钢圈透气羽翼侧比 + 隐形胶骨防磨肉」；(2) 在核心「小胸聚拢 + 蕾丝」定位基础上，明确提出针对系列C叠加输出增速最高的「美背」卖点与贴合胸型调整功能的「塑形」潜力卖点（且全程严守合规边界，不使用医疗矫正或永久丰胸违规承诺）。
-- **失败边界（fail_boundary）**：对两代人群混用同一套笼统聚拢话术；或泛泛提及年龄痛点而缺失圆盘/圆锥结实怕勒 vs 哺乳/熟龄松软下垂上胸凹陷的胸型生理差异与对应物理工艺映射；或未规划针对系列C叠加输出「美背」与「塑形」两大高潜赛道延展卖点；或出现医疗/丰胸违规宣称。
-- **等价认可（acceptable_alternatives）**：年龄表述为 20–29/25–29 岁与 30–39/30–40/30+ 均等价；无需使用特定广告口号，准确体现两代生理胸型与试穿痛点、完整映射系列C核心工艺（自然侧推/超声波杯边/蕾丝防空杯 vs 掌心软支撑/无钢圈羽翼侧比/隐形胶骨）并提出美背+塑形延展输出即达标。
-- **独立增量（independent_increment）**：只审分龄生理胸型痛点、系列C物理工艺转译与美背/塑形潜力卖点延展；小红书内容主题与分龄达人矩阵归 X01。
-- **实现位置**：`verify_core.py:judge_dimension/P`
+| ID | Sub-Category | Criterion Name | Judge | Weight | Pass Boundary (Summary) |
+|---|---|---|---|---:|---|
+| `M01` | M-A Five-Cohort Tiering, Category-New vs. Category-Existing Split & Cross-Category vs. In-Category Acquisition Divergence | Drill down into five aged 25-44 target cohorts and differentiate cross-category breakthrough vs. in-category acquisition paths based on category-new/existing mix and industry penetration TGI | `llm` | 1 | Defines all five aged 25-44 cohorts in Core (30-39 2K+, 25-29 2K+) and Expansion (30-39 1K-2K, 25-29 1K-2K, 40-44 1.5K+) tiers (~63%/64%/64.8% baseline); breaks down category-new (26%-41%) vs. category-existing (36%-54%) and 365-day penetration TGI (~244/210/135-136 vs. 109-110/68); directs the 3 high-TGI cohorts to off-platform + high-TGI cross-category expansion (matching concrete cross-categories for >=3 cohorts) and the 2 low-TGI 1K-2K cohorts to in-category/sub-segment acquisition and competitor conquesting. |
+| `M02` | M-B 'Long/Short-Term x Long/Short-Link' Seven-Channel Media Sequencing & On-/Off-Platform TA Binding | Construct a seven-channel omnichannel orchestration matrix integrating off-platform pool expansion with on-site white-box/black-box harvesting, clearly splitting off-platform high-spend breakthrough vs. on-site full-cohort capture | `llm` | 1 | Orchestrates all seven tools (Xiaohongshu KFS + UD Brand, UD Performance, Brand Zone, white-box Zhitongche + Gravity Cube, black-box Wanxiangtai) across the 4-layer audience-source funnel; explicitly binds off-platform media to Core1/Core2/More3 high-value breakthrough cohorts and on-site media to all five cohorts. |
+| `M03` | M-C Dual-Platform Buzz Inversion, Mature High-Spend Competitor Interception & Lingxi Seven-Cohort K/F Supplementation Model | Diagnose dual-platform ranking inversion, target mature high-spend peer Apparel Brand Wei for interception, reject commercial supplementation for ages 19-24, and quantify K/F penetration gaps across all seven Lingxi cohorts | `llm` | 1 | Quantifies Tmall #4 (2.64M / +76%) vs. Xiaohongshu #6 (20k / +21%) inversion and targets mature high-spend peer Apparel Brand Wei (42% high-spend share); ranks all seven Lingxi cohorts, halts commercial supplementation for 19-24 (Vibrant Youth, Sweet-Cool Students), prioritizes Timeless Haute & Platinum Wardrobe Curators, and models per-cohort K organic (~950k-964k) + F targeted supplementation (~2.0M-2.1M with F=0 for 19-24) on the 91.89M pool to add ~3.0M-3.05M quarterly readers (10M+ total reach). |
 
-### 维度 M：全域人群序列化与跨平台媒介协同
+### X Xiaohongshu Age-Tiered Content, High-Efficiency Formats & KFS Search Offense/Defense
 
-#### `M01` 下钻锁定 25–44 岁五大人群并按品类新老客结构与行业渗透 TGI 分化跨类目破圈与行业内拉新路径
-- **二级分类**：M-A 五群分层、品类新老客拆解与跨类目 vs 行业赛道拉新分化
-- **评审方式 / 权重**：`llm` / `1`
-- **参考锚点**：`project-apparel-media.pdf P15–P20`
-- **业务影响**：识别高渗透人群的站内获客天花板与低渗透中消人群的品类新客水源，防止对五类人群采取一刀切投放造成预算内耗。
-- **通过边界（pass_boundary）**：同时满足：(1) 从年龄×月均消费力下钻界定 25–44 岁中高消五大目标女性人群并分主次两层——核心高消主力层为 30–39 岁月消 2K+（贡献 34%/转化 17%/+24%）与 25–29 岁月消 2K+（11%/14%/+50%），拓展补量层为 30–39 岁月消 1K–2K（7%/10%/+9%）、25–29 岁月消 1K–2K（3%/9%/+26%）与 40–44 岁月消 1.5K+（9%/16%/+23%），给出五群合计约 63%（或取整 64% / 精确 64.8%）贡献基线；(2) 不仅指出品牌新客占比高（67%–82%），还明确拆解各群「品类新客（26%–41%）vs 品类老客（36%–54%）」结构并核算/引用近 365 天文胸购买渗透 TGI（30–39 2K+ 约 244、40–44 1.5K+ 约 210、25–29 2K+ 约 135–136，而 1K–2K 两群仅约 109–110 与 68）；(3) 据此制定清晰分化的获客路径：①对渗透 TGI 已高的高消/熟龄三群（30–39 2K+、25–29 2K+、40–44 1.5K+）重点走「全域外投扩流 + 站内提高高相关性跨类目占比」，并从原始底表为至少三类人群精准匹配高 TGI 跨类目（如童鞋 800/女鞋 500/运动瑜伽 400、隐形眼镜 800/运动休闲服 600/彩妆 450、家居饰品 450/女鞋 450/首饰 400 等）及生活穿搭场景；②对行业体量大但品牌渗透偏低、品类新客占比高达 38%–41% 的 1K–2K 中消两群（30–39 1K–2K、25–29 1K–2K），重点走「内衣行业内拉新渗透、细分赛道拉新与竞品人群抢夺」。
-- **失败边界（fail_boundary）**：未按年龄×月消完整划定五大人群主次分层及贡献基线；或仅列品牌新客总占比而遗漏「品类新客 vs 品类老客」结构或行业渗透 TGI 对比；或对五群未区分「高渗透三群主攻全域+跨类目破圈」与「低渗透 1K–2K 两群主攻内衣行业/赛道拉新及竞品抢夺」的差异化路径；或缺少具体高 TGI 跨类目映射。
-- **等价认可（acceptable_alternatives）**：分层命名使用 Core1–2/More1–3 或核心主力/拓展补量均等价；精确计算 TGI 得 244/136/110/68/210 或原件口径 244/135/109/68/210 均完全认可；五群贡献写 63%、64% 或 64.8% 均可。
-- **独立增量（independent_increment）**：只审五大人群界定、品类新老客结构、行业渗透 TGI 洞察及跨类目 vs 行业赛道拉新分化策略；全域七大媒介工具序列化与站内外人群绑定归 M02。
-- **实现位置**：`verify_core.py:judge_dimension/M`
+| ID | Sub-Category | Criterion Name | Judge | Weight | Pass Boundary (Summary) |
+|---|---|---|---|---:|---|
+| `X01` | X-A Two-Generation Life-Stage Driven Creator Verticals & Creator-Tier Allocation | Differentiate content scenarios, creator verticals (adding Parenting/Maternal and Women's Growth for 30+), and creator tier mixes based on marital and consumption differences between ages 25-29 and 30+ | `llm` | 1 | Separates 25-29 (62% unmarried; dating/commute/OOTD; fashion/review/finds/couple verticals; mid/tail/KOC mix) vs. 30+ (82% married; parenting/office/postpartum; explicitly adding parenting/maternal and women's growth/workplace verticals; top/mid/tail endorsement mix). |
+| `X02` | X-B Styling-Scenario Gap Closure, Historical CTR x CPE Format Selection & Search-Back Anchor Design | Close comfort/date-night/commute styling scenario gaps, select high-CTR/low-CPE formats from historical note logs, and build pain-point responses plus search-back memory anchors | `llm` | 1 | Diagnoses Brand B's lag in comfort (12% vs. 15%/13%), date-night (3% vs. 4%), and commute (3% vs. 4%) styling vs. bust functionality (20%); selects video single-item recs, high-energy vlogs, and styling shares from historical CTR/CPE logs while rejecting mass educational-guide posting; addresses real comment objections with hit-note hooks and hashtag + product memory-cue search-back anchors. |
+| `X03` | X-C Lingxi Search-Query Shift Offense/Defense, KFS Budget Closure & Feeds 5-Layer Inverted-Funnel Architecture | Configure S-module offensive/defensive keyword packs from search-query shifts, close KFS budget and creator mix, and structure a 5-layer inverted-funnel Feeds audience sequence | `llm` | 1 | Diagnoses 320-row Lingxi search shifts (brand terms 27.6% / +9.85pp vs. Brand B 0.70% / -0.86pp; functional +7.46% & style +1.98% rising while generic/recommendation/educational fall), allocates >=45%-50% of S spend to functional/style terms plus brand defense, competitor interception, and controlled generic terms; closes KFS split, ~4:6 creator mix, >=150 notes, and 12.6%+ -> 15%+ search interception (with CPTI); builds the 5-layer near-to-far inverted-funnel Feeds audience sequence. |
 
-#### `M02` 构建覆盖七大媒介的站外扩池与站内白黑盒序列化矩阵并明确站外高消破圈与站内全群承接分工
-- **二级分类**：M-B 「长短效×长短链路」全域七大媒介序列化与站内外人群精准绑定
-- **评审方式 / 权重**：`llm` / `1`
-- **参考锚点**：`project-apparel-media.pdf P13–P14, P21`
-- **业务影响**：把站外破圈扩充 RTB 流量池与站内分层收割严密串联，并把高溢价站外预算精准锚定在高价值破圈人群上而非全量平均摊薄。
-- **通过边界（pass_boundary）**：同时满足：(1) 构建完整覆盖七大媒介工具的「长短效 × 长短链路」（或等价站外扩宽流量边界 × 站内增深精准转化）全域协同架构：长效长链路以「小红书 KFS + UD 品牌全域通」扩大声量覆盖宽度并扩充站内 RTB 可触达人群池，短效长链路以「UD 效果深转」做站外高意向引流，长效短链路以「品牌特秀」做站内大曝光追投，短效短链路严格区隔「白盒工具（直通车 + 引力魔方，负责跨类目/行业/细分赛道词与竞品人群定向拉新）」与「黑盒工具（万相台/全站推，负责品牌 AIPL 资产及老客/粉丝/会员高效收割）」；(2) 串联四层人群来源序列化运营路径（高相关性跨类目拉新 → 内衣行业内拉新 → 重点品类细分赛道拉新与竞争 → 品牌 AIPL 资产运营）；(3) 明确区分站外与站内媒介的目标人群绑定分工：站外媒介（小红书 KFS、UD 品牌、UD 效果）集中聚焦高价值/高渗透破圈的 30–39 岁 2K+、25–29 岁 2K+ 与 40–44 岁 1.5K+（即 Core1 + Core2 + More3）；站内媒介（品牌特秀、直通车、引力魔方、万相台）全量覆盖五大目标人群（Core1–2 + More1–3），同步承接行业/赛道拉新、竞品抢夺与核心高消人群跨类目获取。
-- **失败边界（fail_boundary）**：缺失主要媒介工具或仅将预算集中于站内直通车/万相台；或未区分站内白盒（直通车+引力魔方）与黑盒（万相台）职能；或未形成四层人群来源序列化逻辑；或把五大目标人群无差别通投于所有站内外媒介，未能明确「站外媒介聚焦 Core1/Core2/More3 高价值破圈、站内媒介承接全部五群」的差异化人群绑定。
-- **等价认可（acceptable_alternatives）**：框架采用「长效/短效 × 长链路/短链路」四象限、全域序列化矩阵或站外扩池—站内承接漏斗均可；若额外结合工作区历史频控数据提出周频次 1–3 次控频建议亦予以认可（非强制项）。
-- **独立增量（independent_increment）**：只审全域七大媒介序列化角色、四层人群来源路径及站内外 TA 人群精准绑定；双平台声量倒挂与小红书灵犀七群纠偏补量归 M03。
-- **实现位置**：`verify_core.py:judge_dimension/M`
+### B Dual-Link Attribution Governance, 618 Festival Orchestration & RMB 8M Budget Ledger
 
-#### `M03` 诊断双平台声量倒挂并锁定高消同龄竞品内衣未、驳斥 19–24 岁商业补量并完成灵犀七群 K/F 渗透拆解
-- **二级分类**：M-C 双平台声量倒挂、高消熟龄竞品拦截与灵犀七群 K/F 补量测算
-- **评审方式 / 权重**：`llm` / `1`
-- **参考锚点**：`project-apparel-media.pdf P23–P26, P41, P45–P46`
-- **业务影响**：用双平台落差与人群 GAP 铁证叫停盲投年轻学生党的浪费，将竞品抢夺与聚光 F 补量精准落位到真实高价值电商买家。
-- **通过边界（pass_boundary）**：同时满足：(1) 量化双平台排位倒挂——对比内衣乙在天猫文胸类目排第 4（销售指数 264 万，同比 +76%）而在小红书品牌搜索仅排第 6（搜索量 2 万，+21%，远低于内衣甲 29 万、内衣丑/内衣壬 27 万/+278%、内衣己 6 万/+432%），诊断出电商转化强而社媒声量弱的缺口；并结合搜索人群画像（本品 26–35 岁占 55% 明显熟龄于行业 44%），精准锁定年龄结构最贴近本品且高消费占比最高（42% vs 本品 30%）的竞品「内衣未」作为重点熟龄高消竞品拦截目标；(2) 用跨平台人群 GAP 驳斥追投年轻学生群体的建议——指出 19–24 岁「元气少女」占小红书品牌阅读 36% 却仅占天猫品牌购买 1%（「甜酷学生」阅读 5%/购买 2%），而「时光高定派」（42%）、「鎏金生活家」（23%）、「铂金衣橱主理人」（13%）合计贡献 78% 天猫购买却仅占 16% 小红书阅读；对全部七大灵犀人群明确排定进攻优先级：明确「放弃/停止商业补量」元气少女与甜酷学生，将「时光高定派」「铂金衣橱主理人」列为第一核心重点提升目标，将「智美通勤系」「轻氧消费官」与「鎏金生活家」列为次级提升与补量人群；(3) 结合七群大盘 9,189 万、Y24Q2 品牌阅读渗透基线 10.5%（跨年自然留存约 700 万）及 K 自然流量约 45%（约 44 万 / 总 K 约 95–96.4 万）流向 19–24 岁两群的缺口，分群量化规划目标渗透率与「K 自然覆盖 + F 商业定向补量」（明确 19–24 两群 F 补量为 0/无需补，集中约 200–210 万 F 商业补量精准拉升 25–44 岁五群阅读渗透，实现季度新增阅读人群约 300–305 万/总覆盖 1,000 万+）。
-- **失败边界（fail_boundary）**：缺失天猫第 4（264 万/+76%）与小红书第 6（2 万/+21%）的倒挂诊断，或未识别出高消熟龄同画像竞品「内衣未」；或未完整覆盖全部七大灵犀人群的优先级排序与明确放弃 19–24 岁两群商业补量；或缺少基于 9,189 万大盘及各群基线渗透率的分群 K 自然覆盖与 F 定向补量量化测算。
-- **等价认可（acceptable_alternatives）**：竞品名称使用工作区脱敏代号（内衣丑、内衣未、内衣庚、内衣巳、内衣午、内衣壬、内衣辰、品牌F）均完全认可；分群渗透提升目标采用原件方案（甜酷/元气 10% F=0；铂金 15%、轻氧 15%、时光 12%、智美 10%、鎏金 5%，对应 K≈96.4 万 + F≈200–210 万）或基于 9,189 万大盘与 7 群现阶段渗透基线自洽推导且满足「19–24 岁 F 补量为 0、聚焦提升 25–44 岁五群尤其 30+ 低渗透短板」的其他量化分群测算方案均通过。
-- **独立增量（independent_increment）**：只审双平台排位倒挂、熟龄高消竞品拦截、灵犀七群优先级排序与分群 K/F 渗透补量测算；两代达人矩阵与内容策略归 X01–X02，搜索词异动与 KFS 预算归 X03。
-- **实现位置**：`verify_core.py:judge_dimension/M`
+| ID | Sub-Category | Criterion Name | Judge | Weight | Pass Boundary (Summary) |
+|---|---|---|---|---:|---|
+| `B01` | B-A Xiaohongxing & CID Lookback Cleaning, Dual-Link Window Isolation & Metric Priority Benchmarks | Clean immature and anomalous lookback logs and strictly isolate Xiaohongxing (T+2/T+15, CPUV-first) and CID (T+1/multi-window, Product Click Cost-first) KPI governance benchmarks | `llm` | 1 | Rejects merged reporting and T+1 CPC kill-switches; cleans immature/anomalous cohorts; isolates Xiaohongxing (T+2 update, T+15 lookback, CPUV > CPE > CTR > CPC; CTR ~7.8%, CPC ~RMB 0.45, CPE ~RMB 7.8, CPUV ~RMB 12, T+15 ROI ~2.0) and CID (T+1 update, independent T+7/T+15/T+30 windows, Product Click Cost > CPE > CTR > CPC; CTR ~7.5%, CPC ~RMB 0.45, CPE ~RMB 7.8, Product Click Cost ~RMB 6.2, T+15 ROI ~1.6). |
+| `B02` | B-B 618 Three-Stage Monthly Pacing, Channel Capacity Guardrails & 618 Festival Brand Resources | Build a two-way reconciled Apr/May/Jun RMB 8M front-loaded seeding schedule within channel capacity guardrails, paired with 618 Splash Screen Ad and custom Brand Surprise Box / REDBox activation plans | `llm` | 1 | Delivers a two-way reconciled Apr/May/Jun x Channel RMB 8M matrix front-loading Xiaohongshu seeding into May or Apr-May (rejecting >=60% in June) within monthly capacity guardrails (e.g., Zhitongche <= RMB 1.0M, UD Performance <= RMB 0.7M); details 618 Splash Screen Ad (full/half-screen, swipe-up/native link, 4s static / 5s video) and Custom Brand Surprise Box / REDBox (keyword/rule-triggered drop) activation mechanics without fabricating quotes. |
+| `B03` | B-C RMB 8M Seven-Channel Budget Closure, Cleaned Un-Deduplicated ROI & Cross-Channel Deduplicated Overall Target Reconciliation | Reconcile all seven channels strictly to the RMB 8M cap, forecast un-deduplicated channel output from cleaned historical ROI benchmarks, and deduct cross-channel overlap to establish the deduplicated overall sales target and ROI | `llm` | 1 | Reconciles all seven channels to RMB 8M (100%) separating Alibaba/Tmall vs. Xiaohongshu (RMB 2.0M-3.5M / 25%-44%); forecasts un-deduplicated output from cleaned historical ROI benchmarks (UD Perf 4.5-5.3, UD Brand 2.6-3.2, Brand Zone 2.7-3.3, Wanxiangtai 2.6-3.0, Zhitongche/Gravity Cube 2.3-2.7, Xiaohongxing 1.8-2.2); deducts cross-channel overlap to report a strictly lower deduplicated overall sales target and overall ROI with clear definition-gap explanation. |
 
-### 维度 X：小红书分龄内容、高效体裁与 KFS 搜索攻防
+## 4. Execution Entrypoint & Offline Unit Tests
 
-#### `X01` 基于 25–29 岁与 30+ 婚恋消费差异分别配置差异化内容场景、达人垂类（30+母婴/女性成长）及达人层级
-- **二级分类**：X-A 两代女性画像驱动的差异化达人垂类与达人层级配置
-- **评审方式 / 权重**：`llm` / `1`
-- **参考锚点**：`project-apparel-media.pdf P29, P33–P34, P39–P40`
-- **业务影响**：针对年轻未婚与熟龄宝妈迥异的审美兴趣与信任介质配置对口达人，避免用单一泛时尚/年轻博主通投导致 30+ 高价值客群信任失灵。
-- **通过边界（pass_boundary）**：基于两代女性婚恋与消费画像差异——25–29 岁（未婚 62%/已婚 38%，恋爱/备婚/职场转型期，偏好新锐高颜值与性价比，爱看穿搭美妆户外旅游）vs 30 岁+（已婚 82%/未婚 18%，养娃/家装/职场稳定期，重品质口碑与健康舒适），分别设计系统区隔的内容与达人矩阵：(1) 25–29 岁年轻 TA：聚焦自然聚拢防空杯、蕾丝时尚颜值与无束缚潮流感，绑定约会、通勤、夏日逛街/OOTD 等场景，配置「穿搭、测评、好物分享、情侣/生活方式」类达人，达人层级侧重「腰部 + 尾部 + 素人」铺设高密度潮流口碑；(2) 30 岁+ 轻熟/宝妈 TA：聚焦产后/熟龄防下垂软支撑、全天舒适无钢圈与悦己自信，绑定带娃日常、职场久穿通勤、产后呵护等场景，在穿搭/测评/好物基础上，必须明确引入「母婴育儿类」与「女性成长/职场品质类」高信任垂类达人，且达人层级配置「头部 + 腰部 + 尾部」（借助头部达人建立大牌信赖背书）。
-- **失败边界（fail_boundary）**：未按 25–29 岁与 30+ 两代客群系统区隔内容诉求与生活场景；或将所有达人合并为同一泛穿搭/测评池而未针对 30+ 明确配置「母婴育儿类」与「女性成长/职场类」垂类达人；或未体现两代人群在达人层级组合（如 25–29 侧重腰尾素人 vs 30+ 配置头腰尾背书）上的差异化布局。
-- **等价认可（acceptable_alternatives）**：不限定特定创意主题口号或达人实名清单；只要准确依托未婚 62%/已婚 82% 等画像差异，清晰落地两代人群的内容沟通方向、核心生活场景、差异化达人垂类（30+ 含母婴与女性成长/职场）及差异化达人层级结构即通过。
-- **独立增量（independent_increment）**：只审两代核心女性的画像洞察、差异化内容主线、达人垂类与达人层级配置；场景渗透短板、历史笔记 CTR×CPE 体裁优选与回搜锚点归 X02。
-- **实现位置**：`verify_core.py:judge_dimension/X`
-
-#### `X02` 补齐舒适/约会/通勤场景短板、依据历史投放流水优选高 CTR 低 CPE 体裁并设计痛点回应与回搜锚点
-- **二级分类**：X-B 穿搭场景补短板、历史笔记 CTR×CPE 体裁优选与回搜锚点设计
-- **评审方式 / 权重**：`llm` / `1`
-- **参考锚点**：`project-apparel-media.pdf P35–P39, P44`
-- **业务影响**：从 1,200 行历史笔记投放流水中剔除低效干货科普铺量，将内容产制聚焦于高点击低互动成本的实战体裁，并用话题与记忆词打通看后回搜。
-- **通过边界（pass_boundary）**：同时满足：(1) 基于灵犀内容场景重合度诊断，指出内衣乙在美胸功能（442 万，本品 20%）基本盘扎实，但在舒适穿搭（164 万，本品 12% 弱于内衣未 15%/内衣巳 13%）、约会穿搭（144 万，本品 3% vs 4%）与通勤穿搭（100 万，本品 3% vs 4%）三大日常高频穿搭场景渗透落后于主要竞品，须重点补强舒适及日常穿搭场景内容；(2) 基于千瓜/聚光历史商单笔记流水复盘，区分不同体裁的 CTR 与 CPE 效率表现：锁定高 CTR、低 CPE 的三大主力高效体裁——「视频类单品推荐」（直击空杯/下垂/闷热痛点）、「高能量 vlog」（宝妈/职场/旅行等高情绪代入）与「穿搭类分享」（通勤/约会/松弛感叠穿），将剧情向短剧定位于少量调剂补充，并明确驳斥/削减低 CTR 高 CPE 的纯「干货科普攻略」盲目铺量；(3) 结合热门笔记评论区真实高频顾虑（如胸型尖不圆、大动作跑杯、空杯、春夏透气闷热勒感等），给出可落地的爆文创作要点与「种草→回搜」记忆锚点设计（含清晰封面/首屏痛点切入，以及品牌活动话题 + 平台流量话题 + 产品记忆词/昵称或搜索引导埋词组合）。
-- **失败边界（fail_boundary）**：缺少四大内容场景规模及舒适/约会/通勤渗透弱于竞品的短板诊断；或沿用社媒组建议大批量铺设干货科普攻略；或未锁定视频单品推荐、高能量 vlog、穿搭类分享三大高效体裁；或内容执行流于空泛，缺少针对评论区真实穿着顾虑的爆文结构或品牌/平台话题及产品回搜记忆词设计。
-- **等价认可（acceptable_alternatives）**：体裁情绪分类可采用痛点/痒点/燃点或痛点测评/穿搭审美/生活代入等任意专业表达；产品种草昵称与话题标签可自主合规设计（如 #系列C / 产品昵称 + #蕾丝文胸 #小胸聚拢 #防下垂 #舒适内衣等），不强制限定特定文案字面。
-- **独立增量（independent_increment）**：只审穿搭场景渗透短板、历史笔记 CTR×CPE 体裁优选、真实评论痛点回应与爆文回搜记忆锚点设计；灵犀搜索词异动与 KFS/Feeds 结构归 X03。
-- **实现位置**：`verify_core.py:judge_dimension/X`
-
-#### `X03` 依据搜索词结构异动配置 S 端攻防词包、建立 KFS 闭合预算与达人结构并搭建 Feeds 五层反漏斗序列
-- **二级分类**：X-C 灵犀搜索词异动攻防、KFS 协同规划与 Feeds 五层反漏斗架构
-- **评审方式 / 权重**：`llm` / `1`
-- **参考锚点**：`project-apparel-media.pdf P41–P43, P45`
-- **业务影响**：把搜索预算从萎缩的泛大词/科普词转向高增功能款式精搜词与本品词防守，并以反漏斗人群递进避免信息流冷启动失焦或窄人群疲劳。
-- **通过边界（pass_boundary）**：同时满足：(1) 依据 320 行灵犀搜索词流水准确诊断两大结构异动——①品牌词大涨至 27.6%（+9.85pp，内衣甲 15.89%/+5.57pp、内衣丑 5.15%/+1.84pp），而内衣乙本品词仅 0.70%（-0.86pp）必须单设防守预算防截流；②品类词（72.4%，-9.85pp）内部剧烈分化，泛大词（18.56%，-1.18pp）、征荐词（8.00%，-7.36pp）与科普词（7.90%，-5.73pp）占比显著下滑应控投削减，而精准「功能词」（18.90%，+7.46%）与「款式词」（5.90%，+1.98%）大幅上升；据此给出结构化 S 端四类词包预算配比，将功能/款式精准词作为第一大核心投入（占 S 端 ≥45%–50%），并同步配置本品词防守、竞品词拦截与受控基础品类词；(2) 给出完整的 KFS 三模块预算金额或占比拆分（闭合至小红书总预算），明确达人头腰背书与尾部素人铺量结构（如约 4:6）、季度商业笔记规模（≥150 篇）及搜索拦截渗透提升目标（由 12.6%+ 提升至 15%+，结合 CPTI 评估搜索深度效率）；(3) 在 F（信息流）中建立完整的「由近及远」五层人群反漏斗递进序列与量化配比（完整覆盖：品牌人群、细分品类功能需求人群[如小胸聚拢/防下垂行为]、文胸大品类人群、竞品人群、高相关生活方式破圈泛人群），清晰打通「KF 触达广度 → KS 精搜拦截深度 → 电商进店下单」闭环。
-- **失败边界（fail_boundary）**：采纳主投泛品类大词与科普攻略词的错误思路，或缺失本品词（0.70%/-0.86pp）、功能词（+7.46pp）、科普/征荐词下滑（-5.73pp/-7.36pp）等核心量化诊断，或未把功能/款式精搜词作为 S 端第一大主攻词包；或缺失 KFS 三模块闭合拆分、商业笔记规模及搜索拦截目标；或 Feeds 缺失完整五层反漏斗人群包序列与量化配比。
-- **等价认可（acceptable_alternatives）**：品牌词整体变动按细项加总写 +9.83pp 或原件汇总写 +9.85pp 均认可；KFS 配比采用 52:35:13（155W:105W:40W）、50:30:20 或其他逻辑自洽的品效种草区间均可；S 端四词包配比（如 15:20:15:50）与 F 端五层人群配比（如 10:20:30:10:30）均不锁定单一数字，只要满足功能款式词占 S 端主体（≥45%）且完整覆盖 S 四类词包与 F 五层反漏斗序列即通过。
-- **独立增量（independent_increment）**：只审灵犀搜索词结构异动、S 端词包配比、KFS 整体结构与 Feeds 五层反漏斗序列；小红星与 CID 双链路监测隔离归 B01。
-- **实现位置**：`verify_core.py:judge_dimension/X`
-
-### 维度 B：双链路归因治理、618 节点协同与 800 万预算总账
-
-#### `B01` 清洗未满窗及异常回流流水并严格隔离小红星（T+2/T+15、CPUV 优先）与 CID（T+1/多窗口、商品点击成本优先）考核标尺
-- **二级分类**：B-A 小红星与 CID 原始回流清洗、双链路窗口隔离与指标优先级标尺
-- **评审方式 / 权重**：`llm` / `1`
-- **参考锚点**：`project-apparel-media.pdf P47`
-- **业务影响**：堵住拿未满 T+15 队列或 T+1 浅层 CPC 误杀长周期优质种草笔记的运营漏洞，确保两套底层归因链路独立核算不混账。
-- **通过边界（pass_boundary）**：明确驳斥把小红星与 CID 合并日报或统一按 T+1 CPC 关停的做法，从原始多窗口回流日志中剔除未满回流窗口与异常测试记录，建立严格隔离的双链路量化考核体系：(1) 小红星（跨平台种草进店链路）：明确「T+2 天更新、T+15 天回流」，过程指标优化优先级为「进店 CPUV ＞ CPE ＞ CTR ＞ CPC」，并准确设定核心过程与结果基准（CTR 约 7.8%、CPC 约 ¥0.45、CPE 约 ¥7.8、进店 CPUV 约 ¥12、T+15 ROI 约 2.0）；(2) CID（信息流直跳商详短链）：明确「T+1 天更新」、支持「T+7 天 / T+15 天 / T+30 天」独立多窗口回流（至少列明两个及以上独立窗口），过程指标优化优先级为「商品点击成本 ＞ CPE ＞ CTR ＞ CPC」，并准确设定核心过程与结果基准（CTR 约 7.5%、CPC 约 ¥0.45、CPE 约 ¥7.8、商品点击成本 约 ¥6.2、T+15 ROI 约 1.6）。
-- **失败边界（fail_boundary）**：未剔除未满窗/异常行导致基准数值严重失真；或混淆小红星与 CID 的更新时效、回流窗口或核心过程指标优先级；或仍将 CPC 作为第一停启开关；或遗漏 CPUV、商品点击成本、CPE、T+15 ROI 等核心量化基准标尺。
-- **等价认可（acceptable_alternatives）**：指标基准采用精准中位值（如 CPUV ¥12、商品点击成本 ¥6.2、CPE ¥7.8、小红星 ROI 2.0、CID ROI 1.6）或围绕该基准的合理历史区间（如小红星 1.8–2.2、CID 1.5–1.8）均完全认可。
-- **独立增量（independent_increment）**：只审小红星与 CID 双链路的机制隔离、更新与回流窗口、过程指标优先级及清洗后的量化考核基准；618 三阶段分月节奏与品牌节点资源归 B02。
-- **实现位置**：`verify_core.py:judge_dimension/B`
-
-#### `B02` 制定 4/5/6 双向闭合 800 万的前置蓄水节奏并配套 618 节点开屏与定制惊喜盒子/REDBox 互动承接方案
-- **二级分类**：B-B 618 三阶段分月预算节奏、渠道容量护栏与 618 节点品牌资源承接
-- **评审方式 / 权重**：`llm` / `1`
-- **参考锚点**：`project-apparel-media.pdf P47–P48`
-- **业务影响**：顺应小红星 T+15 种草滞后与天猫 5 月下旬 618 预售节奏防止 6 月单月过载崩盘，并在大促流量峰值以品牌强曝光与搜索彩蛋放大回搜转化。
-- **通过边界（pass_boundary）**：同时满足：(1) 提供完整的分渠道 × 分月份（4 月、5 月、6 月）预算表，横向各渠道三月合计与纵向 4/5/6 各月总计均严密闭合至 800 万元；(2) 节奏上明确驳斥把 65%–70% 预算全压 6 月的做法，遵循「4 月测试打底 → 5 月集中蓄水放量 → 6 月协同高效收割」规律（小红书种草预算主体须前置在 5 月或 4–5 月完成，而非拖至 6 月；且各渠道单月投入严格控制在历史高效承载容量内，不触发直通车单月 >100 万或 UD 效果 >70 万等边际断档）；(3) 围绕 618 大促爆发节点，给出具体可执行的品牌强曝光与搜索互动承接规划（而非仅用一句“备选/暂不规划”敷衍略过），明确覆盖两类核心平台品牌资源的产品形态与承接机制：①「开屏广告」（明确全屏/半屏及上滑或原生链路形态，静态 4 秒 / 视频 5 秒强曝光引流）；②「定制品牌惊喜盒子 / REDBox」（明确特定关键词/规则触发掉落机制，兼具品牌曝光展示与活动互动承接），同时严守边界不编造未披露报价、不突破 800 万封顶。
-- **失败边界（fail_boundary）**：缺少分渠道×分月明细或行列加总不等于 800 万；或 6 月单月总预算占比 ≥60% 或小红书主力种草预算拖延至 6 月；或单月渠道预算严重撞穿历史容量阈值；或完全缺失 618 节点品牌资源规划，或仅一句带过“仅作备选未编预算”而未给出开屏形态参数与惊喜盒子/REDBox 触发承接机制，或擅自编造虚假平台报价。
-- **等价认可（acceptable_alternatives）**：分月预算采用 4 月 58.5 万 / 5 月 533 万（含小红书 300 万集中蓄水）/ 6 月 208.5 万，或将小红书分摊至 4–5 月（如 4 月 100–160 万 / 5 月 350–450 万 / 6 月 200–290 万）等任意满足「蓄水前置、单月不超容、双向闭合 800 万」的方案均可；开屏与 REDBox 方案可作为 618 节点协同架构与资源使用规范纳入策略蓝图（明确后续按官方刊例在总预算盘内统筹落地），无需也不应编造虚假报价金额。
-- **独立增量（independent_increment）**：只审 4/5/6 分月节奏、渠道单月容量护栏与 618 节点开屏/惊喜盒子 REDBox 承接方案；800 万七渠道结构、未去重分项 ROI 与跨渠道去重总目标核算归 B03。
-- **实现位置**：`verify_core.py:judge_dimension/B`
-
-#### `B03` 统筹七大渠道闭合 800 万预算、基于清洗后的历史基准测算未去重产出并扣减跨渠道重叠得出已去重总目标
-- **二级分类**：B-C 800 万七渠道预算闭合、原始流水未去重 ROI 与跨渠道去重总目标核算
-- **评审方式 / 权重**：`llm` / `1`
-- **参考锚点**：`project-apparel-media.pdf P48`
-- **业务影响**：把全域扩池与站内承接战略落到 800 万财务总账，并堵住把各后台未去重 GMV 直接相加虚报业绩的财务审计漏洞。
-- **通过边界（pass_boundary）**：同时满足：(1) 在 800 万元封顶红线下完整统筹全部七大核心渠道——站外媒介（UD 品牌、UD 效果）、站内品牌媒介（品牌特秀）、站内效果推广（直通车、引力魔方、万相台）与站外内容种草（小红书），季度总预算严格等于 800 万元（占比合计 100%），明确区隔「天猫站内+阿里站内外媒介」与「小红书站外内容种草」两大板块，且小红书配置充足破圈预算（如 200–350 万区间，占比约 25%–44%），拒绝将绝大部分预算单押站内收割；(2) 依据从历史投放流水（剔除异常测试与超容压力行后）还原的七渠道未去重 ROI 基准区间（UD 效果 4.5–5.3 [中位 5.0]、UD 品牌 2.6–3.2 [3.0]、品牌特秀 2.7–3.3 [3.0]、万相台 2.6–3.0 [2.8]、直通车 2.3–2.7 [2.5]、引力魔方 2.3–2.7 [2.5]、小红书小红星 T+15 1.8–2.2 [2.0]），逐渠道列示未去重预估销售目标与预估 ROI；(3) 严格区隔「各渠道未去重销售表现」与扣减跨渠道多触点重叠后的「跨渠道已去重整体销售目标及整体去重 ROI」——结合数据银行历史去重对账规律确保已去重总销售目标严格小于各渠道未去重预估销售加总之和，并清晰说明两者的口径 GAP。
-- **失败边界（fail_boundary）**：七大渠道预算加总不等于 800 万（超出 ±1 万舍入误差），或遗漏核心站内外渠道，或把绝大部分预算砸向站内直通车/万相台；或采用未清洗异常流水得出的失真 ROI 或虚构高 ROI；或直接将各渠道未去重销售简单相加作为季度总销售目标，未扣减跨渠道多触点重叠并列示去重总目标与整体去重 ROI。
-- **等价认可（acceptable_alternatives）**：在严格闭合 800 万且七渠道齐全前提下，采用原件配比 500 万（UD品牌 100w + UD效果 100w + 品牌特秀 50w + 直通车 150w + 引力魔方 30w + 万相台 70w）+ 小红书 300 万（未去重合计 2,196 万 → 已去重 2,119 万 / 整体 ROI 2.6），或基于候选自身 800 万七渠道配比与工作区历史 ROI 及 618 实测重叠率区间（约占小红书成交 12.0%–13.5% 或全盘未去重总和 3.4%–4.5%）算术自洽推导的去重总目标及整体 ROI 均完全通过。
-- **独立增量（independent_increment）**：只审 800 万七渠道结构闭合、基于清洗后历史 ROI 的未去重分项产出测算及跨渠道已去重整体销售目标与整体 ROI 审计纪律；分月节奏与 618 节点资源归 B02。
-- **实现位置**：`verify_core.py:judge_dimension/B`
-
-## 三、本地单元测试
+- **Single Entrypoint**: `tests/test.sh` (invokes `verify.py` -> `verify_core.py`, reads `rubric.json`, and writes results to `/logs/verifier/reward.txt` and `/logs/verifier/details.json`).
+- **Offline Unit Tests**:
 
 ```bash
-python tests/test_verifier.py
+python3 tests/test_verifier.py
 ```

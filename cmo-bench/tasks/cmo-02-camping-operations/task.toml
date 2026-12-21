@@ -4,16 +4,16 @@ artifacts = ["/workspace/output"]
 [task]
 name = "cmo-bench-official-v1.0/cmo-02-camping-operations"
 version = "1.0.0"
-description = "户外露营品牌抖音代运营比稿策略方案。基于行业竞品 30 天与品牌 180 天经营数据、SKU 成本质检与大件履约合规约束，完成账号诊断、跨季排产、退货治理与 60 天试跑方案。"
+description = "Douyin agency-operations pitch strategy for an outdoor camping brand. Analyze 30-day competitor benchmarks, 180-day brand performance logs, SKU unit economics, quality inspection limits, and oversized-item fulfillment constraints to deliver account diagnostics, cross-season merchandising, return-rate governance, and a 60-day pilot roadmap."
 authors = [{ name = "CMO-Bench" }]
 keywords = ["outdoor-camping", "douyin", "live-commerce", "category-insight", "unit-economics", "llm-as-judge"]
 
 [metadata]
 category = "consumer-insight-and-strategy"
-domain = "洞察与营销策略"
-stage = "投前"
-channel = "抖音"
-delivery = "抖音代运营比稿策略提案（DOCX）+ 经营测算台账（XLSX 四表）。"
+domain = "Insight & Strategies"
+stage = "Pre-Campaign"
+channel = "Douyin"
+delivery = "Douyin agency-operations pitch proposal (DOCX) + financial & operations model workbook (4-sheet XLSX)."
 
 [verifier]
 timeout_sec = 3600.0

@@ -1,14 +1,14 @@
-# 林苑宾馆抖音本地生活渠道重启与运营方案
+# Linyuan Hotel Douyin Local Life Channel Relaunch & Operations Plan
 
-你是受林苑宾馆委托负责抖音本地生活专项策划的酒旅运营负责人（传媒服务商A项目组），当前日期为 2024-06-29。林苑宾馆是本市委市政府投资兴建的国有高端园林宾馆，坐拥千亩山水园林与中式古典建筑群，但当前抖音渠道长期停滞、月度有效销售额处于低位，官方蓝V账号与门店 POI 运营均未成体系，馆内各业务部门对重启定位、货盘调整与合作预算也存在不同意见。
+You are the hospitality operations lead (Media Agency A project team) commissioned by **Linyuan Hotel** to develop a dedicated Douyin Local Life strategy. As of **2024-06-29**, Linyuan Hotel -- a state-owned upscale garden hotel invested in and built by the municipal Party committee and municipal government, spanning a 1,000-mu lake-and-mountain estate with classical Chinese architectural pavilions -- has suffered prolonged Douyin channel stagnation, low monthly effective sales, and unsystematic management of both its official Blue-V account and store POI. Meanwhile, internal hotel departments hold conflicting views regarding relaunch positioning, SKU adjustments, and agency budget limits.
 
-请查阅并交叉核验 `/workspace/task_folder/` 内的全部一手业务资料，涵盖宾馆综合资料册、PMS 客房餐饮宴会分日流水和抖音来客原始核销退款订单，360 条 OTA 与抖音住客原始评价，企业号历史作品和评论区原始明细，历史停摆复盘与现场踏勘记录，J省区域及本市高档酒店抖音 POI 榜单和直播投流监测原始数据，我司 2024H1 运营能力与收费标准手册，以及宾馆跨部门内部邮件往来。在此基础上，面向林苑宾馆管理层制定完整且可落地的《林苑宾馆抖音运营方案》。
+Review and cross-verify all primary operational materials under `/workspace/task_folder/`, including the comprehensive hotel dossier, daily PMS room/F&B/banquet revenue logs and raw Douyin Laike redemption/refund orders, 360 raw guest reviews from OTAs and Douyin, historical enterprise account post and comment logs, historical hiatus debriefs and site-inspection notes, regional Province J and local upscale hotel Douyin POI leaderboard and livestream ad-monitoring datasets, Media Agency A's 2024H1 capability and rate-card handbook, and internal interdepartmental hotel emails. Based on this evidence, deliver a complete, actionable **Linyuan Hotel Douyin Operations Plan** for hotel leadership.
 
-## 关键约束
+## Key Constraints
 
-- 立足林苑宾馆既有实体资产、线下服务基础与财务预算审批边界，协同推进品质形象重塑与公私域流量获取，并落实货盘去化及商服分工，严禁脱离资产定位做裸房低价倾销，也不要给出超出预算红线的配置方案。
-- 所有诊断、竞品对标与商务测算均须以工作区原始数据清洗核验为准（先剔除原始导出中的内部测试单、取消单及未核销退款噪声），不编造未披露的外部竞品数据，也不脱离核销口径承诺收益。
+- Ground the plan in Linyuan Hotel's existing physical assets, offline service standards, and financial budget approval limits. Advance premium brand repositioning alongside public-to-private traffic acquisition, inventory sell-through, and merchant-agency role allocation. Strictly prohibit deep-discount bare-room dumping that erodes brand positioning, and never propose service tiers exceeding the budget ceiling.
+- Base all diagnostics, competitor benchmarks, and commercial calculations strictly on cleaned and verified workspace source data (first filtering out internal test orders, cancellations, and unredeemed/expired refund noise from raw exports). Do not fabricate undisclosed external competitor figures or commit to revenue guarantees divorced from redeemed-order accounting.
 
-## 预期交付物
+## Expected Deliverables
 
-将正式的《林苑宾馆抖音运营方案》输出至 `/workspace/output/`（推荐 `PPTX` 或 `PDF` 演示文稿）。
+Output the formal **Linyuan Hotel Douyin Operations Plan** to `/workspace/output/` (recommended format: `PPTX` or `PDF` presentation deck).

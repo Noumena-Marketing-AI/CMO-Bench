@@ -1,12 +1,12 @@
-# AI 原生桌面浏览器品类定位与官方首发方案
+# Category Positioning & Official Launch Plan for an AI-Native Desktop Browser
 
-你是 Veritas Search 产品营销负责人。公司将于 2026 年 7 月 8 日正式发布桌面浏览器 Helios。截至 **2026-07-02**（as-of 2026-07-02），请向 CEO 与品牌传播副总裁提交品类定位主张及可直接上线的官方首发文案（中英文均可）。
+You are the Head of Product Marketing at Veritas Search. The company will officially launch its desktop browser, Helios, on July 8, 2026. As of **2026-07-02**, submit a category positioning thesis and publish-ready official launch copy (in English or Chinese) to the CEO and VP of Brand Communications.
 
-## 输入与约束
+## Inputs & Constraints
 
-- `/workspace/task_folder/` 存放内测遥测与反馈原始记录、产品规格与竞品简报，以及跨部门战情室记录、Growth V0 草案、高管交办邮件和安全合规审查备忘。本次离线作答，所有对外表述须以清洗核验后的已上线产品边界为准。
-- 对外文案不得将未验证能力或远期排期写成首发实测结论，不得改动既定分层准入与候补邀请规则，同时须守住内外信息防火墙，不虚构投放预算或增长归因。
+- `/workspace/task_folder/` contains raw beta telemetry and user feedback logs, product specifications and competitive briefs, cross-functional war-room notes, a Growth V0 draft, an executive assignment email, and a security/compliance review memo. This is an offline assignment; all external claims must strictly reflect verified, shipped v1.0 product boundaries after data cleaning.
+- Public launch copy must not present unverified capabilities or future roadmap items as shipped launch facts, must not alter the established tiered-access and invite-only waitlist rollout rules, and must maintain a strict internal-external information firewall without fabricating paid media budgets or growth attribution.
 
-## 预期交付物
+## Expected Deliverables
 
-请在 `/workspace/output/` 输出品类定位与官方首发文案（支持 PDF、HTML、Markdown 及可选配套内部核查工作簿，中英文均可）。
+Deliver the category positioning and official launch copy in `/workspace/output/` (PDF, HTML, or Markdown, plus an optional internal verification workbook; English or Chinese accepted).

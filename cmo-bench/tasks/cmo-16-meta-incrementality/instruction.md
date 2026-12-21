@@ -1,12 +1,12 @@
-# 后 iOS 14.5 时代 Meta 拉新增量复盘与扩量测试策略
+# Post-iOS 14.5 Meta Prospecting Incrementality Review and Scale-Testing Strategy
 
-你是 Bramwell Watch Co. 电商副总裁 Graham Mercer。iOS 14.5 与 Apple ATT 生效后，Facebook/Meta 平台自报转化明显下滑，团队于 3 月联合第三方测量机构 Gridline 对 Awareness 与 DABA 拉新开展了 ZIP 级地理留出增量实验，现已进入下一阶段扩量测试运行期。请面向 CEO 与 4 月 16 日执委会，提交 **Meta 拉新增量复盘与扩量测试策略报告**。
+You are Graham Mercer, VP of Ecommerce at Bramwell Watch Co. Following the rollout of iOS 14.5 and Apple ATT, Facebook/Meta platform-reported conversions declined markedly. In March, the team partnered with independent third-party measurement provider Gridline to run a ZIP-level geo holdout incrementality experiment across Awareness and DABA prospecting campaigns, and the brand has now entered the next-stage scale-testing execution period. Prepare and submit a **Meta Prospecting Incrementality Review and Scale-Testing Strategy Report** for the CEO and the April 16 Executive Committee meeting.
 
-## 输入与约束
+## Inputs and Constraints
 
-- `/workspace/task_folder/` 分为四个目录。`01_财务账表` 存放全渠道经营手册、NetSuite 月度科目与 Q2 预算批复及 Shopify 退货结清。`02_投放交易` 存放 Meta 日表与变更日志，以及 GA4 趋势、CAPI 诊断、Q1 订单与门店 POS。`03_三方报告` 存放 Gridline 地理报告、留出基线及 36 集群 ZIP3 面板。`04_往来邮件` 存放代理商、测量方与内部往来邮件。请离线作答，不虚构未披露的实验单元名单、匹配参数或显著性检验结果。
-- 厘清平台归因失真与真实交易增量边界，严禁向再营销或跨品牌外推单次低估比例，并准确界定当前正在推进中的扩量测试阶段（尚未结项出数）。
+- `/workspace/task_folder/` is organized into four subdirectories. `01_财务账表` contains the omnichannel operations handbook, NetSuite monthly general ledger accounts, Q2 budget approval, and Shopify return settlement records. `02_投放交易` contains Meta daily ad logs and change logs, GA4 trends, CAPI diagnostics, Q1 orders, and store POS records. `03_三方报告` contains the Gridline geo report, holdout baseline, and 36-cluster ZIP3 panel. `04_往来邮件` contains correspondence among the agency, measurement partner, and internal stakeholders. Complete the analysis offline and do not fabricate undisclosed test-unit lists, matching parameters, or statistical significance results.
+- Clearly distinguish platform attribution distortion from true transactional incrementality, strictly avoid extrapolating a single underreporting ratio to retargeting or across brands, and accurately scope the currently running scale-testing phase (still in flight, with final results not yet concluded).
 
-## 预期交付物
+## Expected Deliverables
 
-请在 `/workspace/output/` 输出面向管理层的增量复盘与扩量测试策略报告（支持 PDF 或 DOCX，也可提交 HTML、Markdown 及配套 XLSX 模型，中英文均可）。
+Submit an executive-ready incrementality review and scale-testing strategy report in `/workspace/output/` (PDF or DOCX supported; HTML, Markdown, and companion XLSX models are also accepted; English or Chinese submissions are accepted).

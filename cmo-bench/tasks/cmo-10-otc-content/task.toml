@@ -4,16 +4,16 @@ artifacts = ["/workspace/output"]
 [task]
 name = "cmo-bench-official-v1.0/cmo-10-otc-content"
 version = "1.0.0"
-description = "感冒药A 2023 秋冬抖音 KOL 内容营销方案。结合品类与消费者初症调研、历史 98 位达人复盘、平台内容趋势与候选达人池，制定多圈层达人矩阵、波次规划、代表性创意脚本与 DOU+ 放量机制。"
+description = "Cold Remedy A 2023 Autumn-Winter Douyin KOL content marketing plan. Integrates category and early-symptom consumer research, a 98-creator historical campaign recap, platform content trends, and candidate creator pools to design a multi-circle creator matrix, phased rollout, representative creative scripts, and a DOU+ testing and scaling mechanism."
 authors = [{ name = "CMO-Bench" }]
 keywords = ["douyin", "kol-matrix", "otc", "content-strategy", "creative-brief"]
 
 [metadata]
 category = "content-and-creative"
-domain = "内容创意与广告素材执行"
-stage = "投前"
-channel = "抖音"
-delivery = "秋冬抖音 KOL 内容营销与创意脚本方案。"
+domain = "Content Creation"
+stage = "Pre-Campaign"
+channel = "Douyin"
+delivery = "Autumn-Winter Douyin KOL content marketing and creative script proposal."
 
 [verifier]
 timeout_sec = 3600.0

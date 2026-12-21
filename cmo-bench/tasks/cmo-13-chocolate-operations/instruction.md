@@ -1,12 +1,12 @@
-# 巧克力甲抖音人货场、短视频与千川投流运营全案
+# Choco A Douyin Live-Commerce, Short-Video & Qianchuan Paid-Media Operations Plan
 
-你是进口巧克力品牌「巧克力甲」抖音代运营项目负责人。截至 2024-04-29，品牌方已签批前序经营诊断和定位框架。接下来请结合工作区的原始平台流水、财务冷链制度及跨部门筹备纪要，制定一份中文运营执行方案，覆盖全周期自播起号放量、年度经营排班与预算节奏，以及 520 S 级专场战役、短视频和巨量千川精细化投流落地。
+You are the Douyin agency operations lead for the imported chocolate brand **Choco A**. As of **2024-04-29**, the brand has signed off on the preliminary business diagnostic and brand positioning framework. Using the raw platform exports, financial and cold-chain policies, and cross-functional preparation minutes in the workspace, develop a comprehensive Douyin operations execution plan covering full-cycle self-broadcast launch and scaling, annual staffing and budget pacing, the May 20 (520) S-tier special campaign, short-video production, and granular Ocean Engine Qianchuan media buying.
 
-## 工作区资料与边界
+## Workspace Materials & Boundaries
 
-- 全部材料在 `/workspace/task_folder/`，包括前序诊断与品牌定位归档、财务冷链及主播/内容品控管理制度、前任初级运营留下的 4 月交接备忘草稿和 520 跨部门筹备对接纪要。目录内另有三份 3–4 月原始导出（千川日明细、抖店订单冷链退款与 ERP 成本台账，以及自播场次和主播试播记录），其中混有测试草稿与非主营记录，须先清洗核验，前任交接草稿里的判断也请对照原始数据复核后再采信。
-- 方案仅依据工作区现有资料离线编制，不自行新增未提供的 SKU、未经品牌书面确认的折扣力度或后台未披露的销量数据。所有执行动作须符合温敏冷链履约要求、百年进口品质调性与广告合规底线。
+- All source materials reside in `/workspace/task_folder/`, including the prior business diagnostic and brand positioning archive, financial/cold-chain and host/content quality-control policies, an April handover draft memo left by the outgoing junior operator, and cross-functional kickoff minutes for the 520 special campaign. The directory also contains three raw March-April exports (Qianchuan daily ad logs, Douyin Shop order/cold-chain refund and ERP cost ledgers, and self-broadcast session and host trial logs) that contain test drafts and non-core records. Clean and verify all raw data first, and cross-check every judgment in the predecessor's handover draft against primary data before adopting or rejecting it.
+- Prepare the plan offline strictly from the provided workspace materials. Do not invent unlisted SKUs, unapproved discount tiers lacking written brand confirmation, or undisclosed backend sales figures. All operational actions must comply with temperature-sensitive cold-chain fulfillment requirements, the brand's century-old imported heritage positioning, and advertising compliance guardrails.
 
-## 预期交付物
+## Expected Deliverables
 
-请在 `/workspace/output/` 提交一份中文运营执行全案（PDF/PPTX/DOCX/Markdown 均可，可另附测算表），供直播与短视频内容团队，以及千川投放和仓配客服协同落地。
+Submit a comprehensive Douyin operations execution plan in `/workspace/output/` (PDF, PPTX, DOCX, or Markdown, optionally accompanied by supporting calculation spreadsheets) ready for coordinated execution by the livestreaming, short-video content, Qianchuan media-buying, warehousing/fulfillment, and customer service teams.

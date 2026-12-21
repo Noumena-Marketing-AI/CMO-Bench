@@ -4,14 +4,14 @@ artifacts = ["/workspace/output"]
 [task]
 name = "cmo-bench-official-v1.0/cmo-17-film-reach"
 version = "1.0.0"
-description = "品牌情感微电影 X 平台病毒传播机理与舆情衡量复盘报告。结合推文抽样、语料共现统计、自动化舆情快报与渠道背景数据，拆解病毒扩散驱动机理、纠偏情感与性别口径并界定跨渠道归因边界。"
+description = "Post-campaign review of viral propagation mechanics and social listening measurement on X for a brand emotional short film. Combines tweet sampling, corpus co-occurrence analysis, automated listening reports, and channel performance logs to unpack viral drivers, correct sentiment and gender biases, and define cross-channel attribution boundaries."
 authors = [{ name = "CMO-Bench" }]
 keywords = ["campaign-postmortem", "social-listening", "viral-marketing", "x-platform", "sentiment-audit", "attribution-boundary", "beauty-personal-care"]
 
 [metadata]
 category = "marketing-effectiveness"
-domain = "营销效果衡量与复盘"
-stage = "投后"
+domain = "Measurement & Review"
+stage = "Post-Campaign"
 channel = "X"
 
 [verifier]

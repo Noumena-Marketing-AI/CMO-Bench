@@ -4,15 +4,15 @@ artifacts = ["/workspace/output"]
 [task]
 name = "cmo-bench-official-v1.0/cmo-13-chocolate-operations"
 version = "1.0.0"
-description = "巧克力甲抖音人货场、短视频与千川投流全周期及520专场运营方案。基于前序诊断、试播货盘冷链明细、千川创意地域实测与平台规范制定全案。"
+description = "Full-cycle Douyin live-commerce (host-merchandise-studio), short-video, Qianchuan paid-media, and May 20 (520) special campaign operations plan for Choco A. Built on prior diagnostics, trial-livestream SKU and cold-chain ledgers, Qianchuan creative/geo test logs, and platform compliance policies."
 authors = [{ name = "CMO-Bench" }]
 keywords = ["douyin", "qianchuan", "live-commerce", "ab-testing", "5a-funnel"]
 
 [metadata]
 category = "media-buying-operations"
-domain = "投放运营与优化"
-stage = "投中"
-channel = "抖音"
+domain = "Media Operations"
+stage = "In-Campaign"
+channel = "Douyin"
 
 [verifier]
 timeout_sec = 3600.0

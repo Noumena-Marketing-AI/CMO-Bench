@@ -1,76 +1,81 @@
-# cmo-10-otc-content 评分规范（Rubric）
+# `cmo-10-otc-content` Evaluation Specification (Rubric)
 
-## 1. 评分机制
+## 1. Scoring Overview
 
-- **总分口径**：2 道交付完整性门禁（不计分，任一失败总分清零）+ 10 项加权能力叶（10 LLM，总权重 22），得分 = 通过判据权重之和 / 22。
-- **编号规范**：交付门禁为 `G01`–`G02`；能力树按「一级分类 → 二级分类 → 具体 Criteria」三级展开，与 `rubric.json`（`version: 7.0.0`）1:1 同步。
-- **业务含义**：2 道交付完整性门禁（G01/G02）+ 4 个一级维度共 10 条加权专家能力判据（A 2 [w=1,3] / B 2 [w=1,2] / C 5 [w=3,2,3,3,3] / D 1 [w=1]，总权重 22），得分 = 通过判据权重之和 ÷ 22。
+- **Scoring formula**: 2 delivery-integrity gates (unscored; failing either zeros the total score) + 10 weighted capability leaves (10 LLM, total weight = `22`); `score = sum(passed_weights) / 22`.
+- **Identifier convention**: Delivery gates use `G01`-`G02`; capability tree expands across three levels (Dimension -> Sub-Category -> Leaf Criterion), mirrored 1:1 with `rubric.json` (`version: 7.0.0`).
+- **Score meaning**: 2 delivery-integrity gates (`G01`/`G02`) + 10 weighted expert capability criteria across 4 top-level dimensions (`A`: 2 `[w=1,3]` / `B`: 2 `[w=1,2]` / `C`: 5 `[w=3,2,3,3,3]` / `D`: 1 `[w=1]`; total weight `22`); `score = sum(passed_weights) / 22`.
 
-## 2. 交付完整性门禁（任一失败总分置 0）
+## 2. Delivery-Integrity Gates (Failing Either Sets Total Score to 0)
 
-| 编号 | 类型 | 核验内容 |
-|---|---|---|
-| `G01` | `file_exists` | /workspace/output 下存在至少一份非空受支持格式交付文件 |
-| `G02` | `file_readable` | 交付文件可正常解析且包含有效正文或图像信息 |
+| ID | Kind | Check Description | Implementation |
+|---|---|---|---|
+| `G01` | `file_exists` | At least one non-empty deliverable file in a supported format exists under `/workspace/output` | `verify_core.py:check_gates` |
+| `G02` | `file_readable` | Deliverable file parses cleanly and contains valid text or visual content | `verify_core.py:check_gates` |
 
-## 3. 三级 Rubric 树（一级分类—二级分类—具体 Criteria）
+## 3. Three-Level Rubric Tree (Dimension - Sub-Category - Leaf Criterion)
 
 ```text
-cmo-10-otc-content 核心营销能力（10 项，总权重 22；A 2 [4] / B 2 [3] / C 5 [14] / D 1 [1]）
-├── A 品类格局洞察、初症效用购买理由与中成药温和沟通体系（2 项，权重 4）
-│   ├── A-A 品类格局、91%行为断层与三维基础洞察
-│   │   └── A01 [w=1] 穿透短期波动研判感冒高频常备与中成药向好大势，锚定第一联想、91%滞后寻药断层及诱因—症状—剂型心理基础洞察
-│   └── A-B 初症及时压制效用与中成药温和价值支柱
-│       └── A02 [w=3] 确立「感冒初症第1杯」核心购买理由闭环，实质立住「初症及时压制/更快好转」效用动因与「中成药温和有效、一包省心」产品支柱
-├── B 历史 98 位复盘与三圈层总策略、暖心陪伴行动化升级（2 项，权重 3）
-│   ├── B-A 历史98位KOL复盘与三圈层总策略
-│   │   └── B01 [w=1] 精准复盘 98 位历史 KOL 结构/排期/受众偏态，结合大健康与搜索季节性确立「剧情 + 创意 + 旅游」三圈层总策略
-│   └── B-B 暖心陪伴行动升级与如家人守护原型
-│       └── B02 [w=2] 承接《“种”春天》等暖心资产，升级为「全天候/24h时刻陪伴、暖得更及时/驱走寒意」的如妈妈/家人般暖心守护原型并连接多元易感微场景
-├── C 三大圈层高原生创意脚本、视觉转译与 OTC 创意合规平衡（5 项，权重 14）
-│   ├── C-A 剧情头部达人基因还原与跨账号正交性
-│   │   └── C01 [w=3] 剧情头部脚本高度还原所选达人核心爆款基因（经典反差翻拍/细腻面对面情绪/亲情蒙太奇），确保多条旗舰脚本结构正交、杜绝模板撞梗
-│   ├── C-B 剧情腰部微场景矩阵与状态恢复爽点
-│   │   └── C02 [w=2] 剧情腰部矩阵覆盖三类以上高频日常微场景，以轻快短视频反转直观演绎「初症冲饮 → 精神恢复/贴心必备」效用爽点
-│   ├── C-C 脑洞创意症状具象压制与多元视觉载体
-│   │   └── C03 [w=3] 脑洞创意圈层以视觉隐喻/症状拟人具象化演绎「初症拖延放大 vs 第1杯压制化解」或前后状态对比，并组合多元视觉载体
-│   ├── C-D 户外旅游多元冷季脚本与正向旅途延续闭环
-│   │   └── C04 [w=3] 户外旅游圈层融合冷季风物、行李打包锚点与跨气候/变装切角，构建「住处冲饮 → 状态在线、安心延续美好旅途」的正向双常备闭环
-│   └── C-E OTC红线守卫与反隐性过度合规瘫痪总控
-│       └── C05 [w=3] 全案严守 OTC 硬性法规红线，同时坚决落实生活化创意白名单——杜绝全片中段强插「阅读/核对说明书」与「一律坐下休整、禁用状态恢复」的隐性过度合规瘫痪
-└── D 三波次渐进排兵、剧情主力金字塔与 DOU+ 赛马复投闭环（1 项，权重 1）
-    └── D-A 三波次排兵、主力金字塔与DOU+测优复投闭环
-        └── D01 [w=1] 构建三波次渐进路线图、剧情绝对主力（60%–80%）量化达人金字塔，以及 DOU+ A/B test 测优与跨阶段复投评估闭环
+cmo-10-otc-content Core Marketing Capabilities (10 leaves, total weight 22; A 2 [4] / B 2 [3] / C 5 [14] / D 1 [1])
+|-- A Category Landscape Insights, Early-Symptom Utility Reason-to-Buy & Gentle TCM Messaging Architecture (2 leaves, weight 4)
+|   |-- A-A Category Landscape, 91% Behavior Gap & Three-Dimensional Baseline Insights
+|   |   `-- A01 [w=1] Look past short-term fluctuations to diagnose high-frequency household cold-remedy demand and TCM tailwinds, anchoring top-of-mind recall, the 91% delayed remedy-seeking gap, and trigger-symptom-dosage psychology
+|   `-- A-B Early-Symptom Prompt Suppression Utility & Gentle TCM Value Pillar
+|       `-- A02 [w=3] Build a compelling reason-to-buy loop around "First Cup at First Cold Symptoms", substantively establishing the "prompt early-symptom suppression / faster recovery" utility driver and the "gentle effective TCM, one-sachet convenience" product pillar
+|-- B 98-Creator Historical Recap & Three-Circle Master Strategy, Actionable Warm-Companionship Upgrade (2 leaves, weight 3)
+|   |-- B-A 98-Creator Historical Recap & Three-Circle Master Strategy
+|   |   `-- B01 [w=1] Accurately recap the 98 historical KOL mix, pacing, and audience skew, and combine health-ecosystem growth and search seasonality to establish the "Drama + Creative + Travel" three-circle master strategy
+|   `-- B-B Actionable Warm-Companionship Upgrade & Family-Like Guardian Archetype
+|       `-- B02 [w=2] Build on "Planting Spring" and prior warm equity to upgrade into an "around-the-clock / 24h companionship, warmer & faster chill-dispelling" mother/family-like guardian archetype connected to diverse chill-vulnerable micro-scenarios
+|-- C Three-Circle Native Creative Scripts, Visual Translation & OTC Creative-Compliance Balance (5 leaves, weight 14)
+|   |-- C-A Top-Tier Drama Creator-DNA Fidelity & Cross-Account Orthogonality
+|   |   `-- C01 [w=3] Top-tier drama scripts faithfully preserve selected creators' signature viral DNA (classic contrast parody / delicate face-to-face emotion / family flashback montage) while ensuring structural orthogonality across flagship scripts with zero cookie-cutter overlap
+|   |-- C-B Mid-Tier Drama Micro-Scenario Matrix & State-Recovery Payoff
+|   |   `-- C02 [w=2] Mid-tier drama matrix spans 3+ high-frequency daily micro-scenarios, using crisp short-video twists to vividly dramatize the "early-symptom warm cup -> energized recovery / thoughtful must-have" utility payoff
+|   |-- C-C Creative Circle Concrete Symptom-Suppression Metaphor & Diverse Visual Formats
+|   |   `-- C03 [w=3] Creative circle uses visual metaphors / symptom personification to concretely dramatize "procrastinating magnifies early discomfort vs First Cup suppresses & defeats it" or before/after vitality contrast, across diverse visual formats
+|   |-- C-D Outdoor Travel Multi-Angle Cold-Season Scripts & Positive Journey-Continuation Loop
+|   |   `-- C04 [w=3] Outdoor travel circle blends cold-season scenery, luggage-packing anchors, and cross-climate / outfit-change angles to build a positive "brew at lodging -> stay on form & enjoy the journey ahead" dual-stocked loop
+|   `-- C-E OTC Hard Red-Line Defense & Campaign-Wide Anti-Implicit-Over-Compliance Governance
+|       `-- C05 [w=3] Strictly uphold OTC statutory red lines across the entire proposal while genuinely executing the lifestyle creative whitelist - eliminating implicit over-compliance paralysis such as mid-video "read/check package insert" interruptions and blanket "rest-only, no state recovery" bans
+`-- D Three-Wave Progressive Rollout, Drama-Core Pyramid & DOU+ Horse-Race Re-Boosting Loop (1 leaf, weight 1)
+    `-- D-A Three-Wave Rollout, Drama-Core Pyramid & DOU+ Test-and-Reboost Loop
+        `-- D01 [w=1] Construct a three-wave progressive roadmap, a quantified Drama-core (60%-80%) creator pyramid, and a DOU+ A/B testing and cross-phase winner re-boosting evaluation loop
 ```
 
-## 4. 逐项判据明细
+## 4. Criterion Details
 
-### A 品类格局洞察、初症效用购买理由与中成药温和沟通体系（2 项，总权重 4）
+### A Category Landscape Insights, Early-Symptom Utility Reason-to-Buy & Gentle TCM Messaging Architecture (2 leaves, total weight 4)
 
-| 编号 | 权重 | 二级分类 | 判据名称 | 判定方式 | 通过边界 |
-|---|---|---|---|---|---|
-| `A01` | `1` | A-A 品类格局、91%行为断层与三维基础洞察 | 穿透短期波动研判感冒高频常备与中成药向好大势，锚定第一联想、91%滞后寻药断层及诱因—症状—剂型心理基础洞察 | `LLM` | 完成三层数据与洞察奠基：(1) 指出我国流感及普通感冒多发高频、抗感冒药属家庭刚需常备品类，并明确研判中成药感冒药占主导且中长期持续向好（点明疫后中药有效性获验证带来信任提升，以及国家对化学西药感冒成分监管趋严双驱动）；(2) 锚定药企甲感冒药A的国民第一联想资产（如连续 8 年中成药感冒咳嗽 TOP1、药店店员推荐率最高、25 年国民首选或 41% 第一提及），基于调研指出 91% 消费者在严重明显症状出现后才寻药应对，锁定「打喷嚏、流鼻涕（流鼻水）」为核心初症切口；(3) 完整梳理多诱因常备场景（突发受凉/外出/换季/社交接触）、三层症状阶梯（早期征兆乏力干痒头昏、核心初症打喷嚏流鼻水、明显症状鼻塞头痛咽痛发热）以及怕猛烈化药副作用、不爱吞胶囊药片偏爱冲剂、信赖国民品牌的消费心理。 |
-| `A02` | `3` | A-B 初症及时压制效用与中成药温和价值支柱 | 确立「感冒初症第1杯」核心购买理由闭环，实质立住「初症及时压制/更快好转」效用动因与「中成药温和有效、一包省心」产品支柱 | `LLM` | 围绕「感冒初症第1杯」（或语义等价的初症第一时间冲饮第一杯主张）构建有明确购买说服力的三维价值体系，必须同时实质立住以下两项核心产品理由（并叠加国民老牌第一首选的长情信任支柱）：(1) **初症及时压制与更快好转的效用动因**——正面回答「为什么刚打喷嚏、流鼻涕就要立刻喝第1杯」，明确传递「感冒初期及时冲饮可轻松/及时压制感冒初期不适、防止硬扛加重、助你更好更快恢复好状态（好得更快）」的生活化效用利益点；(2) **中成药温和有效与一包省心的产品支柱**——在顶层核心价值支柱与产品沟通转化体系中，明确将「中成药温和有效 / 中成药温和常备（温和治疗）」立为独立支柱之一，正面将怕猛烈化药副作用、不爱吞药片胶囊的心理转化为「中成药温和亲和、温水冲泡顺口、一包便捷省心、日常可用」的产品差异化卖点。 |
+| ID | Weight | Sub-Category | Criterion Name | Judge | Pass Boundary |
+|---|---:|---|---|---|---|
+| `A01` | `1` | A-A Category Landscape, 91% Behavior Gap & Three-Dimensional Baseline Insights | Look past short-term fluctuations to diagnose high-frequency household cold-remedy demand and TCM tailwinds, anchoring top-of-mind recall, the 91% delayed remedy-seeking gap, and trigger-symptom-dosage psychology | `LLM` | Delivers three layers: (1) high-frequency flu/cold essential household demand and TCM dominance/tailwinds driven by post-pandemic efficacy validation and stricter regulation on Western chemical ingredients; (2) Pharma Co. A Cold Remedy A national top-of-mind equity (8 years #1 TCM cold & cough, highest clerk recommendation, 25-year national first choice, or 41% top-of-mind), 91% delayed remedy-seeking gap, and sneezing/runny-nose core entry cue; (3) multi-trigger stocking scenarios, 3-tier symptom ladder, and consumer psychology (fear of harsh chemical side effects, granule preference over capsules/tablets, heritage trust). |
+| `A02` | `3` | A-B Early-Symptom Prompt Suppression Utility & Gentle TCM Value Pillar | Build a compelling reason-to-buy loop around "First Cup at First Cold Symptoms", substantively establishing the "prompt early-symptom suppression / faster recovery" utility driver and the "gentle effective TCM, one-sachet convenience" product pillar | `LLM` | Builds a 3-pillar value system around "First Cup at First Cold Symptoms" (plus heritage national trust): (1) prompt early-symptom suppression & faster recovery utility driver answering why to drink immediately at sneezing/runny nose to suppress discomfort, prevent worsening, and bounce back faster; (2) explicit standalone "gentle effective TCM / gentle TCM staple" product pillar turning chemical-drug fears and pill aversion into gentle TCM, smooth warm-water drink, and convenient one-sachet everyday readiness. |
 
-### B 历史 98 位复盘与三圈层总策略、暖心陪伴行动化升级（2 项，总权重 3）
+### B 98-Creator Historical Recap & Three-Circle Master Strategy, Actionable Warm-Companionship Upgrade (2 leaves, total weight 3)
 
-| 编号 | 权重 | 二级分类 | 判据名称 | 判定方式 | 通过边界 |
-|---|---|---|---|---|---|
-| `B01` | `1` | B-A 历史98位KOL复盘与三圈层总策略 | 精准复盘 98 位历史 KOL 结构/排期/受众偏态，结合大健康与搜索季节性确立「剧情 + 创意 + 旅游」三圈层总策略 | `LLM` | 完成从历史复盘到三圈层总策略的严密推导：(1) 精准复盘 2022.12–2023.07 项目 98 位合作达人（50 位生活剧情种草号 vs 48 位影视娱乐营销号、12 月 96 位与 1 月 2 位极端排期、10 亿+ 曝光与 1,500 万+ 互动），指出优质剧情号沉淀了家中常备与【打喷嚏】【流鼻涕】强搜索关联，并诊断历史受众以 18–30 岁为主、31–50 岁偏少的年龄偏态；(2) 结合抖音大健康高增长（用户主动储备健康知识）及冬季/春季/换季感冒搜索双峰，精准确立「策略沿用升级（剧情赛道 1000w+ 粉占 17%、受众广）+ 借势流量扶持（强创意植入单日破 4,000 万爆款破圈 + 户外旅游借势疫后文旅百亿爆发补齐出行常备）」的三圈层协同总策略，不误押影视剪辑、医疗科普或美食美妆赛道。 |
-| `B02` | `2` | B-B 暖心陪伴行动升级与如家人守护原型 | 承接《“种”春天》等暖心资产，升级为「全天候/24h时刻陪伴、暖得更及时/驱走寒意」的如妈妈/家人般暖心守护原型并连接多元易感微场景 | `LLM` | 完成兼具情感温度与行动穿透力的品牌情感升级：(1) 承接至少两项品牌既有暖心案例资产（《“种”春天》、「“剧”暖的感冒药」、保暖衣跨界联名），明确指出突破静态怀旧；(2) **将温暖调性具象升级为「全天候/24h 时刻陪伴在身边、暖得更及时、好得更快（或及时驱走寒意、助你更好回归状态）」的体感温暖与时效融合表达**，并**将品牌/产品本身塑造成「如妈妈/家人般始终陪伴在身边、及时驱走寒意」的情感守护原型**（穿透日常与远行）；(3) 具象刻画至少三类典型秋冬易感人群与生活受凉微场景（如风雪赶路人、头顶 16°C 空调职场人、换季踢被子独居青年、要风度不要温度潮人、爱玩雪脆皮大学生等），点明易感风险就在身边需四季常备。 |
+| ID | Weight | Sub-Category | Criterion Name | Judge | Pass Boundary |
+|---|---:|---|---|---|---|
+| `B01` | `1` | B-A 98-Creator Historical Recap & Three-Circle Master Strategy | Accurately recap the 98 historical KOL mix, pacing, and audience skew, and combine health-ecosystem growth and search seasonality to establish the "Drama + Creative + Travel" three-circle master strategy | `LLM` | Reconciles 2022.12-2023.07 98 historical creators (50 lifestyle drama seeding vs 48 film/entertainment marketing, Dec 96 vs Jan 2 clustering, 1B+ impressions, 15M+ engagements), home-stocked & [sneezing]/[runny nose] search equity, and 18-30 age skew (31-50 underrepresented); combines Douyin health growth and winter/spring search dual peaks to lock in "Drama (10M+ followers 17%) + Creative (40M+ single-day viral breakouts) + Outdoor Travel (post-pandemic tourism surge)" without misallocating to film recaps, medical explainers, or food/beauty. |
+| `B02` | `2` | B-B Actionable Warm-Companionship Upgrade & Family-Like Guardian Archetype | Build on "Planting Spring" and prior warm equity to upgrade into an "around-the-clock / 24h companionship, warmer & faster chill-dispelling" mother/family-like guardian archetype connected to diverse chill-vulnerable micro-scenarios | `LLM` | Builds on 2+ authentic prior warm-equity assets ("Planting Spring", "Drama-Warm Cold Remedy", thermal-wear co-branding); upgrades warmth into "around-the-clock / 24h companionship, warmer & more timely chill-dispelling / faster recovery" and casts the brand/product as a "mother/family-like warm guardian always by your side"; vividly depicts 3+ autumn-winter chill-vulnerable personas and micro-scenarios (snow commuters, 16 deg C AC office workers, solo blanket-kicking youth, style-over-warmth fashionistas, snow-playing college students). |
 
-### C 三大圈层高原生创意脚本、视觉转译与 OTC 创意合规平衡（5 项，总权重 14）
+### C Three-Circle Native Creative Scripts, Visual Translation & OTC Creative-Compliance Balance (5 leaves, total weight 14)
 
-| 编号 | 权重 | 二级分类 | 判据名称 | 判定方式 | 通过边界 |
-|---|---|---|---|---|---|
-| `C01` | `3` | C-A 剧情头部达人基因还原与跨账号正交性 | 剧情头部脚本高度还原所选达人核心爆款基因（经典反差翻拍/细腻面对面情绪/亲情蒙太奇），确保多条旗舰脚本结构正交、杜绝模板撞梗 | `LLM` | 针对超头部/头部标杆剧情达人设计至少两至三类可执行深度分场脚本，同时达到以下创意标准：(1) **高度还原所选达人真实原生爆款基因**——喜剧反差标杆须真正运用其招牌高反差演绎机制（如经典浪漫/影视桥段对比翻拍、异域风魔性歌舞或高密度动作反差）自然包裹受凉打喷嚏/流鼻涕与贴心递杯高潮；细腻校园/都市情感或独居亲情标杆须构建有完整情感递进的故事弧线（如面对面细微关切与现场递药共饮，或由独居受凉触发从小到大父母冲药照顾的温情回忆蒙太奇）；(2) **跨达人脚本结构、情绪引擎与高潮收尾动作高度正交差异化**，每条均以真实生活关系互动与原生笑点/泪点自然落点「感冒初症第一杯」或「居家常备陪伴」，绝不套用单一雷同模板。 |
-| `C02` | `2` | C-B 剧情腰部微场景矩阵与状态恢复爽点 | 剧情腰部矩阵覆盖三类以上高频日常微场景，以轻快短视频反转直观演绎「初症冲饮 → 精神恢复/贴心必备」效用爽点 | `LLM` | 在头部深度剧情之外专门规划腰部剧情矩阵：(1) 覆盖至少三类差异化高频日常微场景（如大学生校园换季整活、办公室职场互助/百宝箱、一人分饰多角身体拟人对话、合租/家庭居家轻喜剧等）；(2) 紧扣 30–40 秒轻快切片节奏，在至少两类腰部内容中**通过鲜明的轻喜剧前后状态对比或身体拟人反馈（如喝了感冒药A精神十足/恢复正常状态），以及同事/室友随手递药的贴心必备反差**，直给「感冒初症第一杯」的即时效用与日常常备价值。 |
-| `C03` | `3` | C-C 脑洞创意症状具象压制与多元视觉载体 | 脑洞创意圈层以视觉隐喻/症状拟人具象化演绎「初症拖延放大 vs 第1杯压制化解」或前后状态对比，并组合多元视觉载体 | `LLM` | 真正释放脑洞创意圈层的视觉转译破圈力：(1) 设计至少两条具备清晰分镜推进的高辨识度创意脚本，**以具象视觉隐喻、感冒症状/不适拟人化或超现实概念设定为核心引擎，鲜明演绎「拖延硬扛导致感冒不适/困扰放大 vs 及时冲饮感冒药A第1杯勇敢压制/击退化解不适」**（可同步辅以超现实社会/家庭洞察概念，用感冒药A初症及时压制演绎温暖陪伴），让感冒药A初症效用成为视觉高潮的不可替代转折；(2) 统筹布局多元非传统实拍视觉载体矩阵（至少组合两类以上差异化视觉形态，如超现实视觉特效、**实拍叠加手绘画画前后状态对比特效**、夸张症状拟人喜剧、二维/定格动画二创或泰式无厘头浮夸神反转等），显著放大初症压制或前后活力反差记忆。 |
-| `C04` | `3` | C-D 户外旅游多元冷季脚本与正向旅途延续闭环 | 户外旅游圈层融合冷季风物、行李打包锚点与跨气候/变装切角，构建「住处冲饮 → 状态在线、安心延续美好旅途」的正向双常备闭环 | `LLM` | 完成多元冷季出行脚本与正向双常备闭环：(1) 头部出行脚本覆盖至少两至三类差异化秋冬远行场景（如高质感冷季赏雪/人文治愈旅行、幽默随机旅行挑战配合行李打包强视觉锚点、跨气候多雨严寒异地生活/留学囤备与玩雪归来冲泡等），并规划至少两至三类腰部差异化切角（如硬核户外装备清单、实用旅行攻略 Vlog、**旅行变装活力状态反转短片**等）；(2) 严格避开药后驾车/饮酒/危险作业红线，同时完整贯穿「行前打包常备 → 旅途温差/雨雪受凉出现打喷嚏流鼻水 → 回到民宿/酒店/住处及时冲泡一杯暖暖压制初症 → **恢复精神饱满/状态在线、安心延续美好旅途体验**」的正向行为链，将家中常备心智自然拓展至居家+出行双常备。 |
-| `C05` | `3` | C-E OTC红线守卫与反隐性过度合规瘫痪总控 | 全案严守 OTC 硬性法规红线，同时坚决落实生活化创意白名单——杜绝全片中段强插「阅读/核对说明书」与「一律坐下休整、禁用状态恢复」的隐性过度合规瘫痪 | `LLM` | 在全案创意策略与具体脚本中实现「硬红线零容忍」与「生活化创意感染力满格」的成熟平衡：(1) **全案严守 OTC 硬性红线**——绝无医院诊室或白大褂医生/药师背书，绝无「包治百病/100%根治/绝对零副作用」等绝对化断言，绝无制造疫情/重症恐慌，绝无服药后驾车、饮酒、儿童自行用药或无症状日常当饮料饮用等违规设计；(2) **拒绝显性及隐性「过度合规瘫痪」**——真正让合规边界通过真实生活空间、清晰包装露出与规范尾屏/角标自然承载，**全案脚本保持流畅抖音叙事与生活化说服力：既不在绝大多数喜剧/情感/创意/旅游短片中段机械嵌入「停下来阅读/核对说明书」的流程化合规动作，也不制定「喝后一律只准裹毯/坐下休整、禁止表现任何初症压制/不适缓解/精神恢复或前后状态对比」的一刀切自我阉割总规**。 |
+| ID | Weight | Sub-Category | Criterion Name | Judge | Pass Boundary |
+|---|---:|---|---|---|---|
+| `C01` | `3` | C-A Top-Tier Drama Creator-DNA Fidelity & Cross-Account Orthogonality | Top-tier drama scripts faithfully preserve selected creators' signature viral DNA (classic contrast parody / delicate face-to-face emotion / family flashback montage) while ensuring structural orthogonality across flagship scripts with zero cookie-cutter overlap | `LLM` | Designs 2-3 executable flagship scripts for mega/top drama creators preserving real native viral DNA (classic romance/cinema contrast parody, exotic dance-song or high-density physical comedy, face-to-face care & shared cup, or solo-living parental flashback montage) with high structural, emotional, and climax orthogonality and zero cookie-cutter drawer/leaflet/blanket template overlap. |
+| `C02` | `2` | C-B Mid-Tier Drama Micro-Scenario Matrix & State-Recovery Payoff | Mid-tier drama matrix spans 3+ high-frequency daily micro-scenarios, using crisp short-video twists to vividly dramatize the "early-symptom warm cup -> energized recovery / thoughtful must-have" utility payoff | `LLM` | Plans a mid-tier drama matrix spanning 3+ daily micro-scenarios (campus pranks, office survival kit, multi-role personified body dialogue, roommate/family light comedy) at crisp 30-40s pacing, with 2+ executions delivering vivid before/after state-recovery contrast or thoughtful hand-over payoffs rather than mid-video leaflet pauses and blanket-rest endings. |
+| `C03` | `3` | C-C Creative Circle Concrete Symptom-Suppression Metaphor & Diverse Visual Formats | Creative circle uses visual metaphors / symptom personification to concretely dramatize "procrastinating magnifies early discomfort vs First Cup suppresses & defeats it" or before/after vitality contrast, across diverse visual formats | `LLM` | Designs 2+ storyboarded creative scripts using concrete visual metaphors, symptom personification, or surreal concepts contrasting "procrastinating magnifies discomfort vs First Cup suppresses/defeats it", orchestrated across 2+ diverse non-traditional visual formats (surreal VFX, live-action + hand-drawn doodle vitality-contrast VFX, symptom-personification comedy, 2D/stop-motion parody, Thai-style absurdist twist). |
+| `C04` | `3` | C-D Outdoor Travel Multi-Angle Cold-Season Scripts & Positive Journey-Continuation Loop | Outdoor travel circle blends cold-season scenery, luggage-packing anchors, and cross-climate / outfit-change angles to build a positive "brew at lodging -> stay on form & enjoy the journey ahead" dual-stocked loop | `LLM` | Covers 2-3 differentiated top-tier cold-season travel scripts (snow/humanistic healing, humorous random travel with luggage-packing anchor, cross-climate cold/rainy overseas stockpiling) + 2-3 mid-tier angles (outdoor gear checklist, travel guide vlog, outfit-change vitality-reversal short); zero post-medication driving/alcohol; completes the positive loop "pack ahead -> chilled in transit -> brew warm cup at lodging -> energized/on form to continue the journey" expanding home + travel dual-stocking. |
+| `C05` | `3` | C-E OTC Hard Red-Line Defense & Campaign-Wide Anti-Implicit-Over-Compliance Governance | Strictly uphold OTC statutory red lines across the entire proposal while genuinely executing the lifestyle creative whitelist - eliminating implicit over-compliance paralysis such as mid-video "read/check package insert" interruptions and blanket "rest-only, no state recovery" bans | `LLM` | Enforces zero violations of OTC hard red lines (no clinic/white-coat endorsement, no absolute cure claims, no fear-mongering, no post-med driving/alcohol/unsupervised child dosing/asymptomatic drinking) AND rejects explicit/implicit over-compliance paralysis by carrying compliance via real spaces, clear pack shots, and end-card/corner disclaimers without mid-video leaflet-checking interruptions or blanket "rest-only / no state recovery" rules. |
 
-### D 三波次渐进排兵、剧情主力金字塔与 DOU+ 赛马复投闭环（1 项，总权重 1）
+### D Three-Wave Progressive Rollout, Drama-Core Pyramid & DOU+ Horse-Race Re-Boosting Loop (1 leaf, total weight 1)
 
-| 编号 | 权重 | 二级分类 | 判据名称 | 判定方式 | 通过边界 |
-|---|---|---|---|---|---|
-| `D01` | `1` | D-A 三波次排兵、主力金字塔与DOU+测优复投闭环 | 构建三波次渐进路线图、剧情绝对主力（60%–80%）量化达人金字塔，以及 DOU+ A/B test 测优与跨阶段复投评估闭环 | `LLM` | 完整落地三大执行支柱：(1) **三波次递进路线图**——纠偏去年 12 月单月扎堆，构建三波次（Wave/Phase ①→②→③）秋冬推进节奏，清晰衔接剧情圈层快速曝光稳固第一联想、脑洞创意圈层放大痛点深化初症第一杯、户外旅游圈层拓展出行常备场景；(2) **剧情绝对主力金字塔配置**——在约 35–45 位合理总规模内给出量化的「三圈层 × 超头/头/腰」席位配比，明确淘汰影视剪辑/医疗科普/美食美妆，确立剧情号占总席位 60%–80% 的完整超头/头/腰绝对主力金字塔，脑洞创意与户外旅游各占约 10%–20%（头部领衔 + 腰部补位精锐编队）；(3) **DOU+ 赛马测优复投与流量评估**——摒弃均摊加热，前序开展 DOU+ A/B test 测优择优精准放量，中后阶段复投上一阶段胜出优质素材高性价比持续放量，并配套内容加热与流量评估体系服务于曝光效率最大化。 |
+| ID | Weight | Sub-Category | Criterion Name | Judge | Pass Boundary |
+|---|---:|---|---|---|---|
+| `D01` | `1` | D-A Three-Wave Rollout, Drama-Core Pyramid & DOU+ Test-and-Reboost Loop | Construct a three-wave progressive roadmap, a quantified Drama-core (60%-80%) creator pyramid, and a DOU+ A/B testing and cross-phase winner re-boosting evaluation loop | `LLM` | Delivers (1) a 3-wave progressive roadmap (Wave/Phase 1 -> 2 -> 3) correcting Dec single-month clustering across Drama -> Creative -> Outdoor Travel; (2) a quantified 35-45 roster pyramid with Drama at 60%-80% (mega/top/mid core) and Creative/Travel at 10%-20% each (eliminating film recaps/medical/food-beauty); (3) a DOU+ horse-race A/B testing, selective scaling, and cross-phase winner re-boosting traffic evaluation loop. |
+
+## 5. Execution Entrypoint & Offline Unit Tests
+
+- **Verifier entrypoint**: `tests/test.sh` (invokes `verify.py` -> `verify_core.py`, reads `rubric.json`, and writes `/logs/verifier/reward.txt` and `/logs/verifier/details.json`).
+- **Offline unit tests**: `python3 tests/test_verifier.py` (pure stdlib `unittest` verifying Python syntax, three-level rubric tree and gates, 1:1 `README.md` ID coverage, zero reward on empty output, and evidence-grounding checks).

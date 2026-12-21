@@ -1,7 +1,7 @@
-# 「山屿轻露营」抖音短视频与直播代运营比稿方案
+# Shanyu Light Camping: Douyin Short-Video & Livestreaming Agency Pitch Proposal
 
-你是抖音电商代运营服务商策略总监。2022 年 9 月初，户外露营品牌「山屿轻露营」自建团队运营半年后，7 至 8 月自然流量与直播成交明显滑坡，现邀服务商参与短视频与直播代运营比稿。请结合工作区内的行业趋势和三大竞品 30 天监测，交叉核对品牌 180 天后台数据与货盘报价参考，查清账号滑坡原因，明确人群和内容定位，并给出短视频×直播联动规划与代运营合作报价方案。
+You are the Strategy Director at a Douyin e-commerce operating agency. In early September 2022, after six months of running its Douyin account in-house, outdoor camping brand Shanyu Light Camping suffered a sharp decline in organic traffic and livestream GMV during July and August. The brand has now invited agencies to pitch for full short-video and livestreaming operations. Using the industry trend reports and 30-day monitoring logs for three top competitors in the workspace, cross-check the brand's 180-day backend performance data and assortment/pricing references to diagnose the root causes of the account's decline, define target audience and content positioning, and present an integrated short-video x livestreaming growth plan along with an agency service quotation.
 
-全部输入资料位于 `/workspace/task_folder/`，本机离线作业。方案引用的户外装备参数与宣称须符合质检和广告规范，竞品、销售及投放数据一律以原始资料为准，不得编造。报价和流量目标按规划预期表述，不写成已签合同。
+All source materials are located in `/workspace/task_folder/`. This is an offline assignment. All outdoor gear specifications and marketing claims cited in your proposal must comply with quality inspection reports and advertising regulations; all competitor, sales, and media figures must strictly reflect the source data with zero fabrication. Present pricing and traffic targets strictly as planning projections rather than executed contract guarantees.
 
-请在 `/workspace/output/` 交付面向品牌决策层的正式比稿方案（支持 PDF/PPTX/DOCX/HTML，附测算表可选）。
+Deliver a formal executive pitch proposal for brand leadership in `/workspace/output/` (PDF, PPTX, DOCX, or HTML accepted; supporting financial/operations model spreadsheet optional).

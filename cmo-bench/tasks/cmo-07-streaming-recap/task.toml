@@ -4,14 +4,14 @@ artifacts = ["/workspace/output"]
 [task]
 name = "cmo-bench-official-v1.0/cmo-07-streaming-recap"
 version = "1.0.0"
-description = "Twitch × Roblox 游戏达人整合营销投后复盘报告。基于项目简报、游戏工作室说明、投后台账与内部沟通记录，完成游戏达人合作架构复盘与跨渠道分口径成效核验。"
+description = "Post-campaign recap report for a Twitch x Roblox gaming influencer integrated marketing campaign. Synthesize the campaign brief, game studio documentation, post-campaign telemetry ledgers, and internal communications to review partnership governance and audit multi-channel performance across distinct measurement boundaries."
 authors = [{ name = "CMO-Bench" }]
 keywords = ["influencer-marketing", "twitch", "roblox", "post-campaign-recap", "measurement-audit", "llm-as-judge"]
 
 [metadata]
 category = "influencer-and-partnership-execution"
-domain = "达人营销与合作执行"
-stage = "投后"
+domain = "Influencer Marketing"
+stage = "Post-Campaign"
 channel = "Twitch"
 
 [verifier]
