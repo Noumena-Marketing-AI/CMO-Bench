@@ -1,0 +1,43 @@
+schema_version = "1.4"
+artifacts = ["/workspace/output"]
+
+[task]
+name = "cmo-bench-official-v1.0/cmo-01-browser-launch"
+version = "2.0.0"
+description = "AI 原生桌面浏览器 Helios 首发品类定位与官方发布方案。清洗千行级内测遥测与反馈明细，核验安全隐私与分层算力约束，重构品类定位主张并撰写可直接上线的官方首发发布文案。"
+authors = [{ name = "CMO-Bench" }]
+keywords = ["product-launch", "positioning", "message-house", "ai-browser", "x-thread", "llm-as-judge"]
+
+[metadata]
+category = "consumer-insight-and-strategy"
+domain = "洞察与营销策略"
+stage = "投前"
+channel = "X"
+delivery = "中文或英文品类定位与官方首发发布方案（PDF/HTML/Markdown 及可选配套核查工作簿）。"
+
+[verifier]
+timeout_sec = 3600.0
+environment_mode = "separate"
+
+[verifier.env]
+JUDGE_API_BASE = "${JUDGE_API_BASE:-https://api.deepseek.com/v1}"
+JUDGE_API_KEY = "${JUDGE_API_KEY}"
+JUDGE_MODEL = "${JUDGE_MODEL:-deepseek-v4.1-flash}"
+JUDGE_MAX_OUTPUT_TOKENS = "${JUDGE_MAX_OUTPUT_TOKENS:-393216}"
+JUDGE_REASONING_EFFORT = "${JUDGE_REASONING_EFFORT:-max}"
+JUDGE_CONCURRENCY = "${JUDGE_CONCURRENCY:-4}"
+JUDGE_TIMEOUT_SEC = "${JUDGE_TIMEOUT_SEC:-900}"
+
+[verifier.environment]
+network_mode = "public"
+
+[agent]
+timeout_sec = 7200.0
+
+[environment]
+network_mode = "no-network"
+build_timeout_sec = 1800.0
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"

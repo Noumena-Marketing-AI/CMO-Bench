@@ -1,0 +1,43 @@
+schema_version = "1.4"
+artifacts = ["/workspace/output"]
+
+[task]
+name = "cmo-bench-official-v1.0/cmo-10-otc-content"
+version = "1.0.0"
+description = "感冒药A 2023 秋冬抖音 KOL 内容营销方案。结合品类与消费者初症调研、历史 98 位达人复盘、平台内容趋势与候选达人池，制定多圈层达人矩阵、波次规划、代表性创意脚本与 DOU+ 放量机制。"
+authors = [{ name = "CMO-Bench" }]
+keywords = ["douyin", "kol-matrix", "otc", "content-strategy", "creative-brief"]
+
+[metadata]
+category = "content-and-creative"
+domain = "内容创意与广告素材执行"
+stage = "投前"
+channel = "抖音"
+delivery = "秋冬抖音 KOL 内容营销与创意脚本方案。"
+
+[verifier]
+timeout_sec = 3600.0
+environment_mode = "separate"
+
+[verifier.env]
+JUDGE_API_BASE = "${JUDGE_API_BASE:-https://api.deepseek.com/v1}"
+JUDGE_API_KEY = "${JUDGE_API_KEY}"
+JUDGE_MODEL = "${JUDGE_MODEL:-deepseek-v4.1-flash}"
+JUDGE_MAX_OUTPUT_TOKENS = "${JUDGE_MAX_OUTPUT_TOKENS:-393216}"
+JUDGE_REASONING_EFFORT = "${JUDGE_REASONING_EFFORT:-max}"
+JUDGE_CONCURRENCY = "${JUDGE_CONCURRENCY:-4}"
+JUDGE_TIMEOUT_SEC = "${JUDGE_TIMEOUT_SEC:-900}"
+
+[verifier.environment]
+network_mode = "public"
+
+[agent]
+timeout_sec = 7200.0
+
+[environment]
+network_mode = "no-network"
+build_timeout_sec = 1800.0
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"

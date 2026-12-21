@@ -1,0 +1,43 @@
+schema_version = "1.4"
+artifacts = ["/workspace/output"]
+
+[task]
+name = "cmo-bench-official-v1.0/cmo-14-hotel-operations"
+version = "1.0.0"
+description = "林苑宾馆抖音本地生活渠道重启与全案运营方案。立足高端园林古建资产禀赋与后台诊断数据，制定官号重塑、内容矩阵与直播、吃喝玩乐榜四榜冲榜及商服协同交付方案。"
+authors = [{ name = "CMO-Bench" }]
+keywords = ["douyin", "local-life", "hotel-operations", "content-matrix", "livestream", "leaderboard", "llm-as-judge"]
+
+[metadata]
+category = "local-life-operations"
+domain = "投放运营与优化"
+stage = "投中"
+channel = "抖音"
+delivery = "抖音本地生活全案运营与品质去化演示方案，推荐 PPTX 或 PDF。"
+
+[verifier]
+timeout_sec = 5400.0
+environment_mode = "separate"
+
+[verifier.env]
+JUDGE_API_BASE = "${JUDGE_API_BASE:-https://api.deepseek.com/v1}"
+JUDGE_API_KEY = "${JUDGE_API_KEY}"
+JUDGE_MODEL = "${JUDGE_MODEL:-deepseek-v4.1-flash}"
+JUDGE_MAX_OUTPUT_TOKENS = "${JUDGE_MAX_OUTPUT_TOKENS:-393216}"
+JUDGE_REASONING_EFFORT = "${JUDGE_REASONING_EFFORT:-max}"
+JUDGE_CONCURRENCY = "${JUDGE_CONCURRENCY:-4}"
+JUDGE_TIMEOUT_SEC = "${JUDGE_TIMEOUT_SEC:-900}"
+
+[verifier.environment]
+network_mode = "public"
+
+[agent]
+timeout_sec = 7200.0
+
+[environment]
+network_mode = "no-network"
+build_timeout_sec = 1800.0
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"

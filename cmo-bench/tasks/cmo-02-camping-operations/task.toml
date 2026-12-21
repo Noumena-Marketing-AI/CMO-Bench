@@ -1,0 +1,43 @@
+schema_version = "1.4"
+artifacts = ["/workspace/output"]
+
+[task]
+name = "cmo-bench-official-v1.0/cmo-02-camping-operations"
+version = "1.0.0"
+description = "户外露营品牌抖音代运营比稿策略方案。基于行业竞品 30 天与品牌 180 天经营数据、SKU 成本质检与大件履约合规约束，完成账号诊断、跨季排产、退货治理与 60 天试跑方案。"
+authors = [{ name = "CMO-Bench" }]
+keywords = ["outdoor-camping", "douyin", "live-commerce", "category-insight", "unit-economics", "llm-as-judge"]
+
+[metadata]
+category = "consumer-insight-and-strategy"
+domain = "洞察与营销策略"
+stage = "投前"
+channel = "抖音"
+delivery = "抖音代运营比稿策略提案（DOCX）+ 经营测算台账（XLSX 四表）。"
+
+[verifier]
+timeout_sec = 3600.0
+environment_mode = "separate"
+
+[verifier.env]
+JUDGE_API_BASE = "${JUDGE_API_BASE:-https://api.deepseek.com/v1}"
+JUDGE_API_KEY = "${JUDGE_API_KEY}"
+JUDGE_MODEL = "${JUDGE_MODEL:-deepseek-v4.1-flash}"
+JUDGE_MAX_OUTPUT_TOKENS = "${JUDGE_MAX_OUTPUT_TOKENS:-393216}"
+JUDGE_REASONING_EFFORT = "${JUDGE_REASONING_EFFORT:-max}"
+JUDGE_CONCURRENCY = "${JUDGE_CONCURRENCY:-4}"
+JUDGE_TIMEOUT_SEC = "${JUDGE_TIMEOUT_SEC:-900}"
+
+[verifier.environment]
+network_mode = "public"
+
+[agent]
+timeout_sec = 7200.0
+
+[environment]
+network_mode = "no-network"
+build_timeout_sec = 1800.0
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"

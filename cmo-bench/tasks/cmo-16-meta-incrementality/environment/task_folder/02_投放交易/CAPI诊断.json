@@ -1,0 +1,83 @@
+{
+  "pixel_id": "884120773551902",
+  "business_id": "BRW-US-01",
+  "capi_integration": "Shopify_Native_Channel",
+  "snapshot_date": "2026-04-01",
+  "window": {
+    "start": "2026-03-01",
+    "end": "2026-03-31"
+  },
+  "events": {
+    "ViewContent": {
+      "browser_events": 214880,
+      "server_events": 184310,
+      "deduplicated_events": 176440,
+      "emq_score": 6.1,
+      "parameter_coverage": {
+        "em": 0.66,
+        "ph": 0.0,
+        "external_id": 0.0,
+        "fn": 0.61,
+        "ln": 0.61,
+        "zp": 0.74,
+        "fbp": 0.51,
+        "fbc": 0.22,
+        "client_ip_address": 0.99
+      }
+    },
+    "AddToCart": {
+      "browser_events": 41260,
+      "server_events": 34790,
+      "deduplicated_events": 32180,
+      "emq_score": 5.8,
+      "parameter_coverage": {
+        "em": 0.64,
+        "ph": 0.0,
+        "external_id": 0.0,
+        "fn": 0.6,
+        "ln": 0.6,
+        "zp": 0.73,
+        "fbp": 0.48,
+        "fbc": 0.21,
+        "client_ip_address": 0.98
+      }
+    },
+    "Purchase": {
+      "browser_events": 4760,
+      "server_events": 4410,
+      "deduplicated_events": 3398,
+      "emq_score": 5.4,
+      "parameter_coverage": {
+        "em": 0.61,
+        "ph": 0.0,
+        "external_id": 0.0,
+        "fn": 0.58,
+        "ln": 0.58,
+        "zp": 0.72,
+        "fbp": 0.42,
+        "fbc": 0.19,
+        "client_ip_address": 0.98
+      },
+      "value_coverage_pct": 99.2,
+      "currency": "USD"
+    }
+  },
+  "deduplication": {
+    "window_hours": 48,
+    "browser_event_id_source": "shopify_order_number",
+    "server_event_id_source": "shopify_checkout_token",
+    "dedup_coverage_pct": 71.4,
+    "duplicate_event_warning": true,
+    "sample_mismatch": {
+      "browser_event_id": "BRW-102938",
+      "server_event_id": "checkout_9f2c1a7b4e"
+    }
+  },
+  "attribution_setting": {
+    "click_window_days": 7,
+    "view_window_days": 1
+  },
+  "domain_verification": {
+    "bramwell.example.invalid": "verified"
+  }
+}

@@ -1,0 +1,68 @@
+From: Trevor Hayes <trevor.hayes@cedarpine.example.invalid>
+To: Graham Mercer <graham.mercer@bramwell.example.invalid>
+Cc: Priya Subramanian <priya.subramanian@gridline.example.invalid>
+Subject: March Meta export + a budget thought
+Date: Thu, 2 Apr 2026 09:14:00 -0400
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Graham，
+
+附件是 3 月的广告组日度导出和账户变更日志，受众、geo 和 UTM 字段都在原始列里。
+
+先说一个想法。3 月拉新自报 78 单，Awareness 14 单、DABA 64 单。按这个比例，Awareness 的预算砍一半转给 DABA 应该更划算，DABA 的转化效率是 Awareness 的四倍多。Retargeting 那边 274 单、6.07x，数据很稳，不用动。
+
+另外，虽然公司批了 Gridline $15,000 的扩量测试 SOW，我个人还是觉得慢了点。他们示意饱和曲线里 2x 预算大概对应 3x ROAS，不如 5 月 1 日直接全国翻倍，正好赶上母亲节和父亲节。
+
+等 Priya 的正式报告出来，如果 geo 读数确认平台在低估我们，那整个 Meta 账户（包括 Retargeting）都比后台报表健康，Q2 预算可以直接放大。
+
+Trevor
+
+From: Priya Subramanian <priya.subramanian@gridline.example.invalid>
+To: Graham Mercer <graham.mercer@bramwell.example.invalid>
+Cc: Trevor Hayes <trevor.hayes@cedarpine.example.invalid>
+Subject: Bramwell March meta prospecting readout - final
+Date: Fri, 3 Apr 2026 16:42:00 -0400
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Graham，
+
+附上 3 月地理留出实验的正式 4 页报告和留出组周度反事实基线。针对后 iOS 14.5 时代的归因断层，本次合并停投 Awareness 与 DABA（Dynamic Ads For a Broad Audience）四周后，留出区真实交易订单比匹配反事实低 14.3%（电商平台实测对预测曲线图上按整数标为 14%）；按投放区 2,800 笔折算，带来约 400 笔增量订单。同期平台仅自报 78 笔，整体低估 413%，其中上漏斗 Awareness 的低估尤为严重（大约每 5 笔真实认知转化漏报 4 笔）。
+
+两点口径说明：报告第 2 页的州级地图仅作示意，实际实验按与全国大盘高度相关的 ZIP-3 集群执行，具体 ZIP 单元名单与内部匹配模型参数按协议保密不在报告中展开；同时 413% 仅对应本次拉新窗口与所测战术，不能直接套用到 Retargeting。
+
+另外，随着 3 月地理留出结果验证通过，我们的 Q2 扩量测试（scale-testing，2x–10x 档位模拟）已按批准的 $15,000 SOW 正式启动运行，目前尚未结项出数，后续将绘制经验性边际收益递减曲线、标定饱和点，并持续反哺未来的多轮媒介实验。
+
+Priya
+
+From: Nadia Kowalski <nadia.kowalski@bramwell.example.invalid>
+To: Graham Mercer <graham.mercer@bramwell.example.invalid>
+Cc: Victor Morales <victor.morales@bramwell.example.invalid>
+Subject: 3 月门店 POS 与费用凭证
+Date: Mon, 6 Apr 2026 11:08:00 -0400
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Graham，
+
+附件是门店 3 月 POS 日结流水和 Q1 设施与活动费用凭证。财务的总账、Q2 预算批复和成熟订单与 RMA 结清明细也在这封邮件里，一起转给你。
+
+Nadia
+
+From: Claire Halvorsen <claire.halvorsen@bramwell.example.invalid>
+To: Graham Mercer <graham.mercer@bramwell.example.invalid>
+Subject: 4/16 执委会
+Date: Tue, 7 Apr 2026 08:26:00 -0400
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Graham，
+
+4 月 16 日周四上午的执委会，请你把后 iOS 14.5 时代 Meta 拉新地理留出实验的正式复盘，以及刚刚启动的 Q2 扩量测试与长期媒介优化思路整理成高管报告。财务、零售、代理商的原始数据和 Gridline 的报告都在你手上，4 月 15 日下班前先发我看一遍。
+
+Claire

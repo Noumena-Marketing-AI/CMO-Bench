@@ -10,11 +10,11 @@ from pathlib import Path
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Verify downloaded CMO-Bench Harbor tasks offline.")
+    parser = argparse.ArgumentParser(description="Verify CMO-Bench Harbor tasks offline.")
     parser.add_argument(
         "tasks_dir",
         nargs="?",
-        default="cmo-bench-data/tasks",
+        default="cmo-bench/tasks",
         help="Path to the directory containing cmo-* Harbor task folders.",
     )
     args = parser.parse_args()
