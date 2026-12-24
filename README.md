@@ -21,9 +21,9 @@ If you find CMO-Bench useful in your research or agent evaluation, please give u
 
 ## ✨ News
 
-- **[Dec 2026] 📦 Open-Source Harbor v1.4 Release (15 Tasks)**
-  - Released **15 de-identified, self-contained Harbor v1.4 task packages** spanning all 6 marketing domains and 3 campaign lifecycle stages directly in [`cmo-bench/tasks/`](cmo-bench/tasks) and mirrored 1:1 on [HuggingFace (`Noumena-AI/CMO-Bench`)](https://huggingface.co/datasets/Noumena-AI/CMO-Bench).
-  - Every released task bundles an offline rollout container, sanitized multi-file workspace, real practitioner reference deliverable (14 PDFs + 1 PPTX), and standalone LLM/VLM verifier passing `Oracle = 1.00` and `NOP = 0.00`.
+- **[Dec 2026] 📦 Initial Open-Source Harbor v1.4 Tasks Released**
+  - Released the **first batch of de-identified, self-contained Harbor v1.4 CMO-Bench tasks** spanning all 6 marketing domains and 3 campaign lifecycle stages in [`cmo-bench/tasks/`](cmo-bench/tasks), mirrored 1:1 on [HuggingFace](https://huggingface.co/datasets/Noumena-AI/CMO-Bench).
+  - Each released task bundles an offline rollout container, sanitized multi-file workspace, real practitioner reference deliverable, and standalone LLM/VLM verifier passing `Oracle = 1.00` and `NOP = 0.00`.
 - **[Dec 2026] 🌐 Official Website & Interactive Leaderboard Live**
   - Explore interactive domain, campaign-stage, and regional-ecosystem breakdowns, the cost–performance Pareto frontier, and failure diagnostics at **[marketinglastexam.ai](https://marketinglastexam.ai)**.
 - **[Dec 2026] 📄 Technical Report Released on arXiv**
@@ -47,7 +47,7 @@ Developed with senior marketing practitioners and grounded in the **IAB Digital 
 
 Across **2,080 offline runs** spanning **13 frontier model–harness systems**, CMO-Bench exposes a sharp **execution–judgment chasm**: agents pass file-delivery gates on **99.4%** of attempts, yet mean scores span only **0.1272 to 0.2257** (pooled mean **0.1645**) against a **0.9913** practitioner Oracle mean (≥ 0.90 bar).
 
-This repository (`noumena-evaluation`) hosts Noumena AI's open-source marketing evaluation suite—currently shipping **15 de-identified Harbor v1.4 CMO-Bench task packages**, offline contract self-tests, and dataset utilities.
+This repository (`CMO-Bench`) hosts the official open-source release of **CMO-Bench** by Noumena AI—shipping **15 de-identified Harbor v1.4 task packages**, offline contract self-tests, and dataset utilities.
 
 ---
 
@@ -175,8 +175,8 @@ All **15 de-identified Harbor v1.4 task packages** are hosted directly in [`cmo-
 All 15 Harbor v1.4 task packages are bundled directly under `./cmo-bench/tasks/`:
 
 ```bash
-git clone https://github.com/Noumena-Marketing-AI/noumena-evaluation.git
-cd noumena-evaluation
+git clone https://github.com/Noumena-Marketing-AI/CMO-Bench.git
+cd CMO-Bench
 ```
 
 If you prefer fetching only the dataset mirror from HuggingFace:
@@ -217,7 +217,7 @@ Agents execute offline inside `/workspace`, inspect sanitized campaign materials
 ## 📁 Repository Structure
 
 ```text
-noumena-evaluation/
+CMO-Bench/
 ├── README.md
 ├── assets/                                # High-resolution figures from the CMO-Bench paper
 │   ├── fig1_marketing_judgment.png
