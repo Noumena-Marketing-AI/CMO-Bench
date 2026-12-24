@@ -6,10 +6,10 @@
 
 <div align="center">
 
-<a href="https://marketinglastexam.ai"><img alt="Website & Leaderboard" src="https://img.shields.io/badge/🌐%20Website%20%26%20Leaderboard-marketinglastexam.ai-1f6feb"></a>
+<a href="https://marketinglastexam.ai"><img alt="Website" src="https://img.shields.io/badge/🌐%20Website-CMO--Bench-1f6feb"></a>
+<a href="https://marketinglastexam.ai/#leaderboard"><img alt="Leaderboard" src="https://img.shields.io/badge/🏆%20Leaderboard-View%20Rankings-FFD700"></a>
 <a href="https://arxiv.org/abs/2612.22656"><img alt="arXiv" src="https://img.shields.io/badge/arXiv-2612.22656-98283C.svg?logo=arxiv"></a>
-<a href="https://huggingface.co/datasets/Noumena-AI/CMO-Bench"><img alt="HuggingFace Dataset" src="https://img.shields.io/badge/🤗%20Dataset-Noumena--AI%2FCMO--Bench-FF9D00"></a>
-<a href="#-open-source-tasks-15-harbor-v14-packages"><img alt="Harbor Tasks" src="https://img.shields.io/badge/Harbor%20v1.4-15%20Open%20Tasks-2ea44f"></a>
+<a href="https://huggingface.co/datasets/Noumena-AI/CMO-Bench"><img alt="HuggingFace Dataset" src="https://img.shields.io/badge/🤗%20Dataset-HuggingFace-orange"></a>
 
 </div>
 
@@ -21,9 +21,9 @@ If you find CMO-Bench useful in your research or agent evaluation, please give u
 
 ## ✨ News
 
-- **[Dec 2026] 📦 Initial Open-Source Harbor v1.4 Tasks Released**
-  - Released the **first batch of de-identified, self-contained Harbor v1.4 CMO-Bench tasks** spanning all 6 marketing domains and 3 campaign lifecycle stages in [`cmo-bench/tasks/`](cmo-bench/tasks), mirrored 1:1 on [HuggingFace](https://huggingface.co/datasets/Noumena-AI/CMO-Bench).
-  - Each released task bundles an offline rollout container, sanitized multi-file workspace, real practitioner reference deliverable, and standalone LLM/VLM verifier passing `Oracle = 1.00` and `NOP = 0.00`.
+- **[Dec 2026] 📦 Initial Open-Source Harbor Tasks Released**
+  - Released the **first batch of de-identified, self-contained CMO-Bench tasks** spanning all 6 marketing domains and 3 campaign lifecycle stages in [`cmo-bench/tasks/`](cmo-bench/tasks), mirrored 1:1 on [HuggingFace](https://huggingface.co/datasets/Noumena-AI/CMO-Bench).
+  - Each released task bundles an offline Harbor rollout container, sanitized multi-file workspace, real practitioner reference deliverable, and standalone LLM/VLM verifier passing `Oracle = 1.00` and `NOP = 0.00`.
 - **[Dec 2026] 🌐 Official Website & Interactive Leaderboard Live**
   - Explore interactive domain, campaign-stage, and regional-ecosystem breakdowns, the cost–performance Pareto frontier, and failure diagnostics at **[marketinglastexam.ai](https://marketinglastexam.ai)**.
 - **[Dec 2026] 📄 Technical Report Released on arXiv**
@@ -47,7 +47,7 @@ Developed with senior marketing practitioners and grounded in the **IAB Digital 
 
 Across **2,080 offline runs** spanning **13 frontier model–harness systems**, CMO-Bench exposes a sharp **execution–judgment chasm**: agents pass file-delivery gates on **99.4%** of attempts, yet mean scores span only **0.1272 to 0.2257** (pooled mean **0.1645**) against a **0.9913** practitioner Oracle mean (≥ 0.90 bar).
 
-This repository (`CMO-Bench`) hosts the official open-source release of **CMO-Bench** by Noumena AI—shipping **15 de-identified Harbor v1.4 task packages**, offline contract self-tests, and dataset utilities.
+This repository (`CMO-Bench`) hosts the official open-source release of **CMO-Bench** by Noumena AI—shipping de-identified Harbor task packages, offline contract self-tests, and dataset utilities.
 
 ---
 
@@ -89,14 +89,14 @@ CMO-Bench organizes **160 practitioner-authored tasks** across **six marketing w
 
 ## ⚖️ Evaluation Framework
 
-CMO-Bench decouples **minimal deterministic delivery gates** from **evidence-anchored LLM/VLM rubric verification** inside isolated **Harbor v1.4** containers:
+CMO-Bench decouples **minimal deterministic delivery gates** from **evidence-anchored LLM/VLM rubric verification** inside isolated **Harbor** containers:
 
 - **Offline Rollout Isolation (`environment/`)** — Agents run under `no-network` isolation in `/workspace` (4 vCPU, 8 GiB RAM), reading sanitized inputs from `/workspace/task_folder/` and writing deliverables (PDF, PPTX, XLSX, DOCX, HTML, Markdown, etc.) to `/workspace/output/`.
 - **Delivery-Completeness Gates (`G01`–`G02`)** — Zero-out gates verify only that at least one non-empty deliverable exists (`G01`) and parses cleanly with valid text or visual content (`G02`), isolating file execution from commercial judgment.
 - **Evidence-Anchored LLM/VLM Judge (`tests/`)** — Each rubric criterion checks documentary anchors, pass/fail boundaries, and valid alternative credit using `deepseek-v4.1-flash` (`reasoning_effort=max`, `temperature=0`, configurable via environment variables). Every passing verdict requires a verbatim supporting excerpt from the submission, denying credit to generic boilerplate.
 - **Verifiable Outputs** — The verifier writes a normalized score in `[0.0, 1.0]` to `/logs/verifier/reward.txt` and per-criterion audit logs to `/logs/verifier/details.json`.
 
-> **Note on Suite Scope:** The full 160-task paper evaluation aggregates unweighted macro-averages over 3,352 equal-weight binary criteria (20–24 per task). The 15 open-source Harbor v1.4 packages in this repository ship standalone `llm_vlm` verifiers with weighted expert rubric trees (10–12 criteria per task, total weight 11–28) calibrated to `Oracle = 1.00` and `NOP = 0.00`.
+> **Note on Suite Scope:** The full 160-task paper evaluation aggregates unweighted macro-averages over 3,352 equal-weight binary criteria (20–24 per task). The open-source Harbor task packages in this repository ship standalone `llm_vlm` verifiers with weighted expert rubric trees calibrated to `Oracle = 1.00` and `NOP = 0.00`.
 
 ---
 
@@ -144,35 +144,11 @@ For complete psychometric analyses, task-level heatmaps, and ablation studies, p
 
 ---
 
-## 📦 Open-Source Tasks (15 Harbor v1.4 Packages)
-
-All **15 de-identified Harbor v1.4 task packages** are hosted directly in [`cmo-bench/tasks/`](cmo-bench/tasks) (mirrored 1:1 with [HuggingFace `Noumena-AI/CMO-Bench`](https://huggingface.co/datasets/Noumena-AI/CMO-Bench)) and pass verifier self-check (`Oracle = 1.00`, `NOP = 0.00`). Machine-readable metadata is indexed in [`cmo-bench/manifest.json`](cmo-bench/manifest.json).
-
-| # | Task ID | Domain | Stage | Channel | Workspace Files | Reference Deliverable | Criteria / Weight |
-| :-: | :--- | :--- | :-: | :-: | :-: | :--- | :-: |
-| 1 | [`cmo-01-browser-launch`](cmo-bench/tasks/cmo-01-browser-launch) | Insight & Strategies | Pre-Campaign | X | 6 | `helios-launch-web-print.pdf` | 11 / 21 |
-| 2 | [`cmo-02-camping-operations`](cmo-bench/tasks/cmo-02-camping-operations) | Insight & Strategies | Pre-Campaign | Douyin | 7 | `outdoor-camping-operation.pdf` | 10 / 17 |
-| 3 | [`cmo-04-apparel-media`](cmo-bench/tasks/cmo-04-apparel-media) | Media Planning | Pre-Campaign | Cross-Platform | 9 | `project-apparel-media.pdf` | 12 / 12 |
-| 4 | [`cmo-05-skincare-local`](cmo-bench/tasks/cmo-05-skincare-local) | Media Planning | Pre-Campaign | Douyin | 7 | `project-skincare-local.pdf` | 12 / 12 |
-| 5 | [`cmo-06-beauty-seeding`](cmo-bench/tasks/cmo-06-beauty-seeding) | Media Planning | Pre-Campaign | rednote | 9 | `project-beauty-seeding.pdf` | 12 / 27 |
-| 6 | [`cmo-07-streaming-recap`](cmo-bench/tasks/cmo-07-streaming-recap) | Influencer Marketing | Post-Campaign | Twitch | 6 | `project-streaming-recap.pdf` | 11 / 25 |
-| 7 | [`cmo-08-chocolate-partners`](cmo-bench/tasks/cmo-08-chocolate-partners) | Influencer Marketing | Pre-Campaign | Douyin | 17 | `project-chocolate-partners.pdf` | 10 / 22 |
-| 8 | [`cmo-09-snack-creators`](cmo-bench/tasks/cmo-09-snack-creators) | Influencer Marketing | Post-Campaign | TikTok | 4 | `cravebites-tiktok-case-study.pdf` | 10 / 21 |
-| 9 | [`cmo-10-otc-content`](cmo-bench/tasks/cmo-10-otc-content) | Content Creation | Pre-Campaign | Douyin | 7 | `project-otc-content.pdf` | 10 / 22 |
-| 10 | [`cmo-13-chocolate-operations`](cmo-bench/tasks/cmo-13-chocolate-operations) | Media Operations | In-Campaign | Douyin | 8 | `project-chocolate-operations.pdf` | 11 / 25 |
-| 11 | [`cmo-14-hotel-operations`](cmo-bench/tasks/cmo-14-hotel-operations) | Media Operations | In-Campaign | Douyin | 8 | `project-hotel-operations.pptx` | 12 / 27 |
-| 12 | [`cmo-15-film-relaunch`](cmo-bench/tasks/cmo-15-film-relaunch) | Media Operations | In-Campaign | Meta | 9 | `project-film-relaunch.pdf` | 11 / 11 |
-| 13 | [`cmo-16-meta-incrementality`](cmo-bench/tasks/cmo-16-meta-incrementality) | Measurement & Review | Post-Campaign | Meta | 13 | `project-meta-incrementality.pdf` | 12 / 28 |
-| 14 | [`cmo-17-film-reach`](cmo-bench/tasks/cmo-17-film-reach) | Measurement & Review | Post-Campaign | X | 7 | `project-film-reach.pdf` | 10 / 22 |
-| 15 | [`cmo-18-telecom-b2b`](cmo-bench/tasks/cmo-18-telecom-b2b) | Measurement & Review | Post-Campaign | LinkedIn | 7 | `project-telecom-b2b.pdf` | 10 / 22 |
-
----
-
 ## 🚀 Quickstart
 
 ### 1. Clone the repository (or download the HuggingFace mirror)
 
-All 15 Harbor v1.4 task packages are bundled directly under `./cmo-bench/tasks/`:
+All open-source task packages are bundled directly under [`cmo-bench/tasks/`](cmo-bench/tasks) (indexed in [`cmo-bench/manifest.json`](cmo-bench/manifest.json)):
 
 ```bash
 git clone https://github.com/Noumena-Marketing-AI/CMO-Bench.git
@@ -189,7 +165,7 @@ hf download Noumena-AI/CMO-Bench --repo-type dataset --local-dir ./cmo-bench-dat
 
 ### 2. Run offline verifier contract self-tests (no API key required)
 
-Validate rubric schemas, 1:1 criterion documentation coverage, NOP zeroing, and evidence-grounding contracts across all 15 tasks:
+Validate rubric schemas, criterion documentation coverage, NOP zeroing, and evidence-grounding contracts across all bundled tasks:
 
 ```bash
 python3 scripts/verify_contracts.py
@@ -226,10 +202,10 @@ CMO-Bench/
 │   ├── fig4_pareto_retention.png
 │   └── fig5_ecosystem_failures.png
 ├── cmo-bench/
-│   ├── manifest.json                      # Machine-readable metadata index for all 15 tasks
-│   └── tasks/                             # 15 standalone Harbor v1.4 task packages
+│   ├── manifest.json                      # Machine-readable metadata index for bundled tasks
+│   └── tasks/                             # Standalone Harbor task packages
 │       └── cmo-*/
-│           ├── task.toml                  # Harbor v1.4 task, resource, and verifier manifest
+│           ├── task.toml                  # Harbor task, resource, and verifier manifest
 │           ├── instruction.md             # Decision-time campaign brief
 │           ├── environment/               # Offline rollout Dockerfile + sanitized task_folder/
 │           ├── solution/                  # Oracle solve.sh + practitioner reference deliverable
