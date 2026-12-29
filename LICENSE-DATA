@@ -1,0 +1,33 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright 2026 Noumena AI and CMO-Bench Contributors
+
+This license applies to the benchmark data in this repository, including
+`cmo-bench/manifest.json` and the non-code benchmark content under
+`cmo-bench/tasks/` (campaign briefs, workspace files in
+`environment/task_folder/`, practitioner reference deliverables in
+`solution/artifacts/`, evaluation rubrics in `tests/rubric.json`, and
+task metadata in `task.toml`).
+
+Software components in this repository—including `scripts/`, Harbor
+`Dockerfile`s, shell entrypoints (`solve.sh`, `test.sh`), and Python
+verifier and test code (`verify.py`, `verify_core.py`, `test_verifier.py`)—are
+licensed under the Apache License 2.0 (see `LICENSE`).
+
+You are free to:
+
+- **Share** — copy and redistribute the material in any medium or format
+- **Adapt** — remix, transform, and build upon the material for any purpose,
+  even commercially
+
+Under the following terms:
+
+- **Attribution** — You must give appropriate credit, provide a link to the
+  license, and indicate if changes were made. You may do so in any reasonable
+  manner, but not in any way that suggests the licensor endorses you or your
+  use.
+
+No additional restrictions — You may not apply legal terms or technological
+measures that legally restrict others from doing anything the license permits.
+
+Full legal text: https://creativecommons.org/licenses/by/4.0/legalcode
