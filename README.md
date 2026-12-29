@@ -10,6 +10,8 @@
 <a href="https://marketinglastexam.ai/#leaderboard"><img alt="Leaderboard" src="https://img.shields.io/badge/🏆%20Leaderboard-View%20Rankings-FFD700"></a>
 <a href="https://arxiv.org/abs/2612.22656"><img alt="arXiv" src="https://img.shields.io/badge/arXiv-2612.22656-98283C.svg?logo=arxiv"></a>
 <a href="https://huggingface.co/datasets/Noumena-AI/CMO-Bench"><img alt="HuggingFace Dataset" src="https://img.shields.io/badge/🤗%20Dataset-HuggingFace-orange"></a>
+<a href="LICENSE"><img alt="Code License: Apache-2.0" src="https://img.shields.io/badge/Code%20License-Apache--2.0-blue"></a>
+<a href="LICENSE-DATA"><img alt="Data License: CC BY 4.0" src="https://img.shields.io/badge/Data%20License-CC%20BY%204.0-lightgrey"></a>
 
 </div>
 
@@ -194,6 +196,8 @@ Agents execute offline inside `/workspace`, inspect sanitized campaign materials
 
 ```text
 CMO-Bench/
+├── LICENSE                                # Apache-2.0 license for code, scripts, and verifiers
+├── LICENSE-DATA                           # CC BY 4.0 license for benchmark tasks, data, and rubrics
 ├── README.md
 ├── assets/                                # High-resolution figures from the CMO-Bench paper
 │   ├── fig1_marketing_judgment.png
@@ -227,6 +231,17 @@ CMO-Bench/
 ## 🙏 Acknowledgements
 
 CMO-Bench is developed by **Noumena AI** in collaboration with researchers from **Nanjing University of Aeronautics and Astronautics**, **Shanghai Jiao Tong University**, **Tsinghua University**, and **The Hong Kong University of Science and Technology**, together with the **Noumena Expert Group** and practitioner contributors.
+
+---
+
+## 📄 License
+
+CMO-Bench uses a dual-license structure separating executable code from benchmark data:
+
+| Component | License | Scope |
+| :--- | :--- | :--- |
+| **Code & Scripts** | [Apache-2.0](LICENSE) | `scripts/`, Harbor `Dockerfile`s, shell entrypoints (`solve.sh`, `test.sh`), and Python verifier/test code (`verify.py`, `verify_core.py`, `test_verifier.py`) |
+| **Benchmark Data** | [CC BY 4.0](LICENSE-DATA) | `cmo-bench/manifest.json`, campaign briefs (`instruction.md`), sanitized workspace files (`environment/task_folder/`), reference deliverables (`solution/artifacts/`), rubrics (`tests/rubric.json`), and task metadata (`task.toml`) |
 
 ---
 
