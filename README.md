@@ -23,6 +23,7 @@ If you find CMO-Bench useful in your research or agent evaluation, please give u
 
 ## ✨ News
 
+- **[Dec 2026] 🚀 CMO-Bench v1.1 Released** — Workplace-grounded task briefs, upgraded redline-gated verification, and newly added **GPT-6.3-Astra** & **Kimi-K3.2-flash** scores are now live on **[marketinglastexam.ai](https://marketinglastexam.ai)** (with `v1.0` preserved via version toggle).
 - **[Dec 2026] 📦 Initial Open-Source Harbor Tasks Released**
   - Released the **first batch of de-identified, self-contained CMO-Bench tasks** spanning all 6 marketing domains and 3 campaign lifecycle stages in [`cmo-bench/tasks/`](cmo-bench/tasks), mirrored 1:1 on [HuggingFace](https://huggingface.co/datasets/Noumena-AI/CMO-Bench).
   - Each released task bundles an offline Harbor rollout container, sanitized multi-file workspace, real practitioner reference deliverable, and standalone LLM/VLM verifier passing `Oracle = 1.00` and `NOP = 0.00`.
